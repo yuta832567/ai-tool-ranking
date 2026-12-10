@@ -192,7 +192,7 @@ body{
    ===================================================================== */
 .hero{
   background:linear-gradient(160deg,#FFFFFF 0%,#EBF2FC 60%,#FEF8E0 100%);
-  padding:72px var(--section-px) 64px;
+  padding:56px var(--section-px) 56px;
   position:relative;
   overflow:hidden;
 }
@@ -221,12 +221,12 @@ body{
 .hero h1{
   font-family:var(--f-jp-serif);
   font-weight:700;
-  font-size:clamp(42px,6vw,80px);
-  line-height:1.2;
+  font-size:clamp(34px,4.2vw,60px);
+  line-height:1.3;
   letter-spacing:-.01em;
   margin-bottom:24px;
-  max-width:900px;
 }
+.hero h1 .hl{display:inline-block}
 .hero h1 em{
   font-family:var(--f-en-serif);
   font-style:italic;
@@ -236,11 +236,24 @@ body{
 .hero-lead{
   font-family:var(--f-jp-serif);
   font-size:clamp(15px,1.2vw,18px);
-  line-height:2;
+  line-height:1.9;
   color:var(--ink-2);
-  max-width:700px;
-  margin-bottom:48px;
+  max-width:640px;
+  margin-bottom:32px;
 }
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.hero-news{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px 14px;box-shadow:0 8px 28px rgba(13,43,98,.06)}
+.hn-hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
+.hn-title{font-family:var(--f-jp-sans);font-size:15px;font-weight:700;color:var(--navy)}
+.hn-en{font-family:var(--f-en-sans);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-muted)}
+.hn-list{list-style:none;margin:0;padding:0}
+.hn-item{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.hn-date{font-family:var(--f-en-sans);font-size:12px;font-weight:600;color:var(--blue);padding-top:2px;white-space:nowrap}
+.hn-t{display:block;font-family:var(--f-jp-sans);font-size:14px;font-weight:700;color:var(--navy);line-height:1.5}
+.hn-s{display:block;font-family:var(--f-jp-sans);font-size:12.5px;color:var(--ink-muted);line-height:1.6;margin-top:2px}
+.hn-more{display:inline-block;margin-top:10px;font-family:var(--f-jp-sans);font-size:13px;font-weight:700;color:var(--blue);text-decoration:none}
+.hn-more:hover{text-decoration:underline}
+@media(max-width:1100px){.hero-grid{grid-template-columns:1fr;gap:32px}.hero-lead{max-width:none}}
 .hero-stats{
   display:grid;
   grid-template-columns:repeat(4,1fr);
@@ -252,7 +265,7 @@ body{
   overflow:hidden;
 }
 .h-stat{
-  padding:28px 24px;
+  padding:20px 16px;
   border-right:1px solid var(--line);
   text-align:center;
 }
@@ -261,7 +274,7 @@ body{
   display:block;
   font-family:var(--f-en-serif);
   font-weight:300;
-  font-size:44px;
+  font-size:38px;
   line-height:1;
   letter-spacing:-.03em;
   color:var(--navy);
@@ -2008,7 +2021,12 @@ footer{
   .topbar-inner{padding:0 20px}
   .hero h1{font-size:36px}
   .cat-name{font-size:36px}
-  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .hero-stats{grid-template-columns:repeat(4,1fr)}
+  .h-stat{padding:14px 6px}
+  .h-stat .n{font-size:26px;margin-bottom:6px}
+  .h-stat .l{font-size:8.5px;letter-spacing:.04em;line-height:1.4}
+  .hero{padding-top:40px;padding-bottom:40px}
+  .hero-news{padding:18px 18px 12px}
   .ind-matrix th,.ind-matrix td{padding:12px}
   .shadow-wrap{padding:28px}
   .shadow-stat{font-size:64px}
@@ -2112,19 +2130,34 @@ footer{
 <section class="hero">
   <div class="hero-inner">
     <div class="eyebrow">The Definitive Ranking · 2026 December Edition</div>
+    <div class="hero-grid">
+    <div class="hero-main">
     <h1>
-      いま、業務で本当に使える<br>
-      <em>AI</em> を、<em>10</em> 分野・<em>3</em> 位まで。
+      <span class="hl">いま、業務で</span><span class="hl">本当に使える</span><br>
+      <span class="hl"><em>AI</em> を、</span><span class="hl"><em>10</em> 分野・<em>3</em> 位まで。</span>
     </h1>
     <p class="hero-lead">
-      2026年12月7日時点の最新動向を反映。AIコーディングエディタの<strong>Cursorが「Grok Build」に名称変更</strong>しました（11/30・アプリや他社モデルの利用は従来どおり）。12/1には<strong>Gemini 4 Argon・CarbonのAPI料金が予定どおり2倍</strong>（$4/$20）になり、Googleは音声会話の新モデル<strong>Gemini 4 Live</strong>と同時通訳向けの<strong>Live Translate</strong>を公開（12/2）。Anthropicはデザイン作成機能<strong>Claude Designを本体に統合</strong>し、単体サイトは12/14に終了します。OpenAIは常時稼働エージェント<strong>Dots</strong>をPlusプランにも広げました（12/2）。12/5にはAnthropicとOpenAIが、暗号の弱点の発見を受けて<strong>耐量子暗号</strong>（量子コンピューターでも破られにくい暗号）への移行を前倒しする共同声明を出しています。日本市場での導入実績・業務安全性・日本語品質を基準に10分野のトップツールを厳選しました。<br>
-      上部のタブから「主要AI比較」「分野別ランキング」「導入ガイド」「データ・分析」「Q&amp;A・用語集」の5つのセクションを切り替えてご利用ください。初めての方は<strong>「🎯 主要AI比較」</strong>からどうぞ。
+      2026年12月7日時点の最新動向を反映。日本市場での導入実績・業務安全性・日本語品質を基準に、10分野のトップツールを厳選しました。初めての方は上部タブの<strong>「🎯 主要AI比較」</strong>からどうぞ。
     </p>
     <div class="hero-stats">
       <div class="h-stat"><span class="n" data-count="10">10</span><span class="l">Categories</span></div>
       <div class="h-stat"><span class="n" data-count="30">30</span><span class="l">Tools Ranked</span></div>
       <div class="h-stat"><span class="n">5</span><span class="l">Sections</span></div>
       <div class="h-stat"><span class="n">12·07</span><span class="l">Updated 2026</span></div>
+    </div>
+    </div>
+    <aside class="hero-news" aria-label="今週のアップデート">
+      <div class="hn-hd"><span class="hn-title">今週のアップデート</span><span class="hn-en">This week</span></div>
+      <ul class="hn-list">
+        <li class="hn-item"><span class="hn-date">11/30</span><span><span class="hn-t">Cursorが「Grok Build」に名称変更</span><span class="hn-s">アプリや他社モデルの利用は従来どおり</span></span></li>
+        <li class="hn-item"><span class="hn-date">12/1</span><span><span class="hn-t">Gemini 4 Argon・CarbonのAPI料金が2倍に</span><span class="hn-s">$2/$10 → $4/$20（100万トークンあたり）</span></span></li>
+        <li class="hn-item"><span class="hn-date">12/1</span><span><span class="hn-t">Claude Designが本体に統合</span><span class="hn-s">単体サイトは12/14に終了。必要なら移行・保存を</span></span></li>
+        <li class="hn-item"><span class="hn-date">12/2</span><span><span class="hn-t">Gemini 4 Live／Live Translate公開</span><span class="hn-s">音声の応答が3倍超速く、70超の言語を通訳</span></span></li>
+        <li class="hn-item"><span class="hn-date">12/2</span><span><span class="hn-t">常時稼働エージェントDotsがChatGPT Plusにも</span><span class="hn-s">日本が対応地域かは未明記</span></span></li>
+        <li class="hn-item"><span class="hn-date">12/5</span><span><span class="hn-t">Anthropic・OpenAIが耐量子暗号への移行を前倒し</span><span class="hn-s">量子コンピューターでも破られにくい暗号へ（2027年前半まで）</span></span></li>
+      </ul>
+      <a href="#" class="hn-more" onclick="var b=document.querySelector('.mnav-btn[data-panel=&quot;p-data&quot;]');if(b){b.click();setTimeout(function(){var t=document.querySelector('.timeline');if(t)window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-160,behavior:'smooth'});},150);}return false;">すべての動きは「データ・分析」の年表へ →</a>
+    </aside>
     </div>
   </div>
 </section>
