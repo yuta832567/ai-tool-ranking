@@ -3799,7 +3799,7 @@ function triggerReveal() {
         obs.unobserve(e.target);
       }
     });
-  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
   document.querySelectorAll('.reveal:not(.in)').forEach(el => obs.observe(el));
 }
 triggerReveal();
