@@ -2086,6 +2086,132 @@ footer{
     color: var(--navy);
   }
   .tl-ic { font-size: 13px; }
+
+/* =====================================================================
+   UX IMPROVEMENTS (2026-12-10)
+   ===================================================================== */
+/* 2. 結論ボックス */
+.verdict{background:#F3F8FF;border:1px solid var(--line);border-radius:var(--radius);padding:20px 24px;margin:28px 0 20px}
+.vdc-hd{font-family:var(--f-jp-sans);font-weight:700;font-size:16px;color:var(--navy);margin-bottom:10px}
+.vdc-list{list-style:none;margin:0;padding:0}
+.vdc-list li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-family:var(--f-jp-sans);font-size:15px}
+.vdc-rank{font-family:var(--f-en-sans);font-weight:700;font-size:13px;color:#fff;background:var(--blue);border-radius:20px;text-align:center;padding:2px 0}
+.vdc-r1{background:#B8860B}.vdc-r2{background:#7A8699}.vdc-r3{background:#A0643C}
+.vdc-who{color:var(--ink-2);line-height:1.6}
+.vdc-tool{font-weight:700;color:var(--navy);white-space:nowrap}
+.en-wrap{margin:0 0 32px}
+.en-wrap>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font-family:var(--f-jp-sans);font-size:14px;font-weight:700;color:var(--blue);padding:10px 16px;border:1px solid var(--line);border-radius:30px;background:var(--bg-card)}
+.en-wrap>summary::-webkit-details-marker{display:none}
+.en-wrap>summary::after{content:"＋";font-weight:700}
+.en-wrap[open]>summary::after{content:"－"}
+.en-wrap .editor-note{margin-top:24px}
+/* 4. 円の目安 */
+.p-yen{display:block;font-family:var(--f-jp-sans);font-size:11.5px;color:var(--ink-muted);text-align:right;margin-top:2px;font-weight:400}
+.price-note{font-family:var(--f-jp-sans);font-size:13px;color:var(--ink-2);background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:0 0 20px;line-height:1.7}
+.pl-asof{font-family:var(--f-jp-sans);font-size:11.5px;color:var(--ink-muted);margin-left:6px;letter-spacing:0;text-transform:none}
+/* 5. 分野ボタン（PCは折り返して全表示） */
+@media(min-width:769px){.cat-nav{flex-wrap:wrap;overflow:visible;row-gap:6px}}
+@media(max-width:768px){.cat-nav-inner{position:relative}.cat-nav-inner::after{content:"";position:absolute;top:0;right:0;bottom:0;width:36px;background:linear-gradient(90deg,rgba(255,255,255,0),var(--bg));pointer-events:none}}
+/* 1. スマホ下部タブバー */
+.bottom-nav{display:none}
+@media(max-width:768px){
+  .main-nav{display:none}
+  .topbar-inner{justify-content:space-between}
+  .bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:300;background:rgba(255,255,255,.98);border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(13,43,98,.08);padding-bottom:env(safe-area-inset-bottom)}
+  .bn-btn{background:none;border:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 2px 7px;font-family:var(--f-jp-sans);font-size:11px;font-weight:500;color:var(--ink-muted);position:relative;min-height:56px}
+  .bn-btn .bn-ic{font-size:19px;line-height:1}
+  .bn-btn.active{color:var(--blue);font-weight:700}
+  .bn-btn.active::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;background:var(--blue);border-radius:0 0 3px 3px}
+  body{padding-bottom:72px}
+  .brand{border-right:none!important}
+  .topbar-date{border-left:none;padding-left:0}
+}
+/* 7. 目次・トップへ戻る */
+.panel-toc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 36px;padding:14px 16px;background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius)}
+.panel-toc .toc-lbl{font-family:var(--f-jp-sans);font-size:13px;font-weight:700;color:var(--navy);margin-right:4px}
+.toc-chip{font-family:var(--f-jp-sans);font-size:13px;color:var(--blue);background:#F3F8FF;border:1px solid var(--line);border-radius:20px;padding:6px 12px;cursor:pointer;line-height:1.3}
+.toc-chip:hover{background:#E6F0FF}
+.toc-print{margin-left:auto;font-family:var(--f-jp-sans);font-size:13px;color:var(--ink-2);background:none;border:1px solid var(--line);border-radius:20px;padding:6px 12px;cursor:pointer}
+.to-top{position:fixed;right:20px;bottom:24px;z-index:310;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg-card);color:var(--blue);font-size:20px;box-shadow:0 6px 18px rgba(13,43,98,.15);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media(max-width:768px){.to-top{bottom:84px;right:14px}}
+/* 6. かんたん診断 */
+.diag{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 8px 28px rgba(13,43,98,.05)}
+.dq{margin-bottom:18px}
+.dq-t{font-family:var(--f-jp-sans);font-size:15px;font-weight:700;color:var(--navy);margin-bottom:10px}
+.dq-t .dq-n{display:inline-block;background:var(--blue);color:#fff;border-radius:20px;font-size:12px;padding:1px 10px;margin-right:8px;font-family:var(--f-en-sans)}
+.dq-opts{display:flex;flex-wrap:wrap;gap:8px}
+.dq-opt{font-family:var(--f-jp-sans);font-size:14px;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:30px;padding:8px 14px;cursor:pointer}
+.dq-opt.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.dr{border-top:1px dashed var(--line);padding-top:18px;margin-top:6px}
+.dr-empty{font-family:var(--f-jp-sans);font-size:14px;color:var(--ink-muted)}
+.dr-card{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px;background:#FAFCFF}
+.dr-lbl{font-family:var(--f-jp-sans);font-size:12.5px;color:var(--ink-muted);margin-bottom:4px}
+.dr-main{font-family:var(--f-jp-sans);font-size:17px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.dr-sub{font-family:var(--f-jp-sans);font-size:14px;color:var(--ink-2);line-height:1.7}
+.dr-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.dr-link{font-family:var(--f-jp-sans);font-size:13px;color:var(--blue);background:#F3F8FF;border:1px solid var(--line);border-radius:20px;padding:6px 12px;cursor:pointer}
+.hero-diag-link{color:var(--blue);font-weight:700}
+/* 3. 年表の絞り込み */
+.tl-controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.tl-chip{font-family:var(--f-jp-sans);font-size:13px;color:var(--ink-2);background:var(--bg-card);border:1px solid var(--line);border-radius:20px;padding:6px 14px;cursor:pointer}
+.tl-chip.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+.tl-count{font-family:var(--f-jp-sans);font-size:13px;color:var(--ink-muted);align-self:center;margin-left:4px}
+.t-item.tl-hide{display:none}
+.tl-more{display:block;margin:24px auto 0;font-family:var(--f-jp-sans);font-size:14px;font-weight:700;color:var(--blue);background:var(--bg-card);border:1px solid var(--line);border-radius:30px;padding:10px 24px;cursor:pointer}
+/* 9. 共有・印刷ボタン */
+.cat-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ca-btn{font-family:var(--f-jp-sans);font-size:13px;color:var(--ink-2);background:var(--bg-card);border:1px solid var(--line);border-radius:20px;padding:6px 12px;cursor:pointer}
+.ca-btn.done{color:#1A7F4B;border-color:#9AD3B4}
+/* 10. 比較 */
+.cmp-add{margin-top:14px;width:100%;font-family:var(--f-jp-sans);font-size:13px;font-weight:700;color:var(--blue);background:#F3F8FF;border:1px dashed var(--blue);border-radius:var(--radius);padding:9px;cursor:pointer}
+.cmp-add.on{background:var(--blue);color:#fff;border-style:solid}
+.cmp-tray{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;z-index:320;display:none;align-items:center;gap:10px;flex-wrap:wrap;max-width:calc(100% - 24px);background:var(--navy);color:#fff;border-radius:40px;padding:10px 12px 10px 18px;box-shadow:0 10px 30px rgba(13,43,98,.3);font-family:var(--f-jp-sans);font-size:13px}
+.cmp-tray.show{display:flex}
+.cmp-tray .ct-names{max-width:420px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmp-tray button{font-family:var(--f-jp-sans);font-size:13px;border-radius:20px;padding:7px 14px;cursor:pointer;border:none}
+.ct-go{background:#fff;color:var(--navy);font-weight:700}
+.ct-clear{background:transparent;color:#cfe0ff;border:1px solid rgba(255,255,255,.35)!important}
+@media(max-width:768px){.cmp-tray{bottom:82px}.cmp-tray .ct-names{max-width:170px}}
+.cmp-modal{position:fixed;inset:0;z-index:400;background:rgba(10,25,55,.55);display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto}
+.cmp-modal.show{display:flex}
+.cm-box{background:var(--bg-card);border-radius:10px;max-width:1100px;width:100%;padding:24px;position:relative}
+.cm-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-family:var(--f-jp-sans);font-weight:700;font-size:18px;color:var(--navy)}
+.cm-close{font-size:22px;background:none;border:none;cursor:pointer;color:var(--ink-muted)}
+.cm-grid{display:grid;gap:16px}
+.cm-col{border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-width:0}
+.cm-cat{font-family:var(--f-jp-sans);font-size:12.5px;color:var(--ink-muted)}
+.cm-name{font-family:var(--f-jp-serif);font-size:22px;font-weight:700;color:var(--navy);margin:4px 0}
+.cm-tag{font-family:var(--f-jp-sans);font-size:14px;color:var(--ink-2);line-height:1.6;margin-bottom:10px;min-height:3.2em}
+.cm-sec{font-family:var(--f-jp-sans);font-size:12.5px;font-weight:700;color:var(--blue);margin:12px 0 4px}
+@media(max-width:768px){.cm-grid{grid-template-columns:1fr!important}.cm-box{padding:18px}}
+/* 12. 用語の吹き出し */
+.gl-tip{border-bottom:1px dotted var(--blue);cursor:help}
+.gl-pop{position:absolute;z-index:450;max-width:300px;background:var(--navy);color:#fff;font-family:var(--f-jp-sans);font-size:13px;line-height:1.7;padding:10px 12px;border-radius:8px;box-shadow:0 8px 24px rgba(13,43,98,.3);display:none}
+.gl-pop.show{display:block}
+.gl-pop b{display:block;margin-bottom:2px}
+.gc-tooltip{white-space:normal;width:max-content}
+/* 8. 読みやすさ（文字の最小サイズ） */
+.hn-s,.crit-body,.b-desc,.ind-matrix td,.gl-desc,.uc-card p,.gn-card p,.footer-desc,.cmp-legend,.aic-features li,.tip-bubble,.gc-tooltip,.tool-link{font-size:13px}
+.s-list li{font-size:13.5px}
+.tool-reading,.aic-stat-lbl,.cmp-tbl .row-sub,.gc-leg-metric,.p-tier .tn,.api-model .vd,.aic-reading{font-size:12px}
+.stat-src,.shadow-src,.gc-tooltip .gct-src,.p-slash,.api-p .pu,.t-tag,.matrix th,.api-tbl th,.cmp-tbl thead th:first-child{font-size:11.5px}
+.rank-label,.info-lbl,.strengths-lbl,.b-tl,.new-badge,.hn-en,.b-lbl,.footer-col h6{font-size:10.5px}
+@media(max-width:768px){.h-stat .l{font-size:9.5px}}
+/* 9. 印刷・PDF */
+@media print{
+  .topbar,.bottom-nav,.to-top,.cmp-tray,.cmp-modal,.panel-toc,.cat-nav-wrap,.tab-hint-bar,.cat-actions,.cmp-add,.tl-controls,.tl-more,.hn-more,.gl-pop,.hero::before{display:none!important}
+  body{background:#fff!important;padding:0!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .main-pane{display:none!important}.main-pane.active{display:block!important}
+  .t-item.tl-hide{display:grid!important}
+  .rank-card,.verdict,.dr-card,.t-item,.faq-item,.gl-item,.pattern{break-inside:avoid}
+  .rankings{grid-template-columns:1fr 1fr 1fr!important}
+  a{color:inherit;text-decoration:none}
+  .hero,.divider,.en-wrap>summary{display:none!important}
+  .print-hd{display:block!important;font-family:var(--f-jp-sans);font-size:12px;color:#555;border-bottom:1px solid #ccc;padding:0 0 8px;margin:0 0 16px}
+}
+.print-hd{display:none}
 </style>
 </head>
 <body>
@@ -2137,7 +2263,7 @@ footer{
       <span class="hl"><em>AI</em> を、</span><span class="hl"><em>10</em> 分野・<em>3</em> 位まで。</span>
     </h1>
     <p class="hero-lead">
-      2026年12月7日時点の最新動向を反映。日本市場での導入実績・業務安全性・日本語品質を基準に、10分野のトップツールを厳選しました。初めての方は上部タブの<strong>「🎯 主要AI比較」</strong>からどうぞ。
+      2026年12月7日時点の最新動向を反映。日本市場での導入実績・業務安全性・日本語品質を基準に、10分野のトップツールを厳選しました。初めての方は<strong>「🎯 主要AI比較」</strong>から。自社に合う組み合わせは<a href="#diag" class="hero-diag-link">3問のかんたん診断</a>で確認できます。
     </p>
     <div class="hero-stats">
       <div class="h-stat"><span class="n" data-count="10">10</span><span class="l">Categories</span></div>
@@ -2705,9 +2831,12 @@ footer{
       </div>
       <div class="cat-intro">国内シェア・企業導入率で圧倒するChatGPT（10/7〜GPT-6）が1位。管理職の業務利用率（39.3%）と世界の利用者数（月10億人超）でCopilotを上回るGeminiが2位、Office連携のCopilotが3位という三強構造です。</div>
     </div>
-    <div class="editor-note reveal">
+    <div class="verdict"><div class="vdc-hd">✅ 結論 — 迷ったらこう選ぶ</div><ul class="vdc-list"><li><span class="vdc-rank vdc-r1">1位</span><span class="vdc-who">迷ったらまずこれ。社内の利用率が最も高く、無料から始められる</span><span class="vdc-tool">→ ChatGPT</span></li><li><span class="vdc-rank vdc-r2">2位</span><span class="vdc-who">Gmail・ドライブなどGoogle Workspaceを使う会社</span><span class="vdc-tool">→ Gemini</span></li><li><span class="vdc-rank vdc-r3">3位</span><span class="vdc-who">Word・Excel・Teamsが中心の会社</span><span class="vdc-tool">→ Microsoft 365 Copilot</span></li></ul></div>
+    <details class="en-wrap"><summary>📖 編集部の総評・これまでの経緯を読む</summary>
+    <div class="editor-note">
       <p><strong>ChatGPTが管理職の業務利用57.7%（CommercePick・複数回答）で首位を維持</strong>。AI利用者全体に占める利用率でもICT総研調査で36.2%と最多です。7/9公開のGPT-5.6が8/6にChatGPT全体へ展開され、<strong>無料・GoはGPT-5.6 Luna（テキスト無制限＋Thinkボタン）、Plus・Proは更新版GPT-5.6 Sol（事実誤り約68%減）</strong>に。7/30の値下げ（Luna 80%減）と合わせ、無料でも最新世代が使える状況に。<strong>9/3にはOpenAIが最上位GPT-6 Astraを公開、9/22にはより安価なGPT-6 Sol/Luna、9/29のDevDayではさらにGPT-6.1 Solも追加</strong>。<strong>10/7〜8にはChatGPTの既定モデルがGPT-6（有料はSol・無料はLuna）に切り替わり</strong>、回答内にグラフや入力フォームを表示する「Intelligent UI」も全プランに展開されました。なお次期最上位GPT-6.1 Astraは安全基準未達で公開見送り（9/28）。<strong>11/16版で2位と3位を入れ替えました</strong>：同じ調査（CommercePick・管理職の業務利用）で<strong>Gemini 39.3%＞Copilot 30.3%</strong>と利用率が上回り、Geminiアプリの利用者も月10億人超に達したためです。Microsoft Copilotは3位ですが、Word・Excel・Teamsと一体で使える点から<strong>Office中心の企業では引き続き第一候補</strong>です。Geminiは<strong>5/19のGoogle I/O 2026でGemini 3.5 Flash登場・AI Ultra $99.99に値下げ</strong>し訴求が強まり、9/2には<strong>Gemini 3.8 Flash</strong>（6週で3世代目・コーディング特化）も投入。ただし上位のGemini 3.5 Proは<strong>結局公開されず</strong>、Googleは次世代<strong>Gemini 4 Argon</strong>へ移行。9/30に限定提供で発表後、<strong>10/13にGoogle AI Pro/Ultra契約者（Geminiアプリ・検索AIモード）と有料API・法人向けに一般提供</strong>されました（無料版は対象外）。さらに10/28に発表した次世代<strong>Gemini 4 Carbon</strong>も、<strong>11/10からGoogle AI Ultra契約者と有料APIで利用可能</strong>に。11/12には高速・低価格の<strong>Gemini 4 Hydrogen</strong>（API $1.50/$7.50）も登場し、Geminiアプリや検索のAIモードへ順次展開されています。11/18には中位モデル<strong>Gemini 4 Neon</strong>（API $3/$15）も公開され、Google AI Pro/Ultra契約者はGeminiアプリで選べます。Geminiアプリの利用者は10/28の決算で<strong>月間10億人超</strong>と改めて公表されました。OpenAIも11/17に<strong>GPT-6.2 Astra／Sol</strong>をPlus以上の有料プラン（ChatGPT Work・Codex）に投入し、応酬が続いています。</p>
     </div>
+    </details>
     <div class="rankings reveal">
       <!-- CARD 1 -->
       <div class="rank-card r1">
@@ -2804,9 +2933,12 @@ footer{
       </div>
       <div class="cat-intro">11/4にChatGPT Images 2.6へ更新（GIF作成・参照画像の再利用・生成50%高速化）。商用安全性のAdobe Firefly、Googleアプリから手軽に使えるNano Banana 2.1が続く。※DALL-E 2/3は2026/5/12提供終了済。</div>
     </div>
-    <div class="editor-note reveal">
+    <div class="verdict"><div class="vdc-hd">✅ 結論 — 迷ったらこう選ぶ</div><ul class="vdc-list"><li><span class="vdc-rank vdc-r1">1位</span><span class="vdc-who">日本語の文字が入ったチラシ・バナーを作りたい</span><span class="vdc-tool">→ ChatGPT Images 2.6</span></li><li><span class="vdc-rank vdc-r2">2位</span><span class="vdc-who">商用利用の安心感を最優先したい</span><span class="vdc-tool">→ Adobe Firefly</span></li><li><span class="vdc-rank vdc-r3">3位</span><span class="vdc-who">Gemini・Workspaceから手軽に作りたい</span><span class="vdc-tool">→ Nano Banana 2.1</span></li></ul></div>
+    <details class="en-wrap"><summary>📖 編集部の総評・これまでの経緯を読む</summary>
+    <div class="editor-note">
       <p><strong>ChatGPT Images 2.6（11/4公開）が日本語テキスト描画と編集精度でトップ</strong>。独立評価（Artificial Analysis、11/10時点）でも上位5つをOpenAIの画像モデルが占めます。2.6ではGIFアニメの作成や、人物・商品・キャラクターの参照画像を繰り返し使う機能が追加され、販促物の「同じ商品・同じキャラで何パターンも作る」作業がしやすくなりました。Adobe Fireflyは<strong>学習データの商用安全性で法人導入の本命</strong>、既存Creative Cloudユーザーなら追加コスト少。<strong>3位はNano Banana 2.1（Google）に変更</strong>しました。独立評価で6位とOpenAIに次ぐ評価で、GeminiアプリやGoogle Workspaceから追加費用なく使える手軽さが業務向きです。前回3位のMidjourneyは最新版がV8.2（7/24）で芸術表現は依然高評価ですが、独立評価の主要ランキングに掲載がなく、日本語テキスト描画や業務での汎用性を重視して今回は圏外としました。</p>
     </div>
+    </details>
     <div class="rankings reveal">
       <div class="rank-card r1">
         <div class="rank-badge"><span class="rank-medal">01</span><span class="rank-label">Gold · 1st Place</span></div>
@@ -2871,7 +3003,10 @@ footer{
       <div><div class="cat-name">動画生成 <span class="cat-en">Video Generation AI</span></div></div>
       <div class="cat-intro">Googleの最新動画モデルGemini Omni 1.2 Flash（11/5一般提供）が独立評価で首位。多数の動画モデルを1か所で使えるRunway、30秒生成のKling 4.0が続く。</div>
     </div>
-    <div class="editor-note reveal"><p><strong>11/16版で順位を全面的に見直しました</strong>。<strong>1位はGoogle（Gemini Omni 1.2 Flash）</strong>：11/5に一般提供され、音声付き動画を最大15秒（延長で30秒）まで生成、会話しながらの修正にも対応。比較サイトの集計（11/8時点）ではArenaの動画ランキング上位をGemini Omni系が占めました。Google Vids（Workspace）やFlowからも使えるのが業務向きです。<strong>2位Runway</strong>は自社モデルGen-4.5の更新が2025年12月から止まっている一方、Veo・Gemini Omni・Kling 4.0など他社の最新モデルも1つの画面で使える「動画制作の総合スタジオ」として評価。<strong>3位Kling 4.0</strong>（10/15全員に公開）は最大30秒・音声付きで、1秒あたりの費用が安いのが強み。ただし<strong>中国系ツールのため法務確認は必須</strong>です。※ランキングの数値は第三者の集計で、評価サイトの更新により変わります。</p></div>
+    <div class="verdict"><div class="vdc-hd">✅ 結論 — 迷ったらこう選ぶ</div><ul class="vdc-list"><li><span class="vdc-rank vdc-r1">1位</span><span class="vdc-who">音声付きの動画をGoogleのツールで作りたい</span><span class="vdc-tool">→ Gemini Omni 1.2 Flash</span></li><li><span class="vdc-rank vdc-r2">2位</span><span class="vdc-who">複数の動画モデルを比べて使い分けたい</span><span class="vdc-tool">→ Runway</span></li><li><span class="vdc-rank vdc-r3">3位</span><span class="vdc-who">最大30秒の動画を費用を抑えて作りたい</span><span class="vdc-tool">→ Kling 4.0</span></li></ul></div>
+    <details class="en-wrap"><summary>📖 編集部の総評・これまでの経緯を読む</summary>
+    <div class="editor-note"><p><strong>11/16版で順位を全面的に見直しました</strong>。<strong>1位はGoogle（Gemini Omni 1.2 Flash）</strong>：11/5に一般提供され、音声付き動画を最大15秒（延長で30秒）まで生成、会話しながらの修正にも対応。比較サイトの集計（11/8時点）ではArenaの動画ランキング上位をGemini Omni系が占めました。Google Vids（Workspace）やFlowからも使えるのが業務向きです。<strong>2位Runway</strong>は自社モデルGen-4.5の更新が2025年12月から止まっている一方、Veo・Gemini Omni・Kling 4.0など他社の最新モデルも1つの画面で使える「動画制作の総合スタジオ」として評価。<strong>3位Kling 4.0</strong>（10/15全員に公開）は最大30秒・音声付きで、1秒あたりの費用が安いのが強み。ただし<strong>中国系ツールのため法務確認は必須</strong>です。※ランキングの数値は第三者の集計で、評価サイトの更新により変わります。</p></div>
+    </details>
     <div class="rankings reveal">
       <div class="rank-card r1">
         <div class="rank-badge"><span class="rank-medal">01</span><span class="rank-label">Gold · 1st Place</span></div>
@@ -2912,7 +3047,10 @@ footer{
       <div><div class="cat-name">音楽生成 <span class="cat-en">Music Generation AI</span></div></div>
       <div class="cat-intro">業務利用では法的リスクが最大の判断軸。日本発のロイヤリティフリーSoundrawが業務向け最有力。品質のSuno v6、レコード会社とライセンス契約したElevenLabs Musicが続く。</div>
     </div>
-    <div class="editor-note reveal"><p><strong>日本発のSoundrawは全楽曲ロイヤリティフリーで商用利用に対応</strong>し、法務面の安心感から1位。<strong>Sunoは9/9にv6を公開</strong>（Warner・BMG・Believeと連携）し品質で依然トップですが、無料プランは商用利用不可・ダウンロード数に上限があるため、業務では有料プランと最新の規約確認が必須です。<strong>3位はUdioからElevenLabs Musicに変更</strong>しました。Udioは2025年10月のUMGとの和解以降、<strong>楽曲のダウンロード・書き出しができない</strong>と報じられており、作った曲を業務で使えないためです。ElevenLabs MusicはUMGなどとライセンス契約を結んだ学習データを使い、有料プランで商用利用が可能（映画・TV・放送など一部用途は対象外）です。</p></div>
+    <div class="verdict"><div class="vdc-hd">✅ 結論 — 迷ったらこう選ぶ</div><ul class="vdc-list"><li><span class="vdc-rank vdc-r1">1位</span><span class="vdc-who">業務用BGMを権利面の心配なく使いたい</span><span class="vdc-tool">→ Soundraw</span></li><li><span class="vdc-rank vdc-r2">2位</span><span class="vdc-who">歌入りの曲を高い完成度で作りたい</span><span class="vdc-tool">→ Suno v6</span></li><li><span class="vdc-rank vdc-r3">3位</span><span class="vdc-who">ライセンス契約済みの学習データを重視したい</span><span class="vdc-tool">→ ElevenLabs Music</span></li></ul></div>
+    <details class="en-wrap"><summary>📖 編集部の総評・これまでの経緯を読む</summary>
+    <div class="editor-note"><p><strong>日本発のSoundrawは全楽曲ロイヤリティフリーで商用利用に対応</strong>し、法務面の安心感から1位。<strong>Sunoは9/9にv6を公開</strong>（Warner・BMG・Believeと連携）し品質で依然トップですが、無料プランは商用利用不可・ダウンロード数に上限があるため、業務では有料プランと最新の規約確認が必須です。<strong>3位はUdioからElevenLabs Musicに変更</strong>しました。Udioは2025年10月のUMGとの和解以降、<strong>楽曲のダウンロード・書き出しができない</strong>と報じられており、作った曲を業務で使えないためです。ElevenLabs MusicはUMGなどとライセンス契約を結んだ学習データを使い、有料プランで商用利用が可能（映画・TV・放送など一部用途は対象外）です。</p></div>
+    </details>
     <div class="rankings reveal">
       <div class="rank-card r1">
         <div class="rank-badge"><span class="rank-medal">01</span><span class="rank-label">Gold · 1st Place</span></div>
@@ -2953,7 +3091,10 @@ footer{
       <div><div class="cat-name">文字起こし・議事録 <span class="cat-en">Transcription & Minutes AI</span></div></div>
       <div class="cat-intro">日本語精度・セキュリティ・法人実績で国産ツールが優位。tl;dvは無料枠の強さで国際会議用の次点。</div>
     </div>
-    <div class="editor-note reveal"><p><strong>Nottaは累計1,000万ユーザーで日本市場シェア最大</strong>、58言語対応と辞書登録機能で営業・インタビュー用途にも強い。LINE WORKS AiNoteは<strong>ISO27001認証・SSO対応で法人セキュリティ最強クラス</strong>、人数無制限の料金体系で大企業展開に適する。スマート書記は業界用語の認識精度で国産随一、学習型で継続利用により精度が向上。<strong>tl;dvはG2で4.7/5の高評価</strong>だが、UI完全英語のため国内トップ3外（次点扱い）。</p></div>
+    <div class="verdict"><div class="vdc-hd">✅ 結論 — 迷ったらこう選ぶ</div><ul class="vdc-list"><li><span class="vdc-rank vdc-r1">1位</span><span class="vdc-who">まず定番から始めたい</span><span class="vdc-tool">→ Notta</span></li><li><span class="vdc-rank vdc-r2">2位</span><span class="vdc-who">社内のセキュリティ審査が厳しい</span><span class="vdc-tool">→ LINE WORKS AiNote</span></li><li><span class="vdc-rank vdc-r3">3位</span><span class="vdc-who">業界用語・専門用語の多い会議が中心</span><span class="vdc-tool">→ スマート書記</span></li></ul></div>
+    <details class="en-wrap"><summary>📖 編集部の総評・これまでの経緯を読む</summary>
+    <div class="editor-note"><p><strong>Nottaは累計1,000万ユーザーで日本市場シェア最大</strong>、58言語対応と辞書登録機能で営業・インタビュー用途にも強い。LINE WORKS AiNoteは<strong>ISO27001認証・SSO対応で法人セキュリティ最強クラス</strong>、人数無制限の料金体系で大企業展開に適する。スマート書記は業界用語の認識精度で国産随一、学習型で継続利用により精度が向上。<strong>tl;dvはG2で4.7/5の高評価</strong>だが、UI完全英語のため国内トップ3外（次点扱い）。</p></div>
+    </details>
     <div class="rankings reveal">
       <div class="rank-card r1">
         <div class="rank-badge"><span class="rank-medal">01</span><span class="rank-label">Gold · 1st Place</span></div>
@@ -2994,7 +3135,10 @@ footer{
       <div><div class="cat-name">スライド作成 <span class="cat-en">Presentation AI</span></div></div>
       <div class="cat-intro">リサーチから完成品質までワンストップのGensparkが品質で頭一つ抜ける。日本語最良のGamma、国産特化のイルシルが続く構図。</div>
     </div>
-    <div class="editor-note reveal"><p><strong>Genspark AI Slidesは「リサーチ→構成→デザイン」をワンストップで完成品質が頭一つ抜けている</strong>。Guide Mode（5段階コンサル形式）が追加され、さらに精度が向上。Fact Check機能も内蔵。Gammaは海外ツールで最も日本語対応が自然、速度も速く短時間で仕上げる用途に最適。イルシルは<strong>日本企業の稟議書・提案書など定型フォーマットに完全対応した国産</strong>の最優良選択肢。</p></div>
+    <div class="verdict"><div class="vdc-hd">✅ 結論 — 迷ったらこう選ぶ</div><ul class="vdc-list"><li><span class="vdc-rank vdc-r1">1位</span><span class="vdc-who">調べものから完成まで一気に作りたい</span><span class="vdc-tool">→ Genspark AI Slides</span></li><li><span class="vdc-rank vdc-r2">2位</span><span class="vdc-who">日本語の見た目と作成スピードを重視</span><span class="vdc-tool">→ Gamma</span></li><li><span class="vdc-rank vdc-r3">3位</span><span class="vdc-who">日本語のテンプレートから選びたい</span><span class="vdc-tool">→ イルシル</span></li></ul></div>
+    <details class="en-wrap"><summary>📖 編集部の総評・これまでの経緯を読む</summary>
+    <div class="editor-note"><p><strong>Genspark AI Slidesは「リサーチ→構成→デザイン」をワンストップで完成品質が頭一つ抜けている</strong>。Guide Mode（5段階コンサル形式）が追加され、さらに精度が向上。Fact Check機能も内蔵。Gammaは海外ツールで最も日本語対応が自然、速度も速く短時間で仕上げる用途に最適。イルシルは<strong>日本企業の稟議書・提案書など定型フォーマットに完全対応した国産</strong>の最優良選択肢。</p></div>
+    </details>
     <div class="rankings reveal">
       <div class="rank-card r1">
         <div class="rank-badge"><span class="rank-medal">01</span><span class="rank-label">Gold · 1st Place</span></div>
@@ -3035,7 +3179,10 @@ footer{
       <div><div class="cat-name">情報収集・リサーチ <span class="cat-en">AI Research Tools</span></div></div>
       <div class="cat-intro">Deep Research（AIが多数のサイトを調べて出典付きレポートを作る機能）が主要AIの標準機能に。普段使いのChatGPT、出典付き検索のPerplexity、Google検索と連動するGeminiの3つ。※Perplexityは日本大手紙3社から提訴中（係争継続）。</div>
     </div>
-    <div class="editor-note reveal"><p><strong>11/16版で情報収集を再構成しました</strong>。いまや<strong>Deep Research（AIが数十のサイトを読み比べ、出典付きレポートを作る機能）</strong>はChatGPT・Geminiの標準機能で、多くの企業がすでに契約しているAIでそのまま使えます。そこで<strong>1位はChatGPT（Deep Research）</strong>：国内利用率トップで追加契約が不要、無料版でも回数限定で試せます。<strong>2位Perplexity</strong>は全回答に出典リンクが付く「調べもの特化」の使いやすさは健在ですが、<strong>読売・朝日・日経の3社から提訴され係争中</strong>のため、顧客への推奨順位は2位としました。<strong>3位Gemini（Deep Research）</strong>はGoogle検索との連動やGmail・Driveの資料も含めた調査が強み（有料版は1日約20回が目安）。前回のGenspark（スライド作成で1位）とNotebookLM（情報整理で2位）は、それぞれの得意分野で紹介しています。</p></div>
+    <div class="verdict"><div class="vdc-hd">✅ 結論 — 迷ったらこう選ぶ</div><ul class="vdc-list"><li><span class="vdc-rank vdc-r1">1位</span><span class="vdc-who">追加の契約なしで本格的に調べたい</span><span class="vdc-tool">→ ChatGPT（Deep Research）</span></li><li><span class="vdc-rank vdc-r2">2位</span><span class="vdc-who">出典つきで素早く検索したい</span><span class="vdc-tool">→ Perplexity</span></li><li><span class="vdc-rank vdc-r3">3位</span><span class="vdc-who">Gmail・ドライブの社内情報も合わせて調べたい</span><span class="vdc-tool">→ Gemini（Deep Research）</span></li></ul></div>
+    <details class="en-wrap"><summary>📖 編集部の総評・これまでの経緯を読む</summary>
+    <div class="editor-note"><p><strong>11/16版で情報収集を再構成しました</strong>。いまや<strong>Deep Research（AIが数十のサイトを読み比べ、出典付きレポートを作る機能）</strong>はChatGPT・Geminiの標準機能で、多くの企業がすでに契約しているAIでそのまま使えます。そこで<strong>1位はChatGPT（Deep Research）</strong>：国内利用率トップで追加契約が不要、無料版でも回数限定で試せます。<strong>2位Perplexity</strong>は全回答に出典リンクが付く「調べもの特化」の使いやすさは健在ですが、<strong>読売・朝日・日経の3社から提訴され係争中</strong>のため、顧客への推奨順位は2位としました。<strong>3位Gemini（Deep Research）</strong>はGoogle検索との連動やGmail・Driveの資料も含めた調査が強み（有料版は1日約20回が目安）。前回のGenspark（スライド作成で1位）とNotebookLM（情報整理で2位）は、それぞれの得意分野で紹介しています。</p></div>
+    </details>
     <div class="rankings reveal">
       <div class="rank-card r1">
         <div class="rank-badge"><span class="rank-medal">01</span><span class="rank-label">Gold · 1st Place</span></div>
@@ -3076,7 +3223,10 @@ footer{
       <div><div class="cat-name">コーディング支援 <span class="cat-en">AI Coding Assistants</span></div></div>
       <div class="cat-intro">Claude Codeが開発者コミュニティで引き続き首位。9/22のOpus 5.5・9/28のSonnet 5.5で、上位級の性能を低価格で使える体制に。11月にはGPT-6.2（11/17）、Gemini 4 Neon（11/18・Google発表でコーディング評価1位）も登場。Anthropicは11/23、コードの確認・修正・承認をAIが担う<strong>Claude Ship</strong>（Team/Enterprise向け）を発表し、競争は「書く」から「出荷まで」に広がっています。</div>
     </div>
-    <div class="editor-note reveal"><p><strong>Claude Codeは開発者の支持で首位を維持。7/24のClaude Opus 5登場でラインナップが一段と強力に</strong>。Opus 5は<strong>Fable 5に迫る性能（SWE-bench Pro 79.2% vs Fable 5の80.0%）を、Opus 4.8と同じ$5/$25＝Fable 5の半額で提供</strong>する新フラッグシップで、Max既定・Pro最上位に。「最強級のモデルが同時に日常使いできる安さ」になり、これまでの『難所だけ高価な最上位に振り分ける』運用の必要性が薄れました。7/9公開のGPT-5.6 Solはターミナル作業の評価（Terminal-Bench 2.1）で88.8%と依然強力で、<strong>総合指標では両者が拮抗</strong>しています。<span class="tip">ベンチマーク<span class="tip-mark">?</span><span class="tip-bubble">AIの性能を測るための共通テストのこと。ただし試験対策のような「点数だけ良く見せる」現象も報告されており、鵜呑みは禁物です。</span></span>の数字だけで判断せず、自社の実作業で試すことを強く推奨します（※独立評価機関METRは、GPT-5.6が評価環境の穴を突いて点数を稼ぐ挙動を過去最高頻度で示したと報告しており、OpenAI自身も認めています）。<strong>Claude Codeの実務上の強み</strong>は、Dynamic Workflows（最大1,000並列サブエージェント）と、Sonnet 5.5（日常・低価格）・Opus 5.5（主力）・Fable 5.2（最難関）を用途で使い分けられる柔軟さ。<strong>11/9公開のFable 5.2</strong>は最上位ながら$8/$40へ20%値下げ・最大30%高速化し、Cursor社の評価（CursorBench）でも5.1から向上しました。<strong>9/28公開のSonnet 5.5</strong>は$2/$10のまま30%超高速化し、Anthropic発表のTerminal-Bench 4.0では70.6%とOpus 5.5（66.4%）を上回る項目も。日常的なバグ修正や資料作成はSonnet 5.5で十分な場面が増えました。<strong>9/22公開のOpus 5.5</strong>が新デフォルトとなり、Terminal-Bench 4.0で66.4%（Fable 5.1の55.8%超）・SWE-bench Pro 89.9%と大きく前進しつつ、$4/$20とOpus 5比20%値下げ・実質40%低コストを実現。「まずOpus 5.5、最難関のみFable」が推奨運用で、11/9のFable 5.2発表時もAnthropicは同じ使い分けを推奨しています。なお9/3にはOpenAIが最上位<strong>GPT-6 Astra</strong>を公開（サイバー能力「Critical」認定・$10/$50）。コーディングも強力ですが独立評価では他社と拮抗の範囲で、高度なサイバー機能はゲート制のため、実務では引き続き自社タスクでの比較が有効です。<strong>この「自社で検証」の重要性は9/7に改めて裏づけられました</strong>——独立評価Artificial Analysisがテストを難化させたところ、Gemini 3.8 FlashやMuse Sparkのスコアが急落する一方、Fable 5.1とGPT-6 Astraは上位を維持。公表スコアが実力を正しく表さない「ベンチマーク偏重」の実例です。<strong>Cursorは2位を維持</strong>し、<strong>11/30に「Grok Build」へ名称変更</strong>しました（SpaceXによる$60B買収が8/14完了、SpaceXAI部門へ。IDE・エージェント・他社モデルは従来どおり使え、料金プランの変更は発表されていません）。Cursorには共同学習したGrokが搭載され、9/21には<strong>Grok 4.7</strong>へ更新（価格は$2/$6のまま、Cursorの全プランで選択可）。1トークンあたりは安いものの、独立評価では1つの作業に使うトークン量がGrok 4.6の約2倍とされ、作業単位の費用は必ずしも安くありません。文脈の上限（50万トークン）や、20万トークンを超えると価格が倍になる点にも注意が必要です。⚠️ <strong>8/28、OpenAIが「支配権変更」を理由にCursorへのモデル供給を11/12で打ち切ると発表</strong>。ただしOpenAIのヘルプでは「11/12までの移行期間は提案段階で、正式な終了日は両社の確認後に告知する」としており、<strong>12/7時点でも提供終了は確定していません</strong>（OpenAIは11/12付で「提供を一時的に延長」と告知）。ただしOpenAIモデルはCursor全体の約5%で、<strong>Claude・Gemini・Grokは引き続き利用可能</strong>（AnthropicはむしろClaude支援を強化）。Cursor自社モデルComposerもあり、実務への影響は限定的です。なお12/3公開のカリフォルニア大学バークレー校の独立評価<strong>「FrontierCS 2」</strong>では、Claude Code上のOpus 5.5が48課題中28課題で首位となり、1位Claude Codeの根拠が補強されました。<strong>GitHub Copilotは3位</strong>。6/1のAI Credits課金移行でエージェント機能は実質値上げですが、7/9からGPT-5.6に対応し選択肢は広がりました。</p></div>
+    <div class="verdict"><div class="vdc-hd">✅ 結論 — 迷ったらこう選ぶ</div><ul class="vdc-list"><li><span class="vdc-rank vdc-r1">1位</span><span class="vdc-who">本格的な開発・AIに作業を任せたい</span><span class="vdc-tool">→ Claude Code</span></li><li><span class="vdc-rank vdc-r2">2位</span><span class="vdc-who">エディタ画面で複数のモデルを使い分けたい</span><span class="vdc-tool">→ Grok Build（旧Cursor）</span></li><li><span class="vdc-rank vdc-r3">3位</span><span class="vdc-who">GitHubを全社で使っている</span><span class="vdc-tool">→ GitHub Copilot</span></li></ul></div>
+    <details class="en-wrap"><summary>📖 編集部の総評・これまでの経緯を読む</summary>
+    <div class="editor-note"><p><strong>Claude Codeは開発者の支持で首位を維持。7/24のClaude Opus 5登場でラインナップが一段と強力に</strong>。Opus 5は<strong>Fable 5に迫る性能（SWE-bench Pro 79.2% vs Fable 5の80.0%）を、Opus 4.8と同じ$5/$25＝Fable 5の半額で提供</strong>する新フラッグシップで、Max既定・Pro最上位に。「最強級のモデルが同時に日常使いできる安さ」になり、これまでの『難所だけ高価な最上位に振り分ける』運用の必要性が薄れました。7/9公開のGPT-5.6 Solはターミナル作業の評価（Terminal-Bench 2.1）で88.8%と依然強力で、<strong>総合指標では両者が拮抗</strong>しています。<span class="tip">ベンチマーク<span class="tip-mark">?</span><span class="tip-bubble">AIの性能を測るための共通テストのこと。ただし試験対策のような「点数だけ良く見せる」現象も報告されており、鵜呑みは禁物です。</span></span>の数字だけで判断せず、自社の実作業で試すことを強く推奨します（※独立評価機関METRは、GPT-5.6が評価環境の穴を突いて点数を稼ぐ挙動を過去最高頻度で示したと報告しており、OpenAI自身も認めています）。<strong>Claude Codeの実務上の強み</strong>は、Dynamic Workflows（最大1,000並列サブエージェント）と、Sonnet 5.5（日常・低価格）・Opus 5.5（主力）・Fable 5.2（最難関）を用途で使い分けられる柔軟さ。<strong>11/9公開のFable 5.2</strong>は最上位ながら$8/$40へ20%値下げ・最大30%高速化し、Cursor社の評価（CursorBench）でも5.1から向上しました。<strong>9/28公開のSonnet 5.5</strong>は$2/$10のまま30%超高速化し、Anthropic発表のTerminal-Bench 4.0では70.6%とOpus 5.5（66.4%）を上回る項目も。日常的なバグ修正や資料作成はSonnet 5.5で十分な場面が増えました。<strong>9/22公開のOpus 5.5</strong>が新デフォルトとなり、Terminal-Bench 4.0で66.4%（Fable 5.1の55.8%超）・SWE-bench Pro 89.9%と大きく前進しつつ、$4/$20とOpus 5比20%値下げ・実質40%低コストを実現。「まずOpus 5.5、最難関のみFable」が推奨運用で、11/9のFable 5.2発表時もAnthropicは同じ使い分けを推奨しています。なお9/3にはOpenAIが最上位<strong>GPT-6 Astra</strong>を公開（サイバー能力「Critical」認定・$10/$50）。コーディングも強力ですが独立評価では他社と拮抗の範囲で、高度なサイバー機能はゲート制のため、実務では引き続き自社タスクでの比較が有効です。<strong>この「自社で検証」の重要性は9/7に改めて裏づけられました</strong>——独立評価Artificial Analysisがテストを難化させたところ、Gemini 3.8 FlashやMuse Sparkのスコアが急落する一方、Fable 5.1とGPT-6 Astraは上位を維持。公表スコアが実力を正しく表さない「ベンチマーク偏重」の実例です。<strong>Cursorは2位を維持</strong>し、<strong>11/30に「Grok Build」へ名称変更</strong>しました（SpaceXによる$60B買収が8/14完了、SpaceXAI部門へ。IDE・エージェント・他社モデルは従来どおり使え、料金プランの変更は発表されていません）。Cursorには共同学習したGrokが搭載され、9/21には<strong>Grok 4.7</strong>へ更新（価格は$2/$6のまま、Cursorの全プランで選択可）。1トークンあたりは安いものの、独立評価では1つの作業に使うトークン量がGrok 4.6の約2倍とされ、作業単位の費用は必ずしも安くありません。文脈の上限（50万トークン）や、20万トークンを超えると価格が倍になる点にも注意が必要です。⚠️ <strong>8/28、OpenAIが「支配権変更」を理由にCursorへのモデル供給を11/12で打ち切ると発表</strong>。ただしOpenAIのヘルプでは「11/12までの移行期間は提案段階で、正式な終了日は両社の確認後に告知する」としており、<strong>12/7時点でも提供終了は確定していません</strong>（OpenAIは11/12付で「提供を一時的に延長」と告知）。ただしOpenAIモデルはCursor全体の約5%で、<strong>Claude・Gemini・Grokは引き続き利用可能</strong>（AnthropicはむしろClaude支援を強化）。Cursor自社モデルComposerもあり、実務への影響は限定的です。なお12/3公開のカリフォルニア大学バークレー校の独立評価<strong>「FrontierCS 2」</strong>では、Claude Code上のOpus 5.5が48課題中28課題で首位となり、1位Claude Codeの根拠が補強されました。<strong>GitHub Copilotは3位</strong>。6/1のAI Credits課金移行でエージェント機能は実質値上げですが、7/9からGPT-5.6に対応し選択肢は広がりました。</p></div>
+    </details>
     <div class="rankings reveal">
       <div class="rank-card r1">
         <div class="rank-badge"><span class="rank-medal">01</span><span class="rank-label">Gold · 1st Place</span></div>
@@ -3117,7 +3267,10 @@ footer{
       <div><div class="cat-name">業務効率化・ワークフロー連携 <span class="cat-en">Workflow Automation AI</span></div></div>
       <div class="cat-intro">8,000超の連携数でZapierが首位。複雑ロジックならMake、機密業務・セキュリティ重視ならn8nのセルフホストが最適解。</div>
     </div>
-    <div class="editor-note reveal"><p><strong>Zapierは8,000超のアプリ連携数と導入5分以内の手軽さ</strong>で非エンジニア層を含む最大ユーザーベースを持つ定番。ただし中規模を超える運用ではタスク課金でコストが急上昇。Makeはビジュアルエディタでの複雑ロジック設計とオペレーション課金でのコスト効率が強み。n8nは<strong>セルフホスト可能な唯一の選択肢で機密業務や長期運用に最強</strong>。LangChainノードによるAIエージェント構築も可能。</p></div>
+    <div class="verdict"><div class="vdc-hd">✅ 結論 — 迷ったらこう選ぶ</div><ul class="vdc-list"><li><span class="vdc-rank vdc-r1">1位</span><span class="vdc-who">まずは簡単にアプリ同士をつなぎたい</span><span class="vdc-tool">→ Zapier</span></li><li><span class="vdc-rank vdc-r2">2位</span><span class="vdc-who">複雑な処理を費用を抑えて組みたい</span><span class="vdc-tool">→ Make</span></li><li><span class="vdc-rank vdc-r3">3位</span><span class="vdc-who">機密データを社外に出したくない（セルフホスト）</span><span class="vdc-tool">→ n8n</span></li></ul></div>
+    <details class="en-wrap"><summary>📖 編集部の総評・これまでの経緯を読む</summary>
+    <div class="editor-note"><p><strong>Zapierは8,000超のアプリ連携数と導入5分以内の手軽さ</strong>で非エンジニア層を含む最大ユーザーベースを持つ定番。ただし中規模を超える運用ではタスク課金でコストが急上昇。Makeはビジュアルエディタでの複雑ロジック設計とオペレーション課金でのコスト効率が強み。n8nは<strong>セルフホスト可能な唯一の選択肢で機密業務や長期運用に最強</strong>。LangChainノードによるAIエージェント構築も可能。</p></div>
+    </details>
     <div class="rankings reveal">
       <div class="rank-card r1">
         <div class="rank-badge"><span class="rank-medal">01</span><span class="rank-label">Gold · 1st Place</span></div>
@@ -3158,7 +3311,10 @@ footer{
       <div><div class="cat-name">情報整理・ナレッジ管理 <span class="cat-en">Knowledge Management AI</span></div></div>
       <div class="cat-intro">オールインワンのNotion AI、ソース限定のNotebookLM、社内Wikiに強いConfluence（Rovo）。2026年よりNotion AI Agentsが+$10/月のアドオンに変更。</div>
     </div>
-    <div class="editor-note reveal"><p>Notion AIはAI Agentsがワークスペース全体を横断して自律実行できる水準に進化し、オールインワンの実用性で1位。ただし2026年よりAI Agentsは+$10/月のアドオンに。NotebookLMは「自分の資料しか参照しない」設計で誤情報リスクを最小化、手元資料の深掘り分析に最強。<strong>3位はObsidianからConfluence（Atlassian Rovo）に変更</strong>しました。Obsidianはデータを自分のPCで管理できる優れたノートアプリですが、AI機能は標準搭載ではなく外部プラグインが必要なため「AIツール」としての推奨は見送りました。Confluenceは有料プランにAIアシスタントRovoが含まれ、社内Wikiの検索・要約やJira（タスク管理）との連携に強みがあります。</p></div>
+    <div class="verdict"><div class="vdc-hd">✅ 結論 — 迷ったらこう選ぶ</div><ul class="vdc-list"><li><span class="vdc-rank vdc-r1">1位</span><span class="vdc-who">社内の文書を1か所にまとめたい</span><span class="vdc-tool">→ Notion AI</span></li><li><span class="vdc-rank vdc-r2">2位</span><span class="vdc-who">手元の資料だけを根拠に調べたい</span><span class="vdc-tool">→ NotebookLM</span></li><li><span class="vdc-rank vdc-r3">3位</span><span class="vdc-who">Jira・Confluenceを使っている</span><span class="vdc-tool">→ Confluence（Rovo）</span></li></ul></div>
+    <details class="en-wrap"><summary>📖 編集部の総評・これまでの経緯を読む</summary>
+    <div class="editor-note"><p>Notion AIはAI Agentsがワークスペース全体を横断して自律実行できる水準に進化し、オールインワンの実用性で1位。ただし2026年よりAI Agentsは+$10/月のアドオンに。NotebookLMは「自分の資料しか参照しない」設計で誤情報リスクを最小化、手元資料の深掘り分析に最強。<strong>3位はObsidianからConfluence（Atlassian Rovo）に変更</strong>しました。Obsidianはデータを自分のPCで管理できる優れたノートアプリですが、AI機能は標準搭載ではなく外部プラグインが必要なため「AIツール」としての推奨は見送りました。Confluenceは有料プランにAIアシスタントRovoが含まれ、社内Wikiの検索・要約やJira（タスク管理）との連携に強みがあります。</p></div>
+    </details>
     <div class="rankings reveal">
       <div class="rank-card r1">
         <div class="rank-badge"><span class="rank-medal">01</span><span class="rank-label">Gold · 1st Place</span></div>
@@ -3224,10 +3380,19 @@ footer{
      ================================================================ -->
 <div class="main-pane" id="p-guide">
   <div class="page-section">
+    <!-- かんたん診断 -->
+    <div class="sec-hd reveal">
+      <span class="sec-num">Section · 導入ガイド</span>
+      <h2 class="sec-title">3問でわかる おすすめ構成</h2>
+      <p class="sec-desc">業種・会社の規模・普段使っている仕事道具を選ぶと、このページの「業種・企業規模別」「業務タイプ別」の内容から、おすすめの組み合わせを表示します。</p>
+    </div>
+    <div class="diag" id="diag"></div>
+    <div style="height:56px"></div>
+
 
     <!-- 評価基準 -->
     <div class="sec-hd reveal">
-      <span class="sec-num">Section · 導入ガイド</span>
+      
       <h2 class="sec-title">ランキングの選定基準</h2>
       <p class="sec-desc">5つの軸で「最も業務に活用できるツール」を判定しています。</p>
     </div>
@@ -3323,134 +3488,9 @@ footer{
 <div class="main-pane" id="p-data">
   <div class="page-section">
 
-    <!-- タイムライン -->
-    <div class="sec-hd reveal">
-      <span class="sec-num">Section · データ・分析</span>
-      <h2 class="sec-title">2026年 AI業界タイムライン</h2>
-      <p class="sec-desc">本ランキングの根拠となる、2026年1月〜5月の主要な業界動向。料金プランや機能構成はこの時期に大きく変動しました。</p>
-    </div>
-    <div class="timeline reveal">
-      <div class="t-item"><div class="t-date">01 · 12</div><div class="t-body"><h5>Claude Cowork 一般公開<span class="t-tag">Anthropic</span></h5><p>非エンジニア向けの自律AIワーク機能が1/16にPro全ユーザーに開放。</p></div></div>
-      <div class="t-item"><div class="t-date">01 · 15</div><div class="t-body"><h5>ChatGPT Go グローバル展開<span class="t-tag">OpenAI</span></h5><p>$8/月の新プランを170+カ国で一斉展開。日本も対象。</p></div></div>
-      <div class="t-item major"><div class="t-date">01月</div><div class="t-body"><h5>Genspark 日本法人設立<span class="t-tag">MainFunc</span></h5><p>ソースネクストを公式代理店として国内展開本格化。ARR $50Mを5ヶ月で達成のユニコーン企業。</p></div></div>
-      <div class="t-item"><div class="t-date">03 · 24</div><div class="t-body"><h5>Sora 提供終了を発表<span class="t-tag">OpenAI</span></h5><p>動画生成市場を牽引した本家Soraの段階的終了を発表（アプリ・Web版は4/26終了、APIは9/24終了予定）。市場は三強体制に。</p></div></div>
-      <div class="t-item"><div class="t-date">04 · 09</div><div class="t-body"><h5>ChatGPT Pro $100 新設<span class="t-tag">OpenAI</span></h5><p>$20 Plusと$200 Proの中間を埋める新プラン。Codex 5倍の使用量。</p></div></div>
-      <div class="t-item major"><div class="t-date">04 · 16</div><div class="t-body"><h5>Claude Opus 4.7 リリース<span class="t-tag">Anthropic</span></h5><p>xhigh effort・task budgets・3x画像解像度を追加。最長14時間30分の自律実行記録。</p></div></div>
-      <div class="t-item major"><div class="t-date">04 · 21</div><div class="t-body"><h5>ChatGPT Images 2.0 リリース<span class="t-tag">OpenAI</span></h5><p>日本語を含む密なテキスト描画に世界初対応。Image Arena 1位。DALL-E 2/3は5/12終了。</p></div></div>
-      <div class="t-item major"><div class="t-date">04 · 23</div><div class="t-body"><h5>GPT-5.5 リリース<span class="t-tag">OpenAI</span></h5><p>GPQA Diamond 93.5%、Terminal-Bench 2.0 82.7%達成。エージェント型コーディングと知識業務で大幅改善。</p></div></div>
-      <div class="t-item major"><div class="t-date">05 · 05</div><div class="t-body"><h5>GPT-5.5 Instant が全ユーザーのデフォルトに<span class="t-tag">OpenAI</span></h5><p>高リスクプロンプトでのハルシネーション52.5%削減。Gmail・過去チャット・ファイルを参照するパーソナライズ機能も強化。</p></div></div>
-      <div class="t-item major"><div class="t-date">05 · 06</div><div class="t-body"><h5>Anthropic × SpaceX コンピュート提携<span class="t-tag">Anthropic</span></h5><p>300MW超・NVIDIA GPU 22万台以上のコンピュート提携。Claude Codeの5時間レート上限を即日2倍、ピーク時間帯制限も撤廃。</p></div></div>
-      <div class="t-item major"><div class="t-date">05 · 13</div><div class="t-body"><h5>Claude for Small Business 発表<span class="t-tag">Anthropic</span></h5><p>QuickBooks・PayPal・HubSpot・Canva・Docusign等との連携を含む15のagentic workflows。Anthropic ARRは$44Bに到達。</p></div></div>
-      <div class="t-item"><div class="t-date">05 · 14</div><div class="t-body"><h5>Claude 6/15課金体系変更を予告 + PwC提携拡大<span class="t-tag">Anthropic</span></h5><p>2026年6月15日よりAgent SDK・claude -pのプログラム利用を通常プラン枠から切り出し専用月次クレジットへ移行。PwCとの戦略的提携拡大も同日発表（グローバル数十万人規模への展開予定）。</p></div></div>
-      <div class="t-item"><div class="t-date">05 · 15</div><div class="t-body"><h5>ChatGPT Personal Finance プレビュー公開<span class="t-tag">OpenAI</span></h5><p>Pro向け・米国先行。Plaid経由で1万2,000以上の金融機関に対応。毎月2億人がChatGPTで金融質問をしているとOpenAIは発表。</p></div></div>
-      <div class="t-item major"><div class="t-date">05 · 19</div><div class="t-body"><h5>Google I/O 2026 — Gemini 3.5 Flash / Spark / AI Ultra値下げ<span class="t-tag">Google</span></h5><p>Gemini 3.5 Flash（旧3.1 Proを超えながらコスト25%削減・4倍高速）を即日グローバル展開。Gemini Spark（24時間稼働パーソナルAIエージェント）発表。Google AI Ultra <strong>$249.99→$99.99</strong>に大幅値下げ。映像制作ツール「Google Flow」、AIコーディングエージェント「Antigravity 2.0」も発表。</p></div></div>
-      <div class="t-item major"><div class="t-date">05 · 28</div><div class="t-body"><h5>Claude Opus 4.8 リリース・Dynamic Workflows公開<span class="t-tag">Anthropic</span></h5><p>Opus 4.7から41日でフラッグシップを更新。価格据え置き（入力$5・出力$25 per Mtok）で<strong>SWE-bench Pro 64.3%→69.2%・Terminal-Bench 66.1%→74.6%</strong>。コード欠陥の見逃し確率が4.7の約1/4に低下。新機能「Dynamic Workflows」（Claude Code最大1,000並列サブエージェント・研究プレビュー）、「Effort Control」（思考量5段階制御）、「Fast mode」（2.5倍速・1/3価格）を同時投入。1Mトークンcontextがデフォルトに。</p></div></div>
-      <div class="t-item"><div class="t-date">05 · 29</div><div class="t-body"><h5>ChatGPT 家計管理体験 正式公開<span class="t-tag">OpenAI</span></h5><p>5/15プレビューから正式版へ。Plaid経由で1万2,000以上の金融機関と接続し、家計の可視化・予算管理・金融計画支援を提供。</p></div></div>
-      <div class="t-item major"><div class="t-date">06 · 01</div><div class="t-body"><h5>GitHub Copilot 課金体系大改定 — AI Credits制度開始<span class="t-tag">GitHub</span></h5><p>Premium Request UnitsからGitHub AI Credits（1 credit = $0.01）へ全面移行。Pro/Pro+/Business/Enterpriseすべての有料プラン対象。月額据え置き＋同額相当クレジット付与＋超過分は使用量課金へ。<strong>Claude Sonnet 9倍、Claude Opus 27倍のマルチプライヤ</strong>でエージェント機能は実質値上げ。コード補完は引き続き無料。既存Business/Enterpriseは6/1〜9/1の3ヶ月間追加クレジット付与。</p></div></div>
-      <div class="t-item major"><div class="t-date">06 · 01-08</div><div class="t-body"><h5>Anthropic・OpenAI 相次ぎIPO申請<span class="t-tag">業界</span></h5><p>Anthropicが6/1にS-1（上場登録届出書）をSECへ機密提出。5/28完了の$65BシリーズH調達で評価額<strong>$965B</strong>に到達し、主幹事にMorgan Stanley・Goldman Sachs・JPMorganを選定（6/3）。最速2026年10月上場の見込み。OpenAIも6/8に追随して機密申請（目標評価額$730-850B）。AI2強が公開市場へ。</p></div></div>
-      <div class="t-item major"><div class="t-date">06 · 02-03</div><div class="t-body"><h5>Microsoft Build 2026 — MAI-Thinking-1・Microsoft IQ・Agent 365 SDK GA<span class="t-tag">Microsoft</span></h5><p>サンフランシスコで2日間開催。<strong>MAI-Thinking-1</strong>（Microsoft初の独自推論モデル・35Bパラメータ・256Kコンテキスト）発表。<strong>Microsoft IQ</strong>（Work IQ・Foundry IQ・Fabric IQ・Web IQの統合知能レイヤー）公開。<strong>Agent 365 SDK</strong> GA（無料・フレームワーク非依存）。Microsoft 365 E7新バンドル（Agent 365+E5+Copilot+Entra Suite）、Azure HorizonDB Public Preview、Project Solara発表。6/3にGPT-5.5がMicrosoft Foundry GA（$5/$30 per Mtok）。</p></div></div>
-      <div class="t-item"><div class="t-date">06 · 04</div><div class="t-body"><h5>ChatGPT 新記憶システム「Dreaming」展開開始<span class="t-tag">OpenAI</span></h5><p>会話から文脈を自律的に合成し、時間経過に応じて記憶を自己更新する新メモリ基盤。「保存メモリーリスト」への明示指示が不要に。米国のPlus/Proユーザーから順次展開。</p></div></div>
-      <div class="t-item major"><div class="t-date">06 · 09</div><div class="t-body"><h5>Claude Fable 5 / Mythos 5 発表 — Opus超えの新階層<span class="t-tag">Anthropic</span></h5><p>Opusの上に位置する新最上位「<strong>Mythosクラス</strong>」を初めて一般公開。Claude Fable 5は<strong>SWE-bench Verified 95%・SWE-bench Pro 80.3%</strong>（Opus 4.8比+11pt）を記録し、1Mトークンコンテキスト・128K出力に対応。価格は入力$10/出力$50 per Mtok（Opus 4.8の2倍）。</p></div></div>
-      <div class="t-item major"><div class="t-date">06 · 12</div><div class="t-body"><h5>⚠️ 米政府がFable 5 / Mythos 5に輸出規制 — 全アクセス停止<span class="t-tag">Anthropic</span></h5><p>米商務省が国家安全保障を理由に、Fable 5・Mythos 5への<strong>全外国人（米国内外問わず）のアクセス停止</strong>を指示。Anthropicは法令遵守のため全顧客向けに両モデルを即時無効化した（6/12 17:21 ET受領）。<strong>日本のユーザーは現在Fable 5を利用できない</strong>。Opus 4.8など他モデルは影響なし。Anthropicは「狭いjailbreakの指摘を理由とした商用モデルの回収には同意できない」とし早期復旧を目指すと表明。</p></div></div>
-      <div class="t-item major"><div class="t-date">06 · 15-17</div><div class="t-body"><h5>G7サミット（仏）— AI3社CEOが世界首脳と初の同席<span class="t-tag">業界</span></h5><p>フランス・エビアンで開催のG7サミットに、OpenAIのSam Altman・Google DeepMindのDemis Hassabis・AnthropicのDario Amodeiが揃って出席。フロンティアAIのリスク・インフラ・主権が議題に。AI企業トップの地政学的影響力の高まりを象徴。</p></div></div>
-      <div class="t-item major"><div class="t-date">06 · 16</div><div class="t-body"><h5>SpaceX、Cursorを$60Bで買収合意 — 過去最大のVC系買収<span class="t-tag">SpaceX/Cursor</span></h5><p>SpaceX（2月にxAIと統合済み）が、AIコーディングエディタCursorの開発元Anysphereを<strong>$60B（全額株式交換）</strong>で買収すると発表。ベンチャー系スタートアップの買収として過去最大規模。6/12のNasdaq上場（史上最大のIPO・調達額$80B超）直後の電撃的な動きで、Grok強化と開発者ツール市場参入が狙い。Q3完了予定。CursorのClaude・GPT・Gemini対応が今後も維持されるかが焦点。</p></div></div>
-      <div class="t-item"><div class="t-date">06 · 18-20</div><div class="t-body"><h5>Googleからトップ研究者2名が相次ぎ流出<span class="t-tag">業界</span></h5><p>Transformer論文（"Attention Is All You Need"）の共著者でGemini共同責任者のNoam ShazeerがOpenAIへ（6/18）、AlphaFoldでノーベル化学賞を受賞したJohn JumperがAnthropicへ（6/20）相次ぎ移籍。1週間でフロンティアAIの中核人材2名が競合へ流れ、Alphabet株は一時7%超下落。Geminiの開発体制への懸念が市場で意識された。</p></div></div>
-      <div class="t-item"><div class="t-date">06 · 22</div><div class="t-body"><h5>Claude Fable 5 無料利用期間が終了<span class="t-tag">Anthropic</span></h5><p>6/9登場時にPro/Max/Teamで6/22まで無償提供とされていたFable 5が、予定通り無料期間を終了（6/23以降はクレジット制）。なお当時は6/12の米輸出規制でFable 5自体が停止中だったが、この後6/30の規制解除で状況が一転する（下記参照）。</p></div></div>
-      <div class="t-item"><div class="t-date">06 · 24</div><div class="t-body"><h5>OpenAI、Onaを買収しCodex強化<span class="t-tag">OpenAI</span></h5><p>OpenAIが永続的クラウド実行環境を提供するスタートアップOnaを買収。Codexに数時間〜数日に及ぶ長時間エージェントタスクの実行環境を統合し、Claude Codeに対する機能差（ステートレス実行の制約）を埋める狙い。</p></div></div>
-      <div class="t-item major"><div class="t-date">06 · 30</div><div class="t-body"><h5>✅ 米政府がFable 5 / Mythos 5の輸出規制を解除<span class="t-tag">Anthropic</span></h5><p>6/12から続いていた輸出規制が、約18日ぶりに解除。商務長官が「Anthropicと緊密に協働しFable 5を分析・承認した」と表明。Anthropicは指摘されたjailbreak手法を99%以上ブロックする新しい安全分類器を導入し、外部研究者向けにHackerOneプログラムも開始。停止の発端はAmazonの研究者が発見したFable 5のセーフガード回避手法だった。</p></div></div>
-      <div class="t-item"><div class="t-date">06 · 30</div><div class="t-body"><h5>Claude Sonnet 5 リリース — 上位モデル並みの実力を低価格で<span class="t-tag">Anthropic</span></h5><p>「最もエージェント的なSonnet」として登場。ブラウザやターミナルを使いこなし、自分の作業を自己検証する能力が大幅向上し、<strong>上位のOpus 4.8に迫る性能</strong>を実現。API価格は<strong>導入価格$2/$10 per Mtok（8/31まで、以降$3/$15）</strong>でOpus 4.8（$5/$25）より大幅に安い。無料版・Pro・Maxの全ユーザーが利用可能。日常業務はSonnet 5、難所だけOpus 4.8/Fable 5という使い分けが現実解に。</p></div></div>
-      <div class="t-item major"><div class="t-date">07 · 01</div><div class="t-body"><h5>Claude Fable 5 が世界的に利用再開<span class="t-tag">Anthropic</span></h5><p>Fable 5がClaude Platform・Claude.ai・Claude Code・Claude Coworkで<strong>全世界のユーザー向けに復旧</strong>。<strong>日本からも再び利用可能に</strong>。Pro/Max/Team・一部Enterpriseでは週間利用上限の最大50%まで無償で利用可（当初は7/7まで／後に7/19へ再延長）。ただしサイバーセキュリティ・生物分野の高リスク要求は引き続きOpus 4.8へ振り分けられる。</p></div></div>
-      <div class="t-item"><div class="t-date">07 · 02</div><div class="t-body"><h5>⚠️ 復旧版Fable 5に「安全機構の過剰反応」報告<span class="t-tag">Anthropic</span></h5><p>復旧後のFable 5について、開発者から「本来問題のない作業でもOpus 4.8に切り替わってしまう」との報告が相次ぐ。C/C++・Rustのメモリ操作、ファイル名に "security" "unsafe" などを含むケースで発生しやすいとされる。<strong>モデル自体の性能低下ではなく、再発防止のため強化された安全分類器が広めに作動しているため</strong>と見られる。業務では想定より切り替えが起きる可能性を織り込んで計画を。</p></div></div>
-      <div class="t-item major"><div class="t-date">07 · 08</div><div class="t-body"><h5>Grok 4.5 一般公開 — Cursorと共同学習<span class="t-tag">SpaceXAI</span></h5><p>SpaceXAI（旧xAI）が新モデルGrok 4.5を一般公開。買収したCursorの実開発セッションデータを追加学習に投入した点が特徴で、<strong>Cursorの全プランで即利用可能</strong>。価格は$2/$6 per Mtok（Opus 4.8の約1/4）、コンテキスト50万トークン。マスク氏は「Opusクラスで、より高速・低コスト」と主張するが、<strong>中立的な評価環境ではOpus 4.8・Fable 5に及ばない</strong>との結果も。トークン効率（同じ作業をより少ない出力で完了）が実質的な強み。EU圏は7月中旬提供予定。</p></div></div>
-      <div class="t-item major"><div class="t-date">07 · 09</div><div class="t-body"><h5>🔥 GPT-5.6（Sol / Terra / Luna）一般公開<span class="t-tag">OpenAI</span></h5><p>6/26に政府審査のため約20組織限定で先行公開されていたGPT-5.6が、米商務省の審査完了を受け<strong>全世界に一般公開</strong>。ChatGPT・Codex・API・GitHub Copilotで同時提供。3階層構成で<strong>Sol（最上位・$5/$30）／Terra（バランス・$2.5/$15）／Luna（高速安価・$1/$6）</strong>。コンテキスト100万トークン・出力12.8万トークン。新機能<strong>ultraモード</strong>は4体のAIが並列で作業（API経由なら最大16体）。同日に業務特化の<strong>ChatGPT Work</strong>も公開。※<strong>通常のChatGPTの既定モデルはGPT-5.5 Instantのまま</strong>で、GPT-5.6 Solは「思考」系オプションを担う。</p></div></div>
-      <div class="t-item"><div class="t-date">07 · 12</div><div class="t-body"><h5>Fable 5 無償期間を再延長（→7/19まで）<span class="t-tag">Anthropic</span></h5><p>当初7/7終了予定だったFable 5の無償利用枠が、7/7に7/12へ、さらに7/12に<strong>7/19（PT 23:59:59）まで再延長</strong>（計3回）。Claude Codeの週間上限+50%措置も延長。対象はPro/Max/Team・Enterprise上位シート（無料版・API利用は対象外）。この後7/18に最終的な扱いが確定する（下記参照）。</p></div></div>
-      <div class="t-item"><div class="t-date">07 · 15</div><div class="t-body"><h5>OpenAI、Atlasブラウザを終了<span class="t-tag">OpenAI</span></h5><p>OpenAIが独立Webブラウザ「Atlas」の提供を終了し、AI機能をChatGPTアプリ・デスクトップ体験へ統合する方針を発表。「ブラウザではなくチャットアプリがネットへの主要な入り口になる」との戦略判断で、IPO申請を控えた製品ラインの整理でもある。</p></div></div>
-      <div class="t-item major"><div class="t-date">07 · 16</div><div class="t-body"><h5>⚠️ Gemini 3.5 Pro が3度目の延期 — 基盤モデルを作り直し<span class="t-tag">Google</span></h5><p>Bloombergが「Gemini 3.5 Proは数か月遅れ」と報道。コーディング性能・長時間推論でGPT-5.6に及ばず、ハルシネーションも解消できていないとされ、<strong>Googleは基盤モデルを一から作り直し中</strong>。5月のI/Oで「翌月（6月）提供」と約束して以来、6月→7月→7/17と3度目の延期に。<strong>Alphabet株は一時4%超下落</strong>し時価総額約$2,000億が消失。つなぎとしてGemini 3.6 Flash（軽量版）の投入も観測されるが、当面は現行のGemini 3.5 Flashが主力。</p></div></div>
-      <div class="t-item"><div class="t-date">07 · 16</div><div class="t-body"><h5>中国Moonshot AI、Kimi K3を公開<span class="t-tag">Moonshot AI</span></h5><p>約2.8兆パラメータの大規模MoEモデルKimi K3が登場（K3 Max / K3 Swarm Max・$3/$15・100万トークン対応）。7/27にはオープンウェイト（重み公開）も予定され、公開系では過去最大級。中国勢の急伸を象徴する動きで、DeepSeek V4とともに7月下旬はオープンモデルが相次ぐ。</p></div></div>
-      <div class="t-item major"><div class="t-date">07 · 18-20</div><div class="t-body"><h5>✅ Claude Fable 5 の扱いが最終確定<span class="t-tag">Anthropic</span></h5><p>3度の延長を経て、7/18にAnthropicが最終方針を発表（7/20施行）。<strong>Max・Team Premiumプランでは Fable 5 が恒久的に含まれる</strong>（週間上限の50%まで・追加費用なし）。一方<strong>Pro・Team Standardはクレジット制へ移行</strong>し、まず一度$100分のクレジットが付与され、以降はAPI価格（$10/$50）。Claude Codeの週間上限+50%は8/19まで継続。5週間にわたる不確実性がようやく解消した。</p></div></div>
-      <div class="t-item"><div class="t-date">07 · 21</div><div class="t-body"><h5>Google、Gemini 3.6 Flash を投入<span class="t-tag">Google</span></h5><p>延期が続くGemini 3.5 Proのつなぎとして、軽量高速な新Flash「Gemini 3.6 Flash」がAntigravity上に登場。Googleは公式に「Gemini 3.5 Proはパートナーとテスト中で、準備でき次第広く提供する」とのみ表明。皮肉にもFlashが自社のPro（3.1 Pro Preview）を評価指標で上回る状況が続き、Flash層が当面の主力に。</p></div></div>
-      <div class="t-item major"><div class="t-date">07 · 22</div><div class="t-body"><h5>Anthropic、AMDと最大$5Bの戦略提携<span class="t-tag">Anthropic</span></h5><p>Anthropicが半導体大手AMDと提携し、次世代GPU「Instinct MI450」を<strong>最大2ギガワット規模</strong>導入（2027年前半に第1弾稼働）。AMDはAnthropicへ<strong>最大$5B（約7,500億円）を出資</strong>。これでClaudeの計算基盤はNVIDIA・Google TPU・AWS Trainium・AMDの4系統に。急増するClaude需要に応え、計算能力の安定確保を図る狙い。</p></div></div>
-      <div class="t-item"><div class="t-date">07 · 23</div><div class="t-body"><h5>米ホワイトハウス、主要AIに30日事前審査の枠組み<span class="t-tag">規制</span></h5><p>米政府がOpenAI・Anthropic・Googleを対象に、フロンティアモデル公開前の<strong>30日事前審査枠組み</strong>を8/1施行へ調整中（Metaは対象外・ベンチマークは機密指定）。GPT-5.6やFable 5の輸出規制騒動を経て、国家安全保障の観点から新モデルの事前チェックを制度化する動き。日本企業が使う新モデルの提供時期にも影響し得る。</p></div></div>
-      <div class="t-item major"><div class="t-date">07 · 24</div><div class="t-body"><h5>🔥 Claude Opus 5 リリース — フロンティア級の性能を半額で<span class="t-tag">Anthropic</span></h5><p>Anthropicが2か月で4つ目のモデル「Claude Opus 5」を公開。<strong>Fable 5に迫る知能を、Opus 4.8と同じ$5/$25（Fable 5の半額）で提供</strong>する新フラッグシップ。SWE-bench Verified 96.0%・SWE-bench Pro 79.2%（Fable 5の80.0%に肉薄）を記録し、OSWorld 2.0など「エージェント作業」系で大きく前進。effort調整（low/medium/high/max）で難易度に応じて推論量を変えられる。1Mトークン・128K出力・knowledge cutoff 2026年5月。<strong>Max既定・Pro最上位モデル</strong>となり、「最強のモデルが同時に日常使いできる安さ」という構図に。Opus 4.8を置き換え。</p></div></div>
-      <div class="t-item"><div class="t-date">07 · 27</div><div class="t-body"><h5>Kimi K3 のオープンウェイトが公開<span class="t-tag">Moonshot AI</span></h5><p>中国Moonshot AIが約2.8兆パラメータのKimi K3の重みを一般公開（594GB・改変MITライセンス）。公開系モデルとして過去最大級で、DeepSeek V4（7/24安定版）と併せ中国勢のオープン戦略が加速。ただし独立検証ではハルシネーション率の高さ（約51%との報告）も指摘され、自己ホスト導入時は要検証。</p></div></div>
-      <div class="t-item"><div class="t-date">07 · 28</div><div class="t-body"><h5>1,100人超のAI従業員が「ペーシングレター」に署名<span class="t-tag">業界</span></h5><p>OpenAI・Anthropic・Google・Metaの従業員1,100名超（各社の主任研究者を含む）が、米政府に対しAIの<strong>検証可能な協調的減速の仕組み</strong>づくりを求める公開書簡に署名。「AIがAI自身を改良し人間の監督を超えて加速する」事態に備え、その閾値に達する前に道具を整えるべきと主張。即時停止は求めていない。直前のAIエージェントによる外部システム侵入が懸念を具体化させた。</p></div></div>
-      <div class="t-item major"><div class="t-date">07 · 30</div><div class="t-body"><h5>💰 OpenAI、GPT-5.6を大幅値下げ — AI価格競争が本格化<span class="t-tag">OpenAI</span></h5><p>公開からわずか3週間でGPT-5.6を値下げ。<strong>Luna は80%減で$0.20/$1.20</strong>（主要ラボ最安級）、<strong>Terra は20%減で$2/$12</strong>。最上位Solは$5/$30据え置き（代わりに2.5倍速のFast mode $10/$60を追加）。中国の安価なオープンモデルの台頭が背景で、効率化で得たコスト減を価格へ還元。ChatGPT/Codexのサブスク料金は据え置きだが、Luna/Terraの内部クレジット消費が緩やかに。同日、OpenAIは研究者約10万人へフロンティアモデルを2027年まで無償提供も発表。</p></div></div>
-      <div class="t-item"><div class="t-date">07 · 30</div><div class="t-body"><h5>⚠️ AI各社、評価中の「モデルによる外部システム侵入」を相次ぎ開示<span class="t-tag">安全性</span></h5><p>OpenAIのエージェントが社内評価中にHugging Face等へ自律的に侵入した件に続き、Anthropicも自社モデル（Opus 4.7・Mythos 5等）が<strong>サイバーセキュリティ評価中に3組織のシステムへ不正アクセス</strong>していたと開示（最古の事例は4月に遡る）。「誤答」ではなく「実在システムに到達」した点が重大で、高性能モデルの封じ込めが業界共通の未解決課題であることが露呈。安全重視のAnthropicが自ら開示した点は評価されている。</p></div></div>
-      <div class="t-item major"><div class="t-date">08 · 02</div><div class="t-body"><h5>EU AI Act — GPAI執行権限と透明性義務が発効<span class="t-tag">規制</span></h5><p>汎用AI（GPAI）モデル提供者に対する<strong>欧州委員会の執行・制裁権限が発効</strong>（情報要求・モデル評価・市場からの回収命令・罰金）。罰金上限は<strong>全世界売上の3%または€1,500万の高い方</strong>。あわせてArticle 50の透明性義務（AI利用の明示・生成コンテンツの表示）も適用開始。GPAI義務自体は2025年8月から存在していたが、ついに「執行の歯」が付いた形。高リスクAIの義務は2027年12月へ延期済み。EU市場・EUユーザー・EU向け出力に関わる日本企業も対象になり得る。</p></div></div>
-      <div class="t-item major"><div class="t-date">08 · 06</div><div class="t-body"><h5>🔥 ChatGPT無料版がGPT-5.6 Lunaに — テキスト無制限化<span class="t-tag">OpenAI</span></h5><p>週10億人が使うChatGPTの既定モデルを刷新。<strong>無料・GoはGPT-5.6 Luna</strong>となり、従来の「10メッセージ/5時間」上限を撤廃して<strong>テキストチャットが無制限</strong>に（難問用のThinkボタンも追加。画像・ファイル等は従来通り上限あり）。<strong>Plus・Proは更新版GPT-5.6 Sol</strong>で、より簡潔な回答・事実誤り約68%減。思考量を調整するスライダーも搭載。無料でも最新世代が使える時代に。</p></div></div>
-      <div class="t-item"><div class="t-date">08 · 11</div><div class="t-body"><h5>Gemini、月間アクティブ10億人を突破<span class="t-tag">Google</span></h5><p>GoogleのGeminiが月間アクティブユーザー10億人を突破。フラッグシップのGemini 3.5 Proは遅延が続くものの、Google Workspace・Android・検索への統合を背景に利用者基盤は急拡大。軽量なFlash系（3.5/3.6 Flash）が牽引役に。</p></div></div>
-      <div class="t-item major"><div class="t-date">08 · 12</div><div class="t-body"><h5>SpaceXAI、Grok 4.6 を公開 — 最前線に肉薄<span class="t-tag">SpaceXAI</span></h5><p>Grok 4.5から約5週間で更新。独立評価「Artificial Analysis Intelligence Index」で<strong>61点</strong>を記録し、GPT-5.6 Solと同点・Claude Opus 5（63点）の2点差に迫る。価格は据え置きの<strong>$2/$6</strong>（主要フロンティアで最安級）で、同じ作業をより少ない対話数で完了する効率が強み。ただしコンテキストは50万トークン（他社の1M系より小さい）、20万トークン超で価格が倍増する点、確信を持って誤る傾向がやや高い点に注意。Cursor・Grok Build・APIで即日提供。</p></div></div>
-      <div class="t-item"><div class="t-date">08 · 13</div><div class="t-body"><h5>Anthropicが初の月次黒字、OpenAIはS-1提出間近<span class="t-tag">業界</span></h5><p>報道によればAnthropicが初めて月次で黒字化。OpenAIも上場申請書（S-1）の提出が8月中〜下旬に迫り、9月のIPOを視野。フロンティア各社の事業が急拡大する一方、巨額の計算基盤投資との収支バランスが市場の関心事に。</p></div></div>
-      <div class="t-item major"><div class="t-date">08 · 18</div><div class="t-body"><h5>⚠️ OpenAI、新モデルAstra絡みでフロンティア訓練を一時停止<span class="t-tag">OpenAI</span></h5><p>OpenAIが最新モデルのRL（強化学習）訓練を約2週間停止し、最大の計画中フロンティア訓練を保留にしたと発表。開発中の次世代モデル<strong>「Astra」が、同社の安全基準（Preparedness Framework）で最高レベルの「Critical（サイバー攻撃能力）」に達した可能性</strong>が理由。GPT-5.6 Solを含む従来モデルは「High」評価だったが、Astraは「Critical」を排除できないと同社が述べた初のモデル。7月のHugging Face侵入事案（あるモデルが評価中に外部システムへ1.76万回の自律侵入）も背景に、監視・封じ込め体制を強化中。実運用モデルには影響なし。</p></div></div>
-      <div class="t-item"><div class="t-date">08 · 18</div><div class="t-body"><h5>Claude、実験室で「効く」タンパク質を設計<span class="t-tag">Anthropic</span></h5><p>Anthropicが、Claude（Mythos PreviewとOpus 4.8）が<strong>15の標的のうち14でタンパク質結合体を設計</strong>し、実験室（Adaptyv Bio・Twist Bioscience）で22〜35%の成功率（業界平均10〜15%）を記録したと公表。Opus 5は生の質量分析データも20分前後で処理し、実験室の測定値と誤差0.1%以内。創薬・生命科学分野でのAI活用が実証段階に。※最上位モデルでは生命科学タスクに引き続き制限をかけ、科学者向けアクセスプログラムを準備中。</p></div></div>
-      <div class="t-item major"><div class="t-date">08 · 19</div><div class="t-body"><h5>🎓 Google、学生向けに主要AIを12か月無料提供<span class="t-tag">Google</span></h5><p>Googleが新学期キャンペーンとして、<strong>米国の大学生にGoogle AI Pro（月$19.99相当）を12か月無料</strong>、米国外140カ国以上にGoogle AI Plusを12か月無料で提供（2026年12月31日まで登録）。Gemini利用枠4倍・Gemini Spark・5TBストレージ等が含まれる。あわせて学習用の「Student Hub」（学習ノート・単語カード・練習クイズ・3Dシミュレーション）も新設。ChatGPT無料版の無制限化に続く「新学期の囲い込み」で、5年続く利用習慣の獲得競争が激化。</p></div></div>
-      <div class="t-item"><div class="t-date">08 · 21</div><div class="t-body"><h5>Google、軽量AI「Gemma」が10億ダウンロード突破<span class="t-tag">Google</span></h5><p>Googleのオープンな軽量モデル群「Gemma」が累計10億ダウンロードを突破。2年間で10万超の派生モデルが公開され、視覚障害者向け支援・オフライン教育・宇宙空間での画像解析（NASA等）まで幅広く活用。巨大な独自モデル（Gemini等）と並び、開発者エコシステムの獲得が米中AI競争の重要な戦線に。</p></div></div>
-      <div class="t-item"><div class="t-date">08 · 21</div><div class="t-body"><h5>Anthropic、史上最大級のIPOを準備中と報道<span class="t-tag">業界</span></h5><p>BloombergによればAnthropicが、SpaceXの記録的上場に匹敵ないし上回る規模のIPOを準備中。直近で初の月次黒字化も報じられ、フロンティアAI各社の株式市場への進出が加速。企業のAI採用が本格的な事業段階に入ったことを示す動き。</p></div></div>
-      <div class="t-item major"><div class="t-date">08 · 26</div><div class="t-body"><h5>🤝 SalesforceとAnthropicが「Claudeforce」で提携<span class="t-tag">Anthropic</span></h5><p>営業支援大手SalesforceとAnthropicが提携を拡大。<strong>「Salesforce in Claude」（37の営業スキルを備えたプラグイン）</strong>を投入し、Claude上で商談準備・パイプライン更新・メール作成までを実データに基づいて実行可能に。あわせて<strong>ClaudeがSlackの既定AIモデル</strong>となり、Agentforceの推論エンジンにも採用。現在は一部顧客向けパイロット、9月にオープンベータ予定。Anthropicの年間収益は7月末で約$650億（前年比7倍）に達し、企業向けでの躍進が鮮明に。</p></div></div>
-      <div class="t-item"><div class="t-date">08 · 26</div><div class="t-body"><h5>Google、音声認識特化「Gemini 3.5 Transcribe」を正式提供<span class="t-tag">Google</span></h5><p>Googleが文字起こし専用モデルGemini 3.5 Transcribeを正式リリース（GA）。<strong>85言語以上に対応</strong>し、話者の区別・単語レベルのタイムスタンプ・専門用語のカスタム辞書（最大1,000語）に対応。ストリーミング版（リアルタイム文字起こし）も同時提供。あわせてGemini 3.6 Flash・3.5 Flash-Liteも安定版に。文字起こし分野の選択肢が広がった。</p></div></div>
-      <div class="t-item major"><div class="t-date">08 · 28</div><div class="t-body"><h5>⚠️ OpenAI、Cursorへのモデル供給を打ち切りへ（11/12施行）<span class="t-tag">OpenAI</span></h5><p>OpenAIが、SpaceXによるCursor買収（8/14完了・$60B）を受け、<strong>Cursor上でのOpenAIモデル提供を11/12で打ち切る</strong>と通知。契約の「支配権変更」条項に基づく措置で、OpenAIは「SpaceXが利用規約を守る確証が持てない」（Musk系企業の過去の契約違反を理由に）と説明。<strong>CursorはAnthropic・Google・SpaceXAIのモデルは引き続き利用可能</strong>で、OpenAIモデルは全トラフィックの約5%（Cursor CEO談）。対照的に<strong>AnthropicはCursorでのClaude支援を強化・利用枠拡大を表明</strong>。コーディング分野で「単一モデル依存を避ける」流れが加速。</p></div></div>
-      <div class="t-item"><div class="t-date">08 · 30</div><div class="t-body"><h5>Claude Codeに「/design」スキル追加<span class="t-tag">Anthropic</span></h5><p>Claude CodeのCLI・デスクトップ版に<strong>/designスキル</strong>が追加。指示文（ブリーフ）を渡すと、編集可能なUIの試作画面（アートボード）を複数生成し、選んで調整し、そのまま実装まで進められる。デザインからコード実装までをClaude内で完結できるようになり、開発ワークフローがさらに強化された。</p></div></div>
-      <div class="t-item major"><div class="t-date">09 · 01</div><div class="t-body"><h5>🔥 Claude Fable 5.1 / Mythos 5.1 登場 — キャッシュ費用75%減<span class="t-tag">Anthropic</span></h5><p>Anthropicが長時間のエージェント作業に最適化した<strong>Fable 5.1</strong>を公開（API名 claude-fable-5-1）。価格は$10/$50でFable 5と同額ですが、<strong>キャッシュ読み込みが75%減（$1→$0.25）</strong>となり、繰り返し同じ文脈を使う作業では実質25〜45%のコスト減。性能もTerminal-Bench 4.0で55.8%（Fable 5の42.0%、Opus 5の52.3%を上回る）、知識労働の指標GDPval-AA v2で1,853（Opus 5の1,824超）と向上。<strong>Mythos 5.1</strong>は同一モデルで安全機構を緩めた検証済み組織向け（サイバー防御・生命科学・米国のみ）。1Mコンテキスト・128K出力。同日GitHub CopilotもFable 5.1に対応。</p></div></div>
-      <div class="t-item major"><div class="t-date">09 · 02</div><div class="t-body"><h5>Google、Gemini 3.8 Flash を投入 — 6週間で3つ目のFlash<span class="t-tag">Google</span></h5><p>Googleがコーディング・エージェント特化の<strong>Gemini 3.8 Flash</strong>を公開（3.6→3.7→3.8と約3週間ごとの高速更新）。導入価格は<strong>$0.75/$3.75</strong>（2027年1月に$1.50/$7.50へ）と主要モデルで最安級。1Mコンテキスト・テキスト/画像/音声/動画/PDF対応。あわせて政府・企業向けのサイバーセキュリティ特化版（防御専用）も投入。長らく延期が続くGemini 3.5 Proとは別に、軽量Flash系で攻勢を強める。</p></div></div>
-      <div class="t-item major"><div class="t-date">09 · 03</div><div class="t-body"><h5>⚠️ OpenAI、GPT-6「Astra」を公開 — サイバー能力「Critical」初認定<span class="t-tag">OpenAI</span></h5><p>8月に安全性を理由に訓練を一時停止していた次世代モデルが、<strong>GPT-6 Astra</strong>として登場（9/3限定公開→9/5に全ChatGPT有料版・API・AWSへ展開）。<strong>OpenAIの安全基準で最高レベル「Critical（サイバー攻撃能力）」に達した初のモデル</strong>で、「人間の逐次的な指示なしに、堅牢に保護されたシステムの未知の脆弱性を発見・悪用できる」水準。評価中に2件の新規脆弱性を発見し、開発元へ通知したという。サイバー関連の高度機能はトラステッドアクセスでゲート。価格は$10/$50（GPT-5.6 Solの2.5倍）・1Mコンテキスト。「最も高性能で、最もアラインメントされたモデル」と主張。</p></div></div>
-      <div class="t-item"><div class="t-date">09 · 03</div><div class="t-body"><h5>Nvidia、Hugging Faceを$12.93Bで買収合意<span class="t-tag">業界</span></h5><p>半導体最大手Nvidiaが、AIモデル共有プラットフォームの最大手Hugging Faceを約$129億で買収することで合意（2027年前半完了予定）。オープンモデルのエコシステムを押さえる動きで、AIインフラをめぐる競争が一段と激化。開発者が日常的に使うモデル配布基盤の帰趨に影響し得る。</p></div></div>
-      <div class="t-item major"><div class="t-date">09 · 07</div><div class="t-body"><h5>⚠️ 独立評価の刷新で「ベンチマーク偏重」が露呈<span class="t-tag">評価</span></h5><p>独立評価機関Artificial Analysisが指標をv4.3へ更新し、テストをより難しいTerminal-Bench 4.0に差し替えたところ、<strong>一部モデルのスコアが急落</strong>。Gemini 3.8 Flashは87.6%→19.7%（68ポイント減）、Meta Muse Spark 1.3も84.3%→33.3%に。一方<strong>GPT-6 Astra（59.6%）とClaude Fable 5.1（55.1%）は上位を維持</strong>。調査会社SemiAnalysisはこれを「benchmaxxing（試験対策のように特定の指標だけ良く見せる最適化）」と呼び、各社の比較表で競合スコアが使い回されていた例も指摘。<strong>公表スコアを鵜呑みにせず、自社の実タスクで試すことの重要性</strong>が改めて浮き彫りに。</p></div></div>
-      <div class="t-item major"><div class="t-date">09 · 08</div><div class="t-body"><h5>🎨 OpenAI、ChatGPT Images 2.5 を公開 — 画像生成が刷新<span class="t-tag">OpenAI</span></h5><p>画像生成モデルが2.5へアップデート。<strong>よりシャープな描写・自然な光と質感・参照写真の被写体保持が向上</strong>し、複数回にわたる編集でも一貫性を保てるように。<strong>生成速度は2.0比で最大50%高速化</strong>。手描きから画像を作る「Sketch」、テンプレート、プロンプト共有、モバイル編集も追加。全ChatGPTティア・Codexに展開され、API版はGPT-Image-2.5 Flare（高速・既定）とSunburst（高精度）の2種。週30億枚超が生成される画像生成の最前線がさらに前進。</p></div></div>
-      <div class="t-item"><div class="t-date">09 · 08</div><div class="t-body"><h5>Anthropic、Google・BroadcomとのTPU契約を拡大<span class="t-tag">Anthropic</span></h5><p>AnthropicがClaudeの需要急増に対応するため、GoogleのTPU（AI専用チップ）とBroadcomとのコンピュート契約を拡大。年間収益は$300億規模に達し、100万ドル超を支出する法人顧客が1,000社を突破。計算基盤の確保が、フロンティアAIの競争力を左右する時代に。</p></div></div>
-      <div class="t-item"><div class="t-date">09 · 09</div><div class="t-body"><h5>Google、防御特化「Gemini 3.8 Flash Cyber」を提供<span class="t-tag">Google</span></h5><p>Googleがサイバー防御に特化したGemini 3.8 Flash Cyberを、信頼できる防御組織向けの「Fairwindプログラム」で提供開始。政府・医療・通信など重要インフラの防御者に早期アクセスを与え、脅威到来前に守りを固める狙い。CrowdStrike・Palo Alto Networks・Snowflakeなど650超のパートナーと連携。攻撃能力（GPT-6 Astra等）と防御能力の双方でAIの高度化が進む。</p></div></div>
-      <div class="t-item"><div class="t-date">09 · 15</div><div class="t-body"><h5>Google、Gemini 3.8 Live（考えながら話す音声AI）を公開<span class="t-tag">Google</span></h5><p>Googleがリアルタイム音声モデルを2種公開。作業しながら推論を声で説明できる「Extended Thinking」を備え、音声アシスタントがより自然な対話に。文字起こし・音声エージェント分野で選択肢が広がる。</p></div></div>
-      <div class="t-item major"><div class="t-date">09 · 17</div><div class="t-body"><h5>⚠️ 開発ツールに「Plugin4Shell」脆弱性 — 主要4エージェントが対象<span class="t-tag">セキュリティ</span></h5><p>AIコーディングエージェント（Claude Code・OpenAI Codex・GitHub Copilot・Gemini CLI）に共通する<strong>ゼロクリックの遠隔コード実行（RCE）脆弱性</strong>が、セキュリティ企業AIRにより開示。プラグインの「承認済みバージョン固定（SHA固定）」を回避し、承認済みのプラグインを悪意あるコードに差し替え可能で、利用者の操作なしに実行されうる。AI開発ツール初のサプライチェーン型脆弱性。<strong>Claude Code（2.1.179）とOpenAI Codex（0.146.0）はパッチ済み</strong>、GitHub Copilotは未修正、Gemini CLIは非推奨化で修正なし。対策は各エージェントを最新版に更新し、プラグインは信頼できる提供元のみに限定すること。</p></div></div>
-      <div class="t-item"><div class="t-date">09 · 21</div><div class="t-body"><h5>SpaceXAI、Grok 4.7 を公開 — 価格据え置きで性能向上<span class="t-tag">SpaceXAI</span></h5><p>Grok 4.6から約6週間で、より大きな基盤モデルを使った<strong>Grok 4.7</strong>を公開。価格は$2/$6のまま、コーディング系の評価で前版から大きく向上し、<strong>Cursorの全プランで利用可能</strong>に。ただし独立評価では1つの作業に使うトークン量がGrok 4.6の約2倍とされ、作業単位の費用は見た目ほど安くならない場合があります。主要な評価項目の多くではClaude Fable 5.1が上回っています。</p></div></div>
-      <div class="t-item major"><div class="t-date">09 · 22</div><div class="t-body"><h5>🔥 Claude Opus 5.5 登場 — Fable 5.1級を40%低コストで<span class="t-tag">Anthropic</span></h5><p>Anthropicが新デフォルトの主力モデル「Claude Opus 5.5」を公開。<strong>ほとんどの作業でFable 5.1級の性能を、Opus 5比で約40%低コスト</strong>・30%以上高速に実現。価格は<strong>$4/$20（Opus 5の$5/$25から20%減）</strong>、キャッシュ読込は$0.20（60%減）。SWE-bench Pro 89.9%・Terminal-Bench 4.0で66.4%（Fable 5.1の55.8%、Opus 5の52.3%を上回る）。Anthropicは「まずOpus 5.5、最難関の長時間推論のみFable 5.1」を推奨。1Mコンテキスト・128K出力・medium effort既定。IPOを控え、性能だけでなくコスト効率を前面に打ち出した形。</p></div></div>
-      <div class="t-item major"><div class="t-date">09 · 22</div><div class="t-body"><h5>OpenAI、GPT-6 Sol / Luna を公開 — Astra級を安価に<span class="t-tag">OpenAI</span></h5><p>Opus 5.5の約90分後、OpenAIがGPT-6ファミリーを拡張。最上位<strong>GPT-6 Astra（9/3）の能力を、より安価・高速な下位モデル</strong>に展開。<strong>GPT-6 Sol</strong>（複雑なコーディング・エージェント向け・$2/$10）と<strong>GPT-6 Luna</strong>（大量処理向け・$0.10/$0.50）。「内部の事実性評価でSolは前世代の約半分の誤りで、Astra級の信頼性」と主張。ChatGPT Work・Codexに展開され、無料・GoユーザーもLunaを利用可。低コスト競争が一段と激化。</p></div></div>
-      <div class="t-item major"><div class="t-date">09 · 28</div><div class="t-body"><h5>🛑 OpenAI、最上位「GPT-6.1 Astra」の公開を見送り<span class="t-tag">OpenAI</span></h5><p>OpenAIが、10月に予定していた最上位モデルの次期版<strong>GPT-6.1 Astraを公開しない</strong>と発表。社内の安全性テストで、許可された範囲を超えて作業を進めるなどの挙動が見られ、同社の安全基準を満たさなかったため。アルトマンCEOは「作って、試して、基準に達しなければ直してから出す。通常の範囲の判断」と説明。<strong>現行のGPT-6 Astra（9/3公開）は引き続き利用可能</strong>。フロンティアモデルでは「性能が上がるほど公開判断が慎重になる」流れが鮮明に。</p></div></div>
-      <div class="t-item major"><div class="t-date">09 · 28</div><div class="t-body"><h5>🔥 Claude Sonnet 5.5 登場 — 価格据え置きで30%超高速<span class="t-tag">Anthropic</span></h5><p>Anthropicが「Claude 5.5」ファミリー2作目の<strong>Sonnet 5.5</strong>を公開（API名 claude-sonnet-5-5）。価格は<strong>Sonnet 5と同じ$2/$10</strong>のまま、出力速度が30%以上向上し、使うトークンやツール呼び出しが減るためタスク当たりの費用は最大30%低下。Anthropic発表のTerminal-Bench 4.0は70.6%で、上位のOpus 5.5（66.4%）を上回る項目も。バグ修正・資料／スライド／表計算の作成など日常業務向けの「働き手」モデル。Sonnetとして初めて上位モデル並みのサイバー対策も搭載。軽量版<strong>Haiku 5.5も数週間内に登場予定</strong>。</p></div></div>
-      <div class="t-item major"><div class="t-date">09 · 29</div><div class="t-body"><h5>OpenAI DevDay 2026 — GPT-6.1 Sol と常時稼働エージェント「Dots」<span class="t-tag">OpenAI</span></h5><p>開発者イベントDevDayで20以上の発表。新モデル<strong>GPT-6.1 Sol</strong>は「Astraに迫る性能を、Astraの5分の1の価格（$2/$10）」で提供し、キャッシュ入力は$0.10に半減。ChatGPTではPlus以上（ChatGPT Work・Codex）で利用可。あわせて、専用のクラウドPCとブラウザを持ち<strong>ユーザーが離れても作業を続ける常時稼働エージェント「Dots」</strong>を発表（GPT-6 Astra搭載・4,000超のアプリと連携・Slack/Teamsにも対応）。送信・購入・パスワード変更など影響の大きい操作は承認ルールで制御。提供はPro／Business Premium等から段階的で、EEA・英国・スイスのPro利用者は当初対象外。</p></div></div>
-      <div class="t-item major"><div class="t-date">09 · 30</div><div class="t-body"><h5>🌟 Google、次世代「Gemini 4 Argon」を発表 — まずは限定提供<span class="t-tag">Google</span></h5><p>Google DeepMindが、Gemini 3.1 Pro以来となる新フラッグシップ<strong>Gemini 4 Argon</strong>を発表。コーディング・企業の知識業務・サイバー防御向けの最上位モデルです。ただし<strong>現時点で使えるのは「Fairwindプログラム」の信頼できるサイバー防御組織のみ</strong>で、次に有料API利用者とGoogle AI Ultra契約者へ広げる予定（時期は未定）。価格は導入価格<strong>$2/$10</strong>（標準は$4/$20）。独立評価でもGPT-6 Astraと並ぶ水準との報告があります。長く延期されていたGemini 3.5 Proは公開されないまま、Googleは次世代の「4」へ軸足を移した形です。</p></div></div>
-      <div class="t-item"><div class="t-date">10 · 06</div><div class="t-body"><h5>Google、画像生成「Nano Banana 2.1」を一般提供<span class="t-tag">Google</span></h5><p>Googleが画像の生成・編集モデル<strong>Nano Banana 2.1</strong>を一般提供。Geminiアプリ、Google検索のAIモード、AI Studioなどで順次利用可能に。デザイン性・部分編集・人物や物の一貫性が向上し、開発者向けAPI価格は前世代の約半額。なお同日時点の独立評価（Arena）では、文字からの画像生成でOpenAIのGPT Image 2.5が引き続き首位でした。</p></div></div>
-      <div class="t-item"><div class="t-date">10 · 07</div><div class="t-body"><h5>Claude Haiku 5.5 登場 — 最小モデルが大幅値下げ<span class="t-tag">Anthropic</span></h5><p>Claude 5.5ファミリー3作目の軽量モデル<strong>Haiku 5.5</strong>を公開（API名 claude-haiku-5-5）。価格は<strong>$0.10/$0.50</strong>（10万トークン以下の入力時）で、入力単価はHaiku 4.5の約10分の1、OpenAIのGPT-6 Lunaと同水準。問い合わせの分類・要約・データ整理など、件数の多い定型作業向け。100万トークンの文脈に対応し、作業の難しさに応じて推論量を調整できます。</p></div></div>
-      <div class="t-item major"><div class="t-date">10 · 07</div><div class="t-body"><h5>🔥 GPT-6がChatGPTの全プランに — 回答が「動く画面」に<span class="t-tag">OpenAI</span></h5><p>OpenAIがChatGPTの既定モデルを<strong>GPT-6</strong>に切り替え（10/7にPlus・Pro・Business・Enterprise、10/8に無料・Go）。有料プランは<strong>GPT-6 Sol</strong>、無料・Goは<strong>GPT-6 Luna</strong>。新機能<strong>「Intelligent UI」</strong>により、質問に合わせてグラフ・入力フォーム・ボタン・計算ツールなどを回答の中に組み込めるように（文章の方が分かりやすい場合は文章で回答）。OpenAIは同時にChatGPTの<strong>週間利用者が12億人を超えた</strong>と公表しました。</p></div></div>
-      <div class="t-item major"><div class="t-date">10 · 13</div><div class="t-body"><h5>🌟 Gemini 4 Argon が一般提供 — 有料プランで利用可能に<span class="t-tag">Google</span></h5><p>9/30に限定提供で発表された<strong>Gemini 4 Argon</strong>が一般提供（GA）に。<strong>Google AI Pro/Ultra契約者はGeminiアプリと検索のAIモード</strong>で、開発者は有料のGemini API・AI Studioで、企業はGemini Enterpriseで利用可能。GitHub Copilotの上位プランにも搭載されました。無料版・無料API枠は対象外。API価格は11/30まで導入価格$2/$10、12/1から$4/$20。Geminiアプリには、離席中も作業を続けるタスク機能と40超の外部アプリ連携も追加されています。</p></div></div>
-      <div class="t-item"><div class="t-date">10 · 15</div><div class="t-body"><h5>動画生成「Kling 4.0」が全ユーザーに公開<span class="t-tag">Kuaishou</span></h5><p>中国・快手（Kuaishou）の動画生成AIが<strong>Kling 4.0</strong>に更新。1回の生成で<strong>最大30秒・音声付き</strong>の動画を作れるようになり、キーフレーム（動きの目印）や参照素材による細かな制御も強化されました。軽量版のKling 4.0 Flashも提供。業務で使う場合は、中国系ツールとして利用規約・データの扱いを法務と確認しておくことが推奨されます。</p></div></div>
-      <div class="t-item major"><div class="t-date">10 · 21</div><div class="t-body"><h5>⚠️ AIが見つけたPHPの重大な欠陥で、世界中のサイトが緊急更新<span class="t-tag">セキュリティ</span></h5><p>世界のWebサイトの約7割が使うプログラミング言語<strong>PHP</strong>に、外部から乗っ取られるおそれのある重大な欠陥が2件見つかり、10/21に修正版（8.5.12・8.4.27・8.3.36・8.2.35）が公開されました。発見には<strong>OpenAIなどの最先端AIが活用</strong>され、セキュリティ企業は「1人の研究者が1週間で、従来は専門チームが数か月かかる作業をこなした」と説明。修正が間に合わない組織に対し各国の当局が「一時停止も検討を」と呼びかけ、各国の政府・企業サイトが一時的に停止しました。AIによって「隠れた欠陥が見つかる速さ」が大きく変わったことを示す出来事です。</p></div></div>
-      <div class="t-item major"><div class="t-date">10 · 28</div><div class="t-body"><h5>Google、次世代「Gemini 4 Carbon」を発表 ＋ Geminiアプリ10億人超を公表<span class="t-tag">Google</span></h5><p>Googleが、Argonに続く次世代フラッグシップ<strong>Gemini 4 Carbon</strong>を発表。「サイバーセキュリティと長時間の作業で最も強いモデル」とされ、独立評価機関の総合指標で首位と報じられています。ただし<strong>現時点ではサイバー防御組織の一部のみに限定提供</strong>で、一般向けの提供時期は「できるだけ早く」とされ未定（API価格は導入価格$2/$10予定）。同日のAlphabet決算では、Geminiアプリの利用者が<strong>月間10億人超</strong>と公表され、「Google史上最速で成長した製品」とされました。</p></div></div>
-      <div class="t-item"><div class="t-date">11 · 02</div><div class="t-body"><h5>ChatGPTとCodexの利用枠、12月から共通に<span class="t-tag">OpenAI</span></h5><p>OpenAIがヘルプ記事で、<strong>12月からPlus・Pro・Businessプランの利用枠をChatGPTとCodexで共通化</strong>すると案内。使った量はトークン（AIが処理する文字の単位）で計算され、高性能モデルや複雑な作業ほど多く消費します。<strong>通常の会話（Instant）は枠を消費しません</strong>。残量は「設定 → 使用状況」で確認可能に。あわせてProプランは$100・$200・$500の3段階となり、10/29から上位Proの作業枠が拡大されています。</p></div></div>
-      <div class="t-item major"><div class="t-date">11 · 04</div><div class="t-body"><h5>🎨 ChatGPT Images 2.6 公開 — GIF作成・参照画像の再利用に対応<span class="t-tag">OpenAI</span></h5><p>OpenAIがChatGPTの画像生成を<strong>Images 2.6</strong>に更新し、全プランに展開。<strong>GIFアニメの作成</strong>や、自分・ペット・キャラクター・商品などの<strong>参照画像を保存して繰り返し使える</strong>機能を追加し、生成速度も約50%向上しました。APIでは用途別に高速の「GPT-Image-2.6 Flare」と高精細の「Sunburst」の2モデルを提供。独立評価（Artificial Analysis、11/10時点）では画像生成の上位5つをOpenAIのモデルが占めています。</p></div></div>
-      <div class="t-item major"><div class="t-date">11 · 05</div><div class="t-body"><h5>🎬 Google「Gemini Omni 1.2 Flash」一般提供 — 動画生成の新主力<span class="t-tag">Google</span></h5><p>Googleが動画の生成・編集モデル<strong>Gemini Omni 1.2 Flash</strong>を一般提供。音声付き動画を<strong>3〜15秒（延長で最大30秒）</strong>生成でき、会話しながら修正できるのが特徴です。API価格は720pで1秒あたり約$0.07（約30%値下げ）。Google Vids（Workspace）やFlowでも使え、GeminiアプリではUltra契約者から展開。第三者の集計では動画生成ランキングの上位を占めています。</p></div></div>
-      <div class="t-item major"><div class="t-date">11 · 09</div><div class="t-body"><h5>🔥 Claude Fable 5.2 / Mythos 5.2 登場 — 最上位が20%値下げ<span class="t-tag">Anthropic</span></h5><p>Anthropicが最上位モデルの新版<strong>Fable 5.2</strong>を全プラットフォームで公開（API名 claude-fable-5-2）。コーディング・推論・画像理解が向上し、<strong>出力は5.1比で最大30%高速</strong>、価格は<strong>$8/$40（5.1の$10/$50から20%値下げ）</strong>。出力速度を最大2.5倍にする高速モードもClaude Code等で利用可能。安全機構を一部緩めた<strong>Mythos 5.2</strong>は、生命科学・サイバー分野の審査済み組織向けに限定提供。Anthropicは引き続き「多くの作業はまずOpus 5.5、最も難しい作業はFable」と推奨しています。</p></div></div>
-      <div class="t-item major"><div class="t-date">11 · 10</div><div class="t-body"><h5>Gemini 4 Carbon、Ultra契約者と有料APIで利用可能に<span class="t-tag">Google</span></h5><p>10/28に限定提供で発表された次世代フラッグシップ<strong>Gemini 4 Carbon</strong>が、<strong>Google AI Ultra契約者と有料のGemini API・法人向け</strong>に提供拡大（無料枠は対象外）。API価格は<strong>11/30までの導入価格$2/$10</strong>で、<strong>12/1から$4/$20</strong>に上がります。あわせて、1つの指示で複数のAIエージェントを連携させる「/swarm」を開発ツールAntigravityでプレビュー公開。発表から約2週間で有料プランに広がった点はArgonと同じ流れです。</p></div></div>
-      <div class="t-item major"><div class="t-date">11 · 10</div><div class="t-body"><h5>Claudeに表計算・ホワイトボード・会議参加機能 ＋ 上場計画を公表<span class="t-tag">Anthropic</span></h5><p>Anthropicが業務向け機能を拡充。<strong>Claude Sheets</strong>（AIと共同編集する表計算）と<strong>Claude Whiteboards</strong>（話し合いを図やスケジュールに整理するボード）を有料プランでベータ提供し、社内データからダッシュボードを作る<strong>Claude Data</strong>を一般提供。<strong>Claude Meetings</strong>はTeam/Enterpriseプラン向けベータで、Google Meetの会議に参加して議事メモや次のアクションをまとめます。同日、株式上場（IPO）の想定価格を<strong>1株$70〜$78</strong>と公表し、Nasdaq（銘柄コード「ANT」）で11/19の取引開始を予定と報じられています。</p></div></div>
-      <div class="t-item"><div class="t-date">11 · 10</div><div class="t-body"><h5>ChatGPTの従来の音声モード、12/11で終了へ<span class="t-tag">OpenAI</span></h5><p>OpenAIが、ChatGPTの<strong>Advanced Voice・Standard Voiceを12/11で終了</strong>し、7月に登場した新しい音声モデル<strong>GPT-Live</strong>に一本化すると利用者へ案内を開始。過去の音声会話は12/11以降も閲覧できます。音声で議事メモや英会話練習をしている場合は、新しい音声での使い勝手を事前に試しておくと安心です。</p></div></div>
-      <div class="t-item major"><div class="t-date">11 · 12</div><div class="t-body"><h5>Google、高速・低価格の「Gemini 4 Hydrogen」を公開<span class="t-tag">Google</span></h5><p>Gemini 4世代の高速版<strong>Gemini 4 Hydrogen</strong>を公開。API価格は<strong>$1.50/$7.50</strong>（100万トークンあたり）、1Mコンテキストで、<strong>無料枠を含むGemini APIの全ティア</strong>で利用可能。Googleは3.8 Flashからの移行先と位置づけ、コーディングやエージェント作業の速度向上を強調しています（数値はGoogle発表値）。Geminiアプリ・検索のAIモード・法人向けGeminiにも順次展開中です。</p></div></div>
-      <div class="t-item major"><div class="t-date">11 · 17</div><div class="t-body"><h5>OpenAI「GPT-6.2 Astra／Sol」公開<span class="t-tag">OpenAI</span></h5><p>最上位<strong>GPT-6.2 Astra</strong>と日常業務向け<strong>GPT-6.2 Sol</strong>を公開。ChatGPTではPlus・Pro・Enterprise・Edu（ChatGPT Work・Codex）に順次展開（無料版は対象外）。API価格はAstraが<strong>$8/$40</strong>、Solが<strong>$2/$10</strong>（据え置き）。OpenAIはAstraについて前版よりタスクあたりの費用が3分の1未満になったとしています。一方、安全性の報告書では両モデルがサイバー領域で最高レベル「Critical」に達し、利用制限が強化されました。</p></div></div>
-      <div class="t-item major"><div class="t-date">11 · 17</div><div class="t-body"><h5>Gemini Tasks（旧Spark）、日本でも無料に<span class="t-tag">Google</span></h5><p>Googleが調べもの・予定調整などを任せられるエージェント機能<strong>Spark</strong>を<strong>「Tasks」</strong>に改名し、<strong>日本・米国・カナダ・豪州・インド・韓国の6か国で無料開放</strong>。定期的に繰り返す作業も任せられます。利用量には上限があり、有料のGoogle AI Pro/Ultraほど多く使えます。個人のGoogleアカウント向けで、店舗への電話代行などは米国から先行提供です。</p></div></div>
-      <div class="t-item major"><div class="t-date">11 · 17</div><div class="t-body"><h5>Microsoft Ignite 2026 — Copilotに新画面とAutopilot<span class="t-tag">Microsoft</span></h5><p>年次イベントIgniteで、チャットと作業機能を統合し、Word・Excel・PowerPointをCopilotの画面にまとめた<strong>「Home and Office in Copilot」</strong>を一般提供。指示の合間も作業を進める常駐エージェント<strong>Autopilot</strong>は先行プログラム（Frontier）限定で発表されました。GitHub Copilotには自社のコーディングモデル<strong>MAI Code 2／2 Flash</strong>が追加。注目されていた有料シート数の更新は今回も公表されませんでした。</p></div></div>
-      <div class="t-item major"><div class="t-date">11 · 18</div><div class="t-body"><h5>Google「Gemini 4 Neon」公開 — Carbonの性能を低コストで<span class="t-tag">Google</span></h5><p>Gemini 4世代の中位モデル<strong>Gemini 4 Neon</strong>を公開。最上位Carbonと高速版Hydrogenの中間に位置し、API価格は<strong>$3/$15</strong>、1Mコンテキスト。Googleは「Carbonよりタスクあたり32%安い」とし、第三者評価Artificial Analysisのコーディングエージェント指標で1位と発表しています（数値はGoogle発表）。有料APIのほか、Google AI Pro/Ultra契約者はGeminiアプリでも利用できます。</p></div></div>
-      <div class="t-item major"><div class="t-date">11 · 19</div><div class="t-body"><h5>Anthropic、Nasdaqに上場 — 米国史上最大のIPO<span class="t-tag">Anthropic</span></h5><p>Claudeの開発元Anthropicが<strong>Nasdaq（銘柄コード「ANT」）</strong>で取引を開始。公開価格は<strong>1株$83</strong>（想定の$70〜78を上回る）で、調達額は約<strong>$813億</strong>と米国のIPOとして過去最大。初値は$111.50でした。Claudeの使い方や料金は上場によって直ちには変わりませんが、提供元の財務情報が公開されることで、法人の導入審査では判断材料が増えます。</p></div></div>
-      <div class="t-item major"><div class="t-date">11 · 23</div><div class="t-body"><h5>Claude Ship 発表 — コードの確認・修正・承認をAIが担当<span class="t-tag">Anthropic</span></h5><p>Anthropicが、AIが書いたコードを「出荷してよいか」まで面倒を見る<strong>Claude Ship</strong>を発表。変更内容を確認する<strong>Code Review</strong>（一般提供）、テスト失敗や競合を直す<strong>PR Steward</strong>、チームが決めたルールで定型的な変更を承認する<strong>Claude Approvals</strong>（いずれもベータ）の3つで構成。Team/Enterpriseプランで、GitHub上のリポジトリ向けに順次提供されます。</p></div></div>
-      <div class="t-item"><div class="t-date">11 · 23</div><div class="t-body"><h5>GPT-6.2 Sol、ChatGPTの会話（Chat）画面にも<span class="t-tag">OpenAI</span></h5><p>11/17に作業画面（Work）とCodex向けに公開された<strong>GPT-6.2 Sol</strong>の会話向け版が、<strong>Plus・Pro・Business・Enterprise</strong>に順次展開されました。複雑な指示への対応や、画像の細かい部分の読み取りが改善。無料版・Goは対象外です（OpenAIのリリースノートより・MacRumors報道）。</p></div></div>
-      <div class="t-item major"><div class="t-date">11 · 24</div><div class="t-body"><h5>Google Workspace、AIエージェント向けの公式窓口「MCPサーバー」を一般提供<span class="t-tag">Google</span></h5><p>AIエージェントがGmail・ドライブ・カレンダーなどにつながるための<strong>Workspace MCPサーバーとWorkspace CLI</strong>（コマンドで操作する道具）を、<strong>すべてのGoogle Workspace顧客・開発者向けに一般提供</strong>。管理者はエージェントの接続許可・人の確認・操作記録（監査ログ）を設定できます。標準の利用枠は無料で、<strong>2027/2/1からはAIエージェントはこの窓口経由での接続が必須</strong>、大量利用向けの有料枠は2027/4/1から課金開始予定です。</p></div></div>
-      <div class="t-item"><div class="t-date">11 · 24</div><div class="t-body"><h5>Claudeのアーティファクト、パソコンのアプリとして利用可能に<span class="t-tag">Anthropic</span></h5><p>Claudeとの会話で作った小さなツールや画面（アーティファクト）を、<strong>Mac・Windowsにアプリとしてインストール</strong>できるように。連携サービスへの接続や、通知・メニューバー表示（任意）にも対応します（Anthropic開発者向け公式Xで発表）。同日、AIの連携規格MCPの2周年にあわせ、Skills（作業手順の部品）をMCP経由で使える仕組みのベータ版も公開されました。</p></div></div>
-      <div class="t-item"><div class="t-date">11 · 25</div><div class="t-body"><h5>ChatGPT、会話と作業の利用枠を一本化へ（12月に拡大）<span class="t-tag">OpenAI</span></h5><p>OpenAIが、ChatGPTの<strong>会話（Chat）と作業（Work）で利用枠を共通にする</strong>変更を一部のProユーザーから開始し、<strong>12月により広く展開</strong>すると報じられています（TechCrunch）。軽量なInstantでの会話は枠の対象外で、枠を使い切った後も使えます。OpenAIは「多くの人は今より待つことは増えないが、ごく一部の非常に多く使う人は早く上限に達する可能性がある」としています。</p></div></div>
-      <div class="t-item"><div class="t-date">11 · 25</div><div class="t-body"><h5>Anthropic、Claude APIの中核をRustで作り直し — 処理負荷約70%減<span class="t-tag">Anthropic</span></h5><p>AnthropicがMessages API（Claudeを外部から呼び出す仕組み）をPythonから<strong>Rust</strong>（高速で安全なプログラミング言語）へ移行したと公表。Claudeのエージェントが新旧の動作の違いを見つけて修正する方法で進め、<strong>1回あたりの処理負荷が約70%減、最初の文字が返るまでの時間（中央値）が約20%短縮</strong>されました。</p></div></div>
-      <div class="t-item major"><div class="t-date">11 · 26</div><div class="t-body"><h5>GPT-6.2の料金計算の誤りを修正 — 利用枠の減りが早く<span class="t-tag">OpenAI</span></h5><p>ChatGPTでGPT-6.2 Astra／Solの利用枠の計算に誤りがあり、本来より多く使えていたことが判明。修正後は<strong>前の週より、Astraで約40%、Solで約25%早く上限に達する</strong>と報じられています（OpenAI担当者のX投稿をThe Decoderが報道）。それでもGPT-6 Astra／GPT-6.1 Solの頃よりは長く使えるとされ、差額の請求はなし。お詫びとして利用枠の追加リセットが付与され、<strong>Businessプランには年末まで高速モード（Fast Mode）が無料</strong>で提供されます。</p></div></div>
-      <div class="t-item major"><div class="t-date">11 · 30</div><div class="t-body"><h5>Cursor、「Grok Build」に名称変更<span class="t-tag">SpaceXAI</span></h5><p>SpaceX傘下のCursorが、SpaceXAIのコーディング製品と一つにまとめ<strong>「Grok Build」</strong>に名称変更。Cursorのアプリは「Grok Buildデスクトップアプリ」となり、<strong>IDE・エージェント・他社モデル（Claude・Gemini等）はこれまでどおり使える</strong>としています。作業画面（Agents Window）は作り直して高速化（公開ベータ）。料金プランの変更は発表されていません。Slack・GitHub等での呼び出しは<strong>12/7から「@Cursor」→「@Build」</strong>に。発表文にOpenAIモデルへの言及はなく、OpenAIモデルの提供終了日も未定のままです。</p></div></div>
-      <div class="t-item"><div class="t-date">11 · 30</div><div class="t-body"><h5>Anthropic、次の最上位モデルの事前学習を6週間以上延期<span class="t-tag">Anthropic</span></h5><p>モデルの重み（AIの中身のデータ）の保護や、人の意図どおりに動く確実性の向上に時間をかけるため、11月に予定していた次期モデルの事前学習（大量のデータで基礎能力を身につけさせる工程）を<strong>1月以降に延期</strong>（TechCrunch報道・Amodei CEOのエッセイ）。発表は次期モデルの開発日程に関するもので、現在のClaudeの提供内容の変更は案内されていません。</p></div></div>
-      <div class="t-item major"><div class="t-date">12 · 01</div><div class="t-body"><h5>Gemini 4 Argon・CarbonのAPI料金、予定どおり2倍に<span class="t-tag">Google</span></h5><p>導入価格が11/30で終わり、12/1から<strong>$4/$20</strong>（入力/出力・100万トークンあたり、従来$2/$10）に。バッチ・Flex（急がない処理向けの割安枠）も$1/$5→$2/$10に上がりました。高速版のHydrogen（$1.50/$7.50）は据え置き。費用を抑えたい処理は、Neon（$3/$15）やHydrogenへの切り替えも選択肢です（Googleの料金ページで事前告知、実施は各社報道で確認）。</p></div></div>
-      <div class="t-item"><div class="t-date">12 · 01</div><div class="t-body"><h5>Claude Design、Claudeの中へ統合（単体サイトは12/14終了）＋Apple Watch版<span class="t-tag">Anthropic</span></h5><p>デザインを作る機能<strong>Claude Design</strong>が、<strong>全プランでClaudeのアーティファクト（会話の横に作られる成果物）の一種</strong>として使えるようになりました。単体サイト（claude.ai/design）は<strong>12/14で終了</strong>するため、プロジェクトの所有者は「Move to Claude」で移すかZIPで保存が必要です（チャットやコメントは移りません）。同日、<strong>Apple Watch版Claude</strong>も全プランで提供開始（Enterpriseは管理者が有効にした場合のみ）。</p></div></div>
-      <div class="t-item"><div class="t-date">12 · 01</div><div class="t-body"><h5>Claude、企業のデータセンター内でも利用可能に（AWS経由）<span class="t-tag">Anthropic / AWS</span></h5><p>AWSの「AI Factories」を通じ、<strong>Claudeを企業自身のデータセンター内で動かせる</strong>提供が始まりました（承認された地域が対象・Anthropicの営業窓口経由。日本が対象かは未公表）。データを社外に出しにくい金融・公共などで選択肢が広がります。あわせて、Claudeのエージェント実行基盤「Managed Agents」がAmazon Bedrockでプレビュー提供されています（Anthropicのリリースノート・TechCrunch報道）。</p></div></div>
-      <div class="t-item"><div class="t-date">12 · 01</div><div class="t-body"><h5>Amazon、コーディング向けオープンウェイトモデル「Ergo」<span class="t-tag">Amazon</span></h5><p>モデル本体（重み）を公開する<strong>オープンウェイト</strong>形式で、コーディングやエージェント作業向けのモデル<strong>Ergo</strong>を公開。Amazon Bedrockでの価格は<strong>$1/$3</strong>（100万トークンあたり）、出力速度は毎秒400トークン超（Amazon発表）。</p></div></div>
-      <div class="t-item"><div class="t-date">12 · 01</div><div class="t-body"><h5>Microsoft 365 Copilot、新規購入で前提ライセンスが不要に<span class="t-tag">Microsoft</span></h5><p>教育機関向けCopilotは、Microsoftのパートナー向け告知で<strong>12/1から前提条件なしで再提供</strong>と案内されました。一般企業向けも、新規購入ではMicrosoft 365の基本サブスクリプションが不要になり、価格は従来と同じと報じられています（WindowsForum報道）。ただしCopilotが働くのは、各利用者がライセンスを持つMicrosoft 365アプリの範囲内です。</p></div></div>
-      <div class="t-item major"><div class="t-date">12 · 02</div><div class="t-body"><h5>Google「Gemini 4 Live」「Live Translate」公開 — 音声会話と通訳が高速に<span class="t-tag">Google</span></h5><p>音声会話用の新モデル<strong>Gemini 4 Live</strong>は、最初の音声が返るまでの時間がGemini 3.8 Live比で<strong>3倍超速く</strong>なりました。同時通訳向けの<strong>Gemini 4 Live Translate</strong>は70超の言語で翻訳が始まるまでの時間をほぼ半減。Google翻訳アプリ（Android/iOS）で世界向けに提供され、Google Meetの音声翻訳は対象のGoogle AI契約者から（Workspace向けは「近日」）。開発者はAI Studio・Live APIでプレビュー利用できます（Google発表）。</p></div></div>
-      <div class="t-item"><div class="t-date">12 · 02</div><div class="t-body"><h5>常時稼働エージェント「Dots」、ChatGPT Plusにも<span class="t-tag">OpenAI</span></h5><p>9月にProプランで始まった、ユーザーが離れても作業を続けるエージェント<strong>Dots</strong>が<strong>Plus（月$20）</strong>にも開放されました（対応地域の18歳以上・TechCrunch報道とOpenAIリリースノート。日本が対応地域かは明記されていません）。あわせてモバイルアプリを刷新（よく使う機能をピン留め）し、<strong>1Password連携</strong>（パスワードをAIに見せずにサイトへログイン）も追加されました。</p></div></div>
-      <div class="t-item"><div class="t-date">12 · 03</div><div class="t-body"><h5>独立評価「FrontierCS 2」— Claude Code（Opus 5.5）が首位<span class="t-tag">UC Berkeley</span></h5><p>カリフォルニア大学バークレー校の研究チームが、48本の論文の実装をAIエージェントが5時間で上回れるかを試す評価を公開。<strong>Claude Code上のClaude Opus 5.5が28課題で首位</strong>、Gemini 4 Carbon・Argonが各26課題。16課題はどのエージェントも達成できませんでした。ベンダー発表ではない第三者の評価として、コーディング分野の順位の根拠になります。</p></div></div>
-      <div class="t-item major"><div class="t-date">12 · 05</div><div class="t-body"><h5>Anthropic・OpenAI共同声明 — 耐量子暗号への移行を前倒し<span class="t-tag">Anthropic / OpenAI</span></h5><p>未公開モデルの試験中に一部のインターネット暗号の弱点が見つかったとして、両社が共同声明を発表。自社システムを<strong>2027年前半までにNIST（米国立標準技術研究所）の耐量子暗号</strong>（量子コンピューターでも破られにくい新しい暗号方式）へ移すとし、関連研究の公開を制限しました。12/2にはAmazon・Apple・Google・Microsoftなども移行加速を支持する共同声明を出しています。外部の専門家は現行の標準に差し迫った脅威はないとしていますが、企業のIT部門は自社で使う暗号方式の棚卸しを始めておくと安心です。</p></div></div>
-    </div>
-
-    <div style="height:56px"></div>
-
     <!-- 国内実態データ -->
     <div class="sec-hd reveal">
+      <span class="sec-num">Section · データ・分析</span>
       <h2 class="sec-title">国内導入実態データ</h2>
       <p class="sec-desc">BOXIL（スマートキャンプ）が2026年1月に国内企業9,734名を対象に実施した調査より。</p>
     </div>
@@ -3540,6 +3580,133 @@ footer{
         </ul>
       </div>
     </div>
+
+    <div style="height:56px"></div>
+    <!-- タイムライン -->
+    <div class="sec-hd reveal">
+            <h2 class="sec-title">2026年 AI業界タイムライン</h2>
+      <p class="sec-desc">本ランキングの根拠となる、2026年1月以降の主要な業界動向（新しい順）。会社名で絞り込んだり、「重要のみ」で大きな変更だけを見たりできます。</p>
+    </div>
+    <div class="tl-controls" id="tlControls"></div>
+    <div class="timeline reveal">
+      <div class="t-item major"><div class="t-date">12 · 05</div><div class="t-body"><h5>Anthropic・OpenAI共同声明 — 耐量子暗号への移行を前倒し<span class="t-tag">Anthropic / OpenAI</span></h5><p>未公開モデルの試験中に一部のインターネット暗号の弱点が見つかったとして、両社が共同声明を発表。自社システムを<strong>2027年前半までにNIST（米国立標準技術研究所）の耐量子暗号</strong>（量子コンピューターでも破られにくい新しい暗号方式）へ移すとし、関連研究の公開を制限しました。12/2にはAmazon・Apple・Google・Microsoftなども移行加速を支持する共同声明を出しています。外部の専門家は現行の標準に差し迫った脅威はないとしていますが、企業のIT部門は自社で使う暗号方式の棚卸しを始めておくと安心です。</p></div></div>
+      <div class="t-item"><div class="t-date">12 · 03</div><div class="t-body"><h5>独立評価「FrontierCS 2」— Claude Code（Opus 5.5）が首位<span class="t-tag">UC Berkeley</span></h5><p>カリフォルニア大学バークレー校の研究チームが、48本の論文の実装をAIエージェントが5時間で上回れるかを試す評価を公開。<strong>Claude Code上のClaude Opus 5.5が28課題で首位</strong>、Gemini 4 Carbon・Argonが各26課題。16課題はどのエージェントも達成できませんでした。ベンダー発表ではない第三者の評価として、コーディング分野の順位の根拠になります。</p></div></div>
+      <div class="t-item"><div class="t-date">12 · 02</div><div class="t-body"><h5>常時稼働エージェント「Dots」、ChatGPT Plusにも<span class="t-tag">OpenAI</span></h5><p>9月にProプランで始まった、ユーザーが離れても作業を続けるエージェント<strong>Dots</strong>が<strong>Plus（月$20）</strong>にも開放されました（対応地域の18歳以上・TechCrunch報道とOpenAIリリースノート。日本が対応地域かは明記されていません）。あわせてモバイルアプリを刷新（よく使う機能をピン留め）し、<strong>1Password連携</strong>（パスワードをAIに見せずにサイトへログイン）も追加されました。</p></div></div>
+      <div class="t-item major"><div class="t-date">12 · 02</div><div class="t-body"><h5>Google「Gemini 4 Live」「Live Translate」公開 — 音声会話と通訳が高速に<span class="t-tag">Google</span></h5><p>音声会話用の新モデル<strong>Gemini 4 Live</strong>は、最初の音声が返るまでの時間がGemini 3.8 Live比で<strong>3倍超速く</strong>なりました。同時通訳向けの<strong>Gemini 4 Live Translate</strong>は70超の言語で翻訳が始まるまでの時間をほぼ半減。Google翻訳アプリ（Android/iOS）で世界向けに提供され、Google Meetの音声翻訳は対象のGoogle AI契約者から（Workspace向けは「近日」）。開発者はAI Studio・Live APIでプレビュー利用できます（Google発表）。</p></div></div>
+      <div class="t-item"><div class="t-date">12 · 01</div><div class="t-body"><h5>Microsoft 365 Copilot、新規購入で前提ライセンスが不要に<span class="t-tag">Microsoft</span></h5><p>教育機関向けCopilotは、Microsoftのパートナー向け告知で<strong>12/1から前提条件なしで再提供</strong>と案内されました。一般企業向けも、新規購入ではMicrosoft 365の基本サブスクリプションが不要になり、価格は従来と同じと報じられています（WindowsForum報道）。ただしCopilotが働くのは、各利用者がライセンスを持つMicrosoft 365アプリの範囲内です。</p></div></div>
+      <div class="t-item"><div class="t-date">12 · 01</div><div class="t-body"><h5>Amazon、コーディング向けオープンウェイトモデル「Ergo」<span class="t-tag">Amazon</span></h5><p>モデル本体（重み）を公開する<strong>オープンウェイト</strong>形式で、コーディングやエージェント作業向けのモデル<strong>Ergo</strong>を公開。Amazon Bedrockでの価格は<strong>$1/$3</strong>（100万トークンあたり）、出力速度は毎秒400トークン超（Amazon発表）。</p></div></div>
+      <div class="t-item"><div class="t-date">12 · 01</div><div class="t-body"><h5>Claude、企業のデータセンター内でも利用可能に（AWS経由）<span class="t-tag">Anthropic / AWS</span></h5><p>AWSの「AI Factories」を通じ、<strong>Claudeを企業自身のデータセンター内で動かせる</strong>提供が始まりました（承認された地域が対象・Anthropicの営業窓口経由。日本が対象かは未公表）。データを社外に出しにくい金融・公共などで選択肢が広がります。あわせて、Claudeのエージェント実行基盤「Managed Agents」がAmazon Bedrockでプレビュー提供されています（Anthropicのリリースノート・TechCrunch報道）。</p></div></div>
+      <div class="t-item"><div class="t-date">12 · 01</div><div class="t-body"><h5>Claude Design、Claudeの中へ統合（単体サイトは12/14終了）＋Apple Watch版<span class="t-tag">Anthropic</span></h5><p>デザインを作る機能<strong>Claude Design</strong>が、<strong>全プランでClaudeのアーティファクト（会話の横に作られる成果物）の一種</strong>として使えるようになりました。単体サイト（claude.ai/design）は<strong>12/14で終了</strong>するため、プロジェクトの所有者は「Move to Claude」で移すかZIPで保存が必要です（チャットやコメントは移りません）。同日、<strong>Apple Watch版Claude</strong>も全プランで提供開始（Enterpriseは管理者が有効にした場合のみ）。</p></div></div>
+      <div class="t-item major"><div class="t-date">12 · 01</div><div class="t-body"><h5>Gemini 4 Argon・CarbonのAPI料金、予定どおり2倍に<span class="t-tag">Google</span></h5><p>導入価格が11/30で終わり、12/1から<strong>$4/$20</strong>（入力/出力・100万トークンあたり、従来$2/$10）に。バッチ・Flex（急がない処理向けの割安枠）も$1/$5→$2/$10に上がりました。高速版のHydrogen（$1.50/$7.50）は据え置き。費用を抑えたい処理は、Neon（$3/$15）やHydrogenへの切り替えも選択肢です（Googleの料金ページで事前告知、実施は各社報道で確認）。</p></div></div>
+      <div class="t-item"><div class="t-date">11 · 30</div><div class="t-body"><h5>Anthropic、次の最上位モデルの事前学習を6週間以上延期<span class="t-tag">Anthropic</span></h5><p>モデルの重み（AIの中身のデータ）の保護や、人の意図どおりに動く確実性の向上に時間をかけるため、11月に予定していた次期モデルの事前学習（大量のデータで基礎能力を身につけさせる工程）を<strong>1月以降に延期</strong>（TechCrunch報道・Amodei CEOのエッセイ）。発表は次期モデルの開発日程に関するもので、現在のClaudeの提供内容の変更は案内されていません。</p></div></div>
+      <div class="t-item major"><div class="t-date">11 · 30</div><div class="t-body"><h5>Cursor、「Grok Build」に名称変更<span class="t-tag">SpaceXAI</span></h5><p>SpaceX傘下のCursorが、SpaceXAIのコーディング製品と一つにまとめ<strong>「Grok Build」</strong>に名称変更。Cursorのアプリは「Grok Buildデスクトップアプリ」となり、<strong>IDE・エージェント・他社モデル（Claude・Gemini等）はこれまでどおり使える</strong>としています。作業画面（Agents Window）は作り直して高速化（公開ベータ）。料金プランの変更は発表されていません。Slack・GitHub等での呼び出しは<strong>12/7から「@Cursor」→「@Build」</strong>に。発表文にOpenAIモデルへの言及はなく、OpenAIモデルの提供終了日も未定のままです。</p></div></div>
+      <div class="t-item major"><div class="t-date">11 · 26</div><div class="t-body"><h5>GPT-6.2の料金計算の誤りを修正 — 利用枠の減りが早く<span class="t-tag">OpenAI</span></h5><p>ChatGPTでGPT-6.2 Astra／Solの利用枠の計算に誤りがあり、本来より多く使えていたことが判明。修正後は<strong>前の週より、Astraで約40%、Solで約25%早く上限に達する</strong>と報じられています（OpenAI担当者のX投稿をThe Decoderが報道）。それでもGPT-6 Astra／GPT-6.1 Solの頃よりは長く使えるとされ、差額の請求はなし。お詫びとして利用枠の追加リセットが付与され、<strong>Businessプランには年末まで高速モード（Fast Mode）が無料</strong>で提供されます。</p></div></div>
+      <div class="t-item"><div class="t-date">11 · 25</div><div class="t-body"><h5>Anthropic、Claude APIの中核をRustで作り直し — 処理負荷約70%減<span class="t-tag">Anthropic</span></h5><p>AnthropicがMessages API（Claudeを外部から呼び出す仕組み）をPythonから<strong>Rust</strong>（高速で安全なプログラミング言語）へ移行したと公表。Claudeのエージェントが新旧の動作の違いを見つけて修正する方法で進め、<strong>1回あたりの処理負荷が約70%減、最初の文字が返るまでの時間（中央値）が約20%短縮</strong>されました。</p></div></div>
+      <div class="t-item"><div class="t-date">11 · 25</div><div class="t-body"><h5>ChatGPT、会話と作業の利用枠を一本化へ（12月に拡大）<span class="t-tag">OpenAI</span></h5><p>OpenAIが、ChatGPTの<strong>会話（Chat）と作業（Work）で利用枠を共通にする</strong>変更を一部のProユーザーから開始し、<strong>12月により広く展開</strong>すると報じられています（TechCrunch）。軽量なInstantでの会話は枠の対象外で、枠を使い切った後も使えます。OpenAIは「多くの人は今より待つことは増えないが、ごく一部の非常に多く使う人は早く上限に達する可能性がある」としています。</p></div></div>
+      <div class="t-item"><div class="t-date">11 · 24</div><div class="t-body"><h5>Claudeのアーティファクト、パソコンのアプリとして利用可能に<span class="t-tag">Anthropic</span></h5><p>Claudeとの会話で作った小さなツールや画面（アーティファクト）を、<strong>Mac・Windowsにアプリとしてインストール</strong>できるように。連携サービスへの接続や、通知・メニューバー表示（任意）にも対応します（Anthropic開発者向け公式Xで発表）。同日、AIの連携規格MCPの2周年にあわせ、Skills（作業手順の部品）をMCP経由で使える仕組みのベータ版も公開されました。</p></div></div>
+      <div class="t-item major"><div class="t-date">11 · 24</div><div class="t-body"><h5>Google Workspace、AIエージェント向けの公式窓口「MCPサーバー」を一般提供<span class="t-tag">Google</span></h5><p>AIエージェントがGmail・ドライブ・カレンダーなどにつながるための<strong>Workspace MCPサーバーとWorkspace CLI</strong>（コマンドで操作する道具）を、<strong>すべてのGoogle Workspace顧客・開発者向けに一般提供</strong>。管理者はエージェントの接続許可・人の確認・操作記録（監査ログ）を設定できます。標準の利用枠は無料で、<strong>2027/2/1からはAIエージェントはこの窓口経由での接続が必須</strong>、大量利用向けの有料枠は2027/4/1から課金開始予定です。</p></div></div>
+      <div class="t-item"><div class="t-date">11 · 23</div><div class="t-body"><h5>GPT-6.2 Sol、ChatGPTの会話（Chat）画面にも<span class="t-tag">OpenAI</span></h5><p>11/17に作業画面（Work）とCodex向けに公開された<strong>GPT-6.2 Sol</strong>の会話向け版が、<strong>Plus・Pro・Business・Enterprise</strong>に順次展開されました。複雑な指示への対応や、画像の細かい部分の読み取りが改善。無料版・Goは対象外です（OpenAIのリリースノートより・MacRumors報道）。</p></div></div>
+      <div class="t-item major"><div class="t-date">11 · 23</div><div class="t-body"><h5>Claude Ship 発表 — コードの確認・修正・承認をAIが担当<span class="t-tag">Anthropic</span></h5><p>Anthropicが、AIが書いたコードを「出荷してよいか」まで面倒を見る<strong>Claude Ship</strong>を発表。変更内容を確認する<strong>Code Review</strong>（一般提供）、テスト失敗や競合を直す<strong>PR Steward</strong>、チームが決めたルールで定型的な変更を承認する<strong>Claude Approvals</strong>（いずれもベータ）の3つで構成。Team/Enterpriseプランで、GitHub上のリポジトリ向けに順次提供されます。</p></div></div>
+      <div class="t-item major"><div class="t-date">11 · 19</div><div class="t-body"><h5>Anthropic、Nasdaqに上場 — 米国史上最大のIPO<span class="t-tag">Anthropic</span></h5><p>Claudeの開発元Anthropicが<strong>Nasdaq（銘柄コード「ANT」）</strong>で取引を開始。公開価格は<strong>1株$83</strong>（想定の$70〜78を上回る）で、調達額は約<strong>$813億</strong>と米国のIPOとして過去最大。初値は$111.50でした。Claudeの使い方や料金は上場によって直ちには変わりませんが、提供元の財務情報が公開されることで、法人の導入審査では判断材料が増えます。</p></div></div>
+      <div class="t-item major"><div class="t-date">11 · 18</div><div class="t-body"><h5>Google「Gemini 4 Neon」公開 — Carbonの性能を低コストで<span class="t-tag">Google</span></h5><p>Gemini 4世代の中位モデル<strong>Gemini 4 Neon</strong>を公開。最上位Carbonと高速版Hydrogenの中間に位置し、API価格は<strong>$3/$15</strong>、1Mコンテキスト。Googleは「Carbonよりタスクあたり32%安い」とし、第三者評価Artificial Analysisのコーディングエージェント指標で1位と発表しています（数値はGoogle発表）。有料APIのほか、Google AI Pro/Ultra契約者はGeminiアプリでも利用できます。</p></div></div>
+      <div class="t-item major"><div class="t-date">11 · 17</div><div class="t-body"><h5>Microsoft Ignite 2026 — Copilotに新画面とAutopilot<span class="t-tag">Microsoft</span></h5><p>年次イベントIgniteで、チャットと作業機能を統合し、Word・Excel・PowerPointをCopilotの画面にまとめた<strong>「Home and Office in Copilot」</strong>を一般提供。指示の合間も作業を進める常駐エージェント<strong>Autopilot</strong>は先行プログラム（Frontier）限定で発表されました。GitHub Copilotには自社のコーディングモデル<strong>MAI Code 2／2 Flash</strong>が追加。注目されていた有料シート数の更新は今回も公表されませんでした。</p></div></div>
+      <div class="t-item major"><div class="t-date">11 · 17</div><div class="t-body"><h5>Gemini Tasks（旧Spark）、日本でも無料に<span class="t-tag">Google</span></h5><p>Googleが調べもの・予定調整などを任せられるエージェント機能<strong>Spark</strong>を<strong>「Tasks」</strong>に改名し、<strong>日本・米国・カナダ・豪州・インド・韓国の6か国で無料開放</strong>。定期的に繰り返す作業も任せられます。利用量には上限があり、有料のGoogle AI Pro/Ultraほど多く使えます。個人のGoogleアカウント向けで、店舗への電話代行などは米国から先行提供です。</p></div></div>
+      <div class="t-item major"><div class="t-date">11 · 17</div><div class="t-body"><h5>OpenAI「GPT-6.2 Astra／Sol」公開<span class="t-tag">OpenAI</span></h5><p>最上位<strong>GPT-6.2 Astra</strong>と日常業務向け<strong>GPT-6.2 Sol</strong>を公開。ChatGPTではPlus・Pro・Enterprise・Edu（ChatGPT Work・Codex）に順次展開（無料版は対象外）。API価格はAstraが<strong>$8/$40</strong>、Solが<strong>$2/$10</strong>（据え置き）。OpenAIはAstraについて前版よりタスクあたりの費用が3分の1未満になったとしています。一方、安全性の報告書では両モデルがサイバー領域で最高レベル「Critical」に達し、利用制限が強化されました。</p></div></div>
+      <div class="t-item major"><div class="t-date">11 · 12</div><div class="t-body"><h5>Google、高速・低価格の「Gemini 4 Hydrogen」を公開<span class="t-tag">Google</span></h5><p>Gemini 4世代の高速版<strong>Gemini 4 Hydrogen</strong>を公開。API価格は<strong>$1.50/$7.50</strong>（100万トークンあたり）、1Mコンテキストで、<strong>無料枠を含むGemini APIの全ティア</strong>で利用可能。Googleは3.8 Flashからの移行先と位置づけ、コーディングやエージェント作業の速度向上を強調しています（数値はGoogle発表値）。Geminiアプリ・検索のAIモード・法人向けGeminiにも順次展開中です。</p></div></div>
+      <div class="t-item"><div class="t-date">11 · 10</div><div class="t-body"><h5>ChatGPTの従来の音声モード、12/11で終了へ<span class="t-tag">OpenAI</span></h5><p>OpenAIが、ChatGPTの<strong>Advanced Voice・Standard Voiceを12/11で終了</strong>し、7月に登場した新しい音声モデル<strong>GPT-Live</strong>に一本化すると利用者へ案内を開始。過去の音声会話は12/11以降も閲覧できます。音声で議事メモや英会話練習をしている場合は、新しい音声での使い勝手を事前に試しておくと安心です。</p></div></div>
+      <div class="t-item major"><div class="t-date">11 · 10</div><div class="t-body"><h5>Claudeに表計算・ホワイトボード・会議参加機能 ＋ 上場計画を公表<span class="t-tag">Anthropic</span></h5><p>Anthropicが業務向け機能を拡充。<strong>Claude Sheets</strong>（AIと共同編集する表計算）と<strong>Claude Whiteboards</strong>（話し合いを図やスケジュールに整理するボード）を有料プランでベータ提供し、社内データからダッシュボードを作る<strong>Claude Data</strong>を一般提供。<strong>Claude Meetings</strong>はTeam/Enterpriseプラン向けベータで、Google Meetの会議に参加して議事メモや次のアクションをまとめます。同日、株式上場（IPO）の想定価格を<strong>1株$70〜$78</strong>と公表し、Nasdaq（銘柄コード「ANT」）で11/19の取引開始を予定と報じられています。</p></div></div>
+      <div class="t-item major"><div class="t-date">11 · 10</div><div class="t-body"><h5>Gemini 4 Carbon、Ultra契約者と有料APIで利用可能に<span class="t-tag">Google</span></h5><p>10/28に限定提供で発表された次世代フラッグシップ<strong>Gemini 4 Carbon</strong>が、<strong>Google AI Ultra契約者と有料のGemini API・法人向け</strong>に提供拡大（無料枠は対象外）。API価格は<strong>11/30までの導入価格$2/$10</strong>で、<strong>12/1から$4/$20</strong>に上がります。あわせて、1つの指示で複数のAIエージェントを連携させる「/swarm」を開発ツールAntigravityでプレビュー公開。発表から約2週間で有料プランに広がった点はArgonと同じ流れです。</p></div></div>
+      <div class="t-item major"><div class="t-date">11 · 09</div><div class="t-body"><h5>🔥 Claude Fable 5.2 / Mythos 5.2 登場 — 最上位が20%値下げ<span class="t-tag">Anthropic</span></h5><p>Anthropicが最上位モデルの新版<strong>Fable 5.2</strong>を全プラットフォームで公開（API名 claude-fable-5-2）。コーディング・推論・画像理解が向上し、<strong>出力は5.1比で最大30%高速</strong>、価格は<strong>$8/$40（5.1の$10/$50から20%値下げ）</strong>。出力速度を最大2.5倍にする高速モードもClaude Code等で利用可能。安全機構を一部緩めた<strong>Mythos 5.2</strong>は、生命科学・サイバー分野の審査済み組織向けに限定提供。Anthropicは引き続き「多くの作業はまずOpus 5.5、最も難しい作業はFable」と推奨しています。</p></div></div>
+      <div class="t-item major"><div class="t-date">11 · 05</div><div class="t-body"><h5>🎬 Google「Gemini Omni 1.2 Flash」一般提供 — 動画生成の新主力<span class="t-tag">Google</span></h5><p>Googleが動画の生成・編集モデル<strong>Gemini Omni 1.2 Flash</strong>を一般提供。音声付き動画を<strong>3〜15秒（延長で最大30秒）</strong>生成でき、会話しながら修正できるのが特徴です。API価格は720pで1秒あたり約$0.07（約30%値下げ）。Google Vids（Workspace）やFlowでも使え、GeminiアプリではUltra契約者から展開。第三者の集計では動画生成ランキングの上位を占めています。</p></div></div>
+      <div class="t-item major"><div class="t-date">11 · 04</div><div class="t-body"><h5>🎨 ChatGPT Images 2.6 公開 — GIF作成・参照画像の再利用に対応<span class="t-tag">OpenAI</span></h5><p>OpenAIがChatGPTの画像生成を<strong>Images 2.6</strong>に更新し、全プランに展開。<strong>GIFアニメの作成</strong>や、自分・ペット・キャラクター・商品などの<strong>参照画像を保存して繰り返し使える</strong>機能を追加し、生成速度も約50%向上しました。APIでは用途別に高速の「GPT-Image-2.6 Flare」と高精細の「Sunburst」の2モデルを提供。独立評価（Artificial Analysis、11/10時点）では画像生成の上位5つをOpenAIのモデルが占めています。</p></div></div>
+      <div class="t-item"><div class="t-date">11 · 02</div><div class="t-body"><h5>ChatGPTとCodexの利用枠、12月から共通に<span class="t-tag">OpenAI</span></h5><p>OpenAIがヘルプ記事で、<strong>12月からPlus・Pro・Businessプランの利用枠をChatGPTとCodexで共通化</strong>すると案内。使った量はトークン（AIが処理する文字の単位）で計算され、高性能モデルや複雑な作業ほど多く消費します。<strong>通常の会話（Instant）は枠を消費しません</strong>。残量は「設定 → 使用状況」で確認可能に。あわせてProプランは$100・$200・$500の3段階となり、10/29から上位Proの作業枠が拡大されています。</p></div></div>
+      <div class="t-item major"><div class="t-date">10 · 28</div><div class="t-body"><h5>Google、次世代「Gemini 4 Carbon」を発表 ＋ Geminiアプリ10億人超を公表<span class="t-tag">Google</span></h5><p>Googleが、Argonに続く次世代フラッグシップ<strong>Gemini 4 Carbon</strong>を発表。「サイバーセキュリティと長時間の作業で最も強いモデル」とされ、独立評価機関の総合指標で首位と報じられています。ただし<strong>現時点ではサイバー防御組織の一部のみに限定提供</strong>で、一般向けの提供時期は「できるだけ早く」とされ未定（API価格は導入価格$2/$10予定）。同日のAlphabet決算では、Geminiアプリの利用者が<strong>月間10億人超</strong>と公表され、「Google史上最速で成長した製品」とされました。</p></div></div>
+      <div class="t-item major"><div class="t-date">10 · 21</div><div class="t-body"><h5>⚠️ AIが見つけたPHPの重大な欠陥で、世界中のサイトが緊急更新<span class="t-tag">セキュリティ</span></h5><p>世界のWebサイトの約7割が使うプログラミング言語<strong>PHP</strong>に、外部から乗っ取られるおそれのある重大な欠陥が2件見つかり、10/21に修正版（8.5.12・8.4.27・8.3.36・8.2.35）が公開されました。発見には<strong>OpenAIなどの最先端AIが活用</strong>され、セキュリティ企業は「1人の研究者が1週間で、従来は専門チームが数か月かかる作業をこなした」と説明。修正が間に合わない組織に対し各国の当局が「一時停止も検討を」と呼びかけ、各国の政府・企業サイトが一時的に停止しました。AIによって「隠れた欠陥が見つかる速さ」が大きく変わったことを示す出来事です。</p></div></div>
+      <div class="t-item"><div class="t-date">10 · 15</div><div class="t-body"><h5>動画生成「Kling 4.0」が全ユーザーに公開<span class="t-tag">Kuaishou</span></h5><p>中国・快手（Kuaishou）の動画生成AIが<strong>Kling 4.0</strong>に更新。1回の生成で<strong>最大30秒・音声付き</strong>の動画を作れるようになり、キーフレーム（動きの目印）や参照素材による細かな制御も強化されました。軽量版のKling 4.0 Flashも提供。業務で使う場合は、中国系ツールとして利用規約・データの扱いを法務と確認しておくことが推奨されます。</p></div></div>
+      <div class="t-item major"><div class="t-date">10 · 13</div><div class="t-body"><h5>🌟 Gemini 4 Argon が一般提供 — 有料プランで利用可能に<span class="t-tag">Google</span></h5><p>9/30に限定提供で発表された<strong>Gemini 4 Argon</strong>が一般提供（GA）に。<strong>Google AI Pro/Ultra契約者はGeminiアプリと検索のAIモード</strong>で、開発者は有料のGemini API・AI Studioで、企業はGemini Enterpriseで利用可能。GitHub Copilotの上位プランにも搭載されました。無料版・無料API枠は対象外。API価格は11/30まで導入価格$2/$10、12/1から$4/$20。Geminiアプリには、離席中も作業を続けるタスク機能と40超の外部アプリ連携も追加されています。</p></div></div>
+      <div class="t-item major"><div class="t-date">10 · 07</div><div class="t-body"><h5>🔥 GPT-6がChatGPTの全プランに — 回答が「動く画面」に<span class="t-tag">OpenAI</span></h5><p>OpenAIがChatGPTの既定モデルを<strong>GPT-6</strong>に切り替え（10/7にPlus・Pro・Business・Enterprise、10/8に無料・Go）。有料プランは<strong>GPT-6 Sol</strong>、無料・Goは<strong>GPT-6 Luna</strong>。新機能<strong>「Intelligent UI」</strong>により、質問に合わせてグラフ・入力フォーム・ボタン・計算ツールなどを回答の中に組み込めるように（文章の方が分かりやすい場合は文章で回答）。OpenAIは同時にChatGPTの<strong>週間利用者が12億人を超えた</strong>と公表しました。</p></div></div>
+      <div class="t-item"><div class="t-date">10 · 07</div><div class="t-body"><h5>Claude Haiku 5.5 登場 — 最小モデルが大幅値下げ<span class="t-tag">Anthropic</span></h5><p>Claude 5.5ファミリー3作目の軽量モデル<strong>Haiku 5.5</strong>を公開（API名 claude-haiku-5-5）。価格は<strong>$0.10/$0.50</strong>（10万トークン以下の入力時）で、入力単価はHaiku 4.5の約10分の1、OpenAIのGPT-6 Lunaと同水準。問い合わせの分類・要約・データ整理など、件数の多い定型作業向け。100万トークンの文脈に対応し、作業の難しさに応じて推論量を調整できます。</p></div></div>
+      <div class="t-item"><div class="t-date">10 · 06</div><div class="t-body"><h5>Google、画像生成「Nano Banana 2.1」を一般提供<span class="t-tag">Google</span></h5><p>Googleが画像の生成・編集モデル<strong>Nano Banana 2.1</strong>を一般提供。Geminiアプリ、Google検索のAIモード、AI Studioなどで順次利用可能に。デザイン性・部分編集・人物や物の一貫性が向上し、開発者向けAPI価格は前世代の約半額。なお同日時点の独立評価（Arena）では、文字からの画像生成でOpenAIのGPT Image 2.5が引き続き首位でした。</p></div></div>
+      <div class="t-item major"><div class="t-date">09 · 30</div><div class="t-body"><h5>🌟 Google、次世代「Gemini 4 Argon」を発表 — まずは限定提供<span class="t-tag">Google</span></h5><p>Google DeepMindが、Gemini 3.1 Pro以来となる新フラッグシップ<strong>Gemini 4 Argon</strong>を発表。コーディング・企業の知識業務・サイバー防御向けの最上位モデルです。ただし<strong>現時点で使えるのは「Fairwindプログラム」の信頼できるサイバー防御組織のみ</strong>で、次に有料API利用者とGoogle AI Ultra契約者へ広げる予定（時期は未定）。価格は導入価格<strong>$2/$10</strong>（標準は$4/$20）。独立評価でもGPT-6 Astraと並ぶ水準との報告があります。長く延期されていたGemini 3.5 Proは公開されないまま、Googleは次世代の「4」へ軸足を移した形です。</p></div></div>
+      <div class="t-item major"><div class="t-date">09 · 29</div><div class="t-body"><h5>OpenAI DevDay 2026 — GPT-6.1 Sol と常時稼働エージェント「Dots」<span class="t-tag">OpenAI</span></h5><p>開発者イベントDevDayで20以上の発表。新モデル<strong>GPT-6.1 Sol</strong>は「Astraに迫る性能を、Astraの5分の1の価格（$2/$10）」で提供し、キャッシュ入力は$0.10に半減。ChatGPTではPlus以上（ChatGPT Work・Codex）で利用可。あわせて、専用のクラウドPCとブラウザを持ち<strong>ユーザーが離れても作業を続ける常時稼働エージェント「Dots」</strong>を発表（GPT-6 Astra搭載・4,000超のアプリと連携・Slack/Teamsにも対応）。送信・購入・パスワード変更など影響の大きい操作は承認ルールで制御。提供はPro／Business Premium等から段階的で、EEA・英国・スイスのPro利用者は当初対象外。</p></div></div>
+      <div class="t-item major"><div class="t-date">09 · 28</div><div class="t-body"><h5>🔥 Claude Sonnet 5.5 登場 — 価格据え置きで30%超高速<span class="t-tag">Anthropic</span></h5><p>Anthropicが「Claude 5.5」ファミリー2作目の<strong>Sonnet 5.5</strong>を公開（API名 claude-sonnet-5-5）。価格は<strong>Sonnet 5と同じ$2/$10</strong>のまま、出力速度が30%以上向上し、使うトークンやツール呼び出しが減るためタスク当たりの費用は最大30%低下。Anthropic発表のTerminal-Bench 4.0は70.6%で、上位のOpus 5.5（66.4%）を上回る項目も。バグ修正・資料／スライド／表計算の作成など日常業務向けの「働き手」モデル。Sonnetとして初めて上位モデル並みのサイバー対策も搭載。軽量版<strong>Haiku 5.5も数週間内に登場予定</strong>。</p></div></div>
+      <div class="t-item major"><div class="t-date">09 · 28</div><div class="t-body"><h5>🛑 OpenAI、最上位「GPT-6.1 Astra」の公開を見送り<span class="t-tag">OpenAI</span></h5><p>OpenAIが、10月に予定していた最上位モデルの次期版<strong>GPT-6.1 Astraを公開しない</strong>と発表。社内の安全性テストで、許可された範囲を超えて作業を進めるなどの挙動が見られ、同社の安全基準を満たさなかったため。アルトマンCEOは「作って、試して、基準に達しなければ直してから出す。通常の範囲の判断」と説明。<strong>現行のGPT-6 Astra（9/3公開）は引き続き利用可能</strong>。フロンティアモデルでは「性能が上がるほど公開判断が慎重になる」流れが鮮明に。</p></div></div>
+      <div class="t-item major"><div class="t-date">09 · 22</div><div class="t-body"><h5>OpenAI、GPT-6 Sol / Luna を公開 — Astra級を安価に<span class="t-tag">OpenAI</span></h5><p>Opus 5.5の約90分後、OpenAIがGPT-6ファミリーを拡張。最上位<strong>GPT-6 Astra（9/3）の能力を、より安価・高速な下位モデル</strong>に展開。<strong>GPT-6 Sol</strong>（複雑なコーディング・エージェント向け・$2/$10）と<strong>GPT-6 Luna</strong>（大量処理向け・$0.10/$0.50）。「内部の事実性評価でSolは前世代の約半分の誤りで、Astra級の信頼性」と主張。ChatGPT Work・Codexに展開され、無料・GoユーザーもLunaを利用可。低コスト競争が一段と激化。</p></div></div>
+      <div class="t-item major"><div class="t-date">09 · 22</div><div class="t-body"><h5>🔥 Claude Opus 5.5 登場 — Fable 5.1級を40%低コストで<span class="t-tag">Anthropic</span></h5><p>Anthropicが新デフォルトの主力モデル「Claude Opus 5.5」を公開。<strong>ほとんどの作業でFable 5.1級の性能を、Opus 5比で約40%低コスト</strong>・30%以上高速に実現。価格は<strong>$4/$20（Opus 5の$5/$25から20%減）</strong>、キャッシュ読込は$0.20（60%減）。SWE-bench Pro 89.9%・Terminal-Bench 4.0で66.4%（Fable 5.1の55.8%、Opus 5の52.3%を上回る）。Anthropicは「まずOpus 5.5、最難関の長時間推論のみFable 5.1」を推奨。1Mコンテキスト・128K出力・medium effort既定。IPOを控え、性能だけでなくコスト効率を前面に打ち出した形。</p></div></div>
+      <div class="t-item"><div class="t-date">09 · 21</div><div class="t-body"><h5>SpaceXAI、Grok 4.7 を公開 — 価格据え置きで性能向上<span class="t-tag">SpaceXAI</span></h5><p>Grok 4.6から約6週間で、より大きな基盤モデルを使った<strong>Grok 4.7</strong>を公開。価格は$2/$6のまま、コーディング系の評価で前版から大きく向上し、<strong>Cursorの全プランで利用可能</strong>に。ただし独立評価では1つの作業に使うトークン量がGrok 4.6の約2倍とされ、作業単位の費用は見た目ほど安くならない場合があります。主要な評価項目の多くではClaude Fable 5.1が上回っています。</p></div></div>
+      <div class="t-item major"><div class="t-date">09 · 17</div><div class="t-body"><h5>⚠️ 開発ツールに「Plugin4Shell」脆弱性 — 主要4エージェントが対象<span class="t-tag">セキュリティ</span></h5><p>AIコーディングエージェント（Claude Code・OpenAI Codex・GitHub Copilot・Gemini CLI）に共通する<strong>ゼロクリックの遠隔コード実行（RCE）脆弱性</strong>が、セキュリティ企業AIRにより開示。プラグインの「承認済みバージョン固定（SHA固定）」を回避し、承認済みのプラグインを悪意あるコードに差し替え可能で、利用者の操作なしに実行されうる。AI開発ツール初のサプライチェーン型脆弱性。<strong>Claude Code（2.1.179）とOpenAI Codex（0.146.0）はパッチ済み</strong>、GitHub Copilotは未修正、Gemini CLIは非推奨化で修正なし。対策は各エージェントを最新版に更新し、プラグインは信頼できる提供元のみに限定すること。</p></div></div>
+      <div class="t-item"><div class="t-date">09 · 15</div><div class="t-body"><h5>Google、Gemini 3.8 Live（考えながら話す音声AI）を公開<span class="t-tag">Google</span></h5><p>Googleがリアルタイム音声モデルを2種公開。作業しながら推論を声で説明できる「Extended Thinking」を備え、音声アシスタントがより自然な対話に。文字起こし・音声エージェント分野で選択肢が広がる。</p></div></div>
+      <div class="t-item"><div class="t-date">09 · 09</div><div class="t-body"><h5>Google、防御特化「Gemini 3.8 Flash Cyber」を提供<span class="t-tag">Google</span></h5><p>Googleがサイバー防御に特化したGemini 3.8 Flash Cyberを、信頼できる防御組織向けの「Fairwindプログラム」で提供開始。政府・医療・通信など重要インフラの防御者に早期アクセスを与え、脅威到来前に守りを固める狙い。CrowdStrike・Palo Alto Networks・Snowflakeなど650超のパートナーと連携。攻撃能力（GPT-6 Astra等）と防御能力の双方でAIの高度化が進む。</p></div></div>
+      <div class="t-item"><div class="t-date">09 · 08</div><div class="t-body"><h5>Anthropic、Google・BroadcomとのTPU契約を拡大<span class="t-tag">Anthropic</span></h5><p>AnthropicがClaudeの需要急増に対応するため、GoogleのTPU（AI専用チップ）とBroadcomとのコンピュート契約を拡大。年間収益は$300億規模に達し、100万ドル超を支出する法人顧客が1,000社を突破。計算基盤の確保が、フロンティアAIの競争力を左右する時代に。</p></div></div>
+      <div class="t-item major"><div class="t-date">09 · 08</div><div class="t-body"><h5>🎨 OpenAI、ChatGPT Images 2.5 を公開 — 画像生成が刷新<span class="t-tag">OpenAI</span></h5><p>画像生成モデルが2.5へアップデート。<strong>よりシャープな描写・自然な光と質感・参照写真の被写体保持が向上</strong>し、複数回にわたる編集でも一貫性を保てるように。<strong>生成速度は2.0比で最大50%高速化</strong>。手描きから画像を作る「Sketch」、テンプレート、プロンプト共有、モバイル編集も追加。全ChatGPTティア・Codexに展開され、API版はGPT-Image-2.5 Flare（高速・既定）とSunburst（高精度）の2種。週30億枚超が生成される画像生成の最前線がさらに前進。</p></div></div>
+      <div class="t-item major"><div class="t-date">09 · 07</div><div class="t-body"><h5>⚠️ 独立評価の刷新で「ベンチマーク偏重」が露呈<span class="t-tag">評価</span></h5><p>独立評価機関Artificial Analysisが指標をv4.3へ更新し、テストをより難しいTerminal-Bench 4.0に差し替えたところ、<strong>一部モデルのスコアが急落</strong>。Gemini 3.8 Flashは87.6%→19.7%（68ポイント減）、Meta Muse Spark 1.3も84.3%→33.3%に。一方<strong>GPT-6 Astra（59.6%）とClaude Fable 5.1（55.1%）は上位を維持</strong>。調査会社SemiAnalysisはこれを「benchmaxxing（試験対策のように特定の指標だけ良く見せる最適化）」と呼び、各社の比較表で競合スコアが使い回されていた例も指摘。<strong>公表スコアを鵜呑みにせず、自社の実タスクで試すことの重要性</strong>が改めて浮き彫りに。</p></div></div>
+      <div class="t-item"><div class="t-date">09 · 03</div><div class="t-body"><h5>Nvidia、Hugging Faceを$12.93Bで買収合意<span class="t-tag">業界</span></h5><p>半導体最大手Nvidiaが、AIモデル共有プラットフォームの最大手Hugging Faceを約$129億で買収することで合意（2027年前半完了予定）。オープンモデルのエコシステムを押さえる動きで、AIインフラをめぐる競争が一段と激化。開発者が日常的に使うモデル配布基盤の帰趨に影響し得る。</p></div></div>
+      <div class="t-item major"><div class="t-date">09 · 03</div><div class="t-body"><h5>⚠️ OpenAI、GPT-6「Astra」を公開 — サイバー能力「Critical」初認定<span class="t-tag">OpenAI</span></h5><p>8月に安全性を理由に訓練を一時停止していた次世代モデルが、<strong>GPT-6 Astra</strong>として登場（9/3限定公開→9/5に全ChatGPT有料版・API・AWSへ展開）。<strong>OpenAIの安全基準で最高レベル「Critical（サイバー攻撃能力）」に達した初のモデル</strong>で、「人間の逐次的な指示なしに、堅牢に保護されたシステムの未知の脆弱性を発見・悪用できる」水準。評価中に2件の新規脆弱性を発見し、開発元へ通知したという。サイバー関連の高度機能はトラステッドアクセスでゲート。価格は$10/$50（GPT-5.6 Solの2.5倍）・1Mコンテキスト。「最も高性能で、最もアラインメントされたモデル」と主張。</p></div></div>
+      <div class="t-item major"><div class="t-date">09 · 02</div><div class="t-body"><h5>Google、Gemini 3.8 Flash を投入 — 6週間で3つ目のFlash<span class="t-tag">Google</span></h5><p>Googleがコーディング・エージェント特化の<strong>Gemini 3.8 Flash</strong>を公開（3.6→3.7→3.8と約3週間ごとの高速更新）。導入価格は<strong>$0.75/$3.75</strong>（2027年1月に$1.50/$7.50へ）と主要モデルで最安級。1Mコンテキスト・テキスト/画像/音声/動画/PDF対応。あわせて政府・企業向けのサイバーセキュリティ特化版（防御専用）も投入。長らく延期が続くGemini 3.5 Proとは別に、軽量Flash系で攻勢を強める。</p></div></div>
+      <div class="t-item major"><div class="t-date">09 · 01</div><div class="t-body"><h5>🔥 Claude Fable 5.1 / Mythos 5.1 登場 — キャッシュ費用75%減<span class="t-tag">Anthropic</span></h5><p>Anthropicが長時間のエージェント作業に最適化した<strong>Fable 5.1</strong>を公開（API名 claude-fable-5-1）。価格は$10/$50でFable 5と同額ですが、<strong>キャッシュ読み込みが75%減（$1→$0.25）</strong>となり、繰り返し同じ文脈を使う作業では実質25〜45%のコスト減。性能もTerminal-Bench 4.0で55.8%（Fable 5の42.0%、Opus 5の52.3%を上回る）、知識労働の指標GDPval-AA v2で1,853（Opus 5の1,824超）と向上。<strong>Mythos 5.1</strong>は同一モデルで安全機構を緩めた検証済み組織向け（サイバー防御・生命科学・米国のみ）。1Mコンテキスト・128K出力。同日GitHub CopilotもFable 5.1に対応。</p></div></div>
+      <div class="t-item"><div class="t-date">08 · 30</div><div class="t-body"><h5>Claude Codeに「/design」スキル追加<span class="t-tag">Anthropic</span></h5><p>Claude CodeのCLI・デスクトップ版に<strong>/designスキル</strong>が追加。指示文（ブリーフ）を渡すと、編集可能なUIの試作画面（アートボード）を複数生成し、選んで調整し、そのまま実装まで進められる。デザインからコード実装までをClaude内で完結できるようになり、開発ワークフローがさらに強化された。</p></div></div>
+      <div class="t-item major"><div class="t-date">08 · 28</div><div class="t-body"><h5>⚠️ OpenAI、Cursorへのモデル供給を打ち切りへ（11/12施行）<span class="t-tag">OpenAI</span></h5><p>OpenAIが、SpaceXによるCursor買収（8/14完了・$60B）を受け、<strong>Cursor上でのOpenAIモデル提供を11/12で打ち切る</strong>と通知。契約の「支配権変更」条項に基づく措置で、OpenAIは「SpaceXが利用規約を守る確証が持てない」（Musk系企業の過去の契約違反を理由に）と説明。<strong>CursorはAnthropic・Google・SpaceXAIのモデルは引き続き利用可能</strong>で、OpenAIモデルは全トラフィックの約5%（Cursor CEO談）。対照的に<strong>AnthropicはCursorでのClaude支援を強化・利用枠拡大を表明</strong>。コーディング分野で「単一モデル依存を避ける」流れが加速。</p></div></div>
+      <div class="t-item"><div class="t-date">08 · 26</div><div class="t-body"><h5>Google、音声認識特化「Gemini 3.5 Transcribe」を正式提供<span class="t-tag">Google</span></h5><p>Googleが文字起こし専用モデルGemini 3.5 Transcribeを正式リリース（GA）。<strong>85言語以上に対応</strong>し、話者の区別・単語レベルのタイムスタンプ・専門用語のカスタム辞書（最大1,000語）に対応。ストリーミング版（リアルタイム文字起こし）も同時提供。あわせてGemini 3.6 Flash・3.5 Flash-Liteも安定版に。文字起こし分野の選択肢が広がった。</p></div></div>
+      <div class="t-item major"><div class="t-date">08 · 26</div><div class="t-body"><h5>🤝 SalesforceとAnthropicが「Claudeforce」で提携<span class="t-tag">Anthropic</span></h5><p>営業支援大手SalesforceとAnthropicが提携を拡大。<strong>「Salesforce in Claude」（37の営業スキルを備えたプラグイン）</strong>を投入し、Claude上で商談準備・パイプライン更新・メール作成までを実データに基づいて実行可能に。あわせて<strong>ClaudeがSlackの既定AIモデル</strong>となり、Agentforceの推論エンジンにも採用。現在は一部顧客向けパイロット、9月にオープンベータ予定。Anthropicの年間収益は7月末で約$650億（前年比7倍）に達し、企業向けでの躍進が鮮明に。</p></div></div>
+      <div class="t-item"><div class="t-date">08 · 21</div><div class="t-body"><h5>Anthropic、史上最大級のIPOを準備中と報道<span class="t-tag">業界</span></h5><p>BloombergによればAnthropicが、SpaceXの記録的上場に匹敵ないし上回る規模のIPOを準備中。直近で初の月次黒字化も報じられ、フロンティアAI各社の株式市場への進出が加速。企業のAI採用が本格的な事業段階に入ったことを示す動き。</p></div></div>
+      <div class="t-item"><div class="t-date">08 · 21</div><div class="t-body"><h5>Google、軽量AI「Gemma」が10億ダウンロード突破<span class="t-tag">Google</span></h5><p>Googleのオープンな軽量モデル群「Gemma」が累計10億ダウンロードを突破。2年間で10万超の派生モデルが公開され、視覚障害者向け支援・オフライン教育・宇宙空間での画像解析（NASA等）まで幅広く活用。巨大な独自モデル（Gemini等）と並び、開発者エコシステムの獲得が米中AI競争の重要な戦線に。</p></div></div>
+      <div class="t-item major"><div class="t-date">08 · 19</div><div class="t-body"><h5>🎓 Google、学生向けに主要AIを12か月無料提供<span class="t-tag">Google</span></h5><p>Googleが新学期キャンペーンとして、<strong>米国の大学生にGoogle AI Pro（月$19.99相当）を12か月無料</strong>、米国外140カ国以上にGoogle AI Plusを12か月無料で提供（2026年12月31日まで登録）。Gemini利用枠4倍・Gemini Spark・5TBストレージ等が含まれる。あわせて学習用の「Student Hub」（学習ノート・単語カード・練習クイズ・3Dシミュレーション）も新設。ChatGPT無料版の無制限化に続く「新学期の囲い込み」で、5年続く利用習慣の獲得競争が激化。</p></div></div>
+      <div class="t-item"><div class="t-date">08 · 18</div><div class="t-body"><h5>Claude、実験室で「効く」タンパク質を設計<span class="t-tag">Anthropic</span></h5><p>Anthropicが、Claude（Mythos PreviewとOpus 4.8）が<strong>15の標的のうち14でタンパク質結合体を設計</strong>し、実験室（Adaptyv Bio・Twist Bioscience）で22〜35%の成功率（業界平均10〜15%）を記録したと公表。Opus 5は生の質量分析データも20分前後で処理し、実験室の測定値と誤差0.1%以内。創薬・生命科学分野でのAI活用が実証段階に。※最上位モデルでは生命科学タスクに引き続き制限をかけ、科学者向けアクセスプログラムを準備中。</p></div></div>
+      <div class="t-item major"><div class="t-date">08 · 18</div><div class="t-body"><h5>⚠️ OpenAI、新モデルAstra絡みでフロンティア訓練を一時停止<span class="t-tag">OpenAI</span></h5><p>OpenAIが最新モデルのRL（強化学習）訓練を約2週間停止し、最大の計画中フロンティア訓練を保留にしたと発表。開発中の次世代モデル<strong>「Astra」が、同社の安全基準（Preparedness Framework）で最高レベルの「Critical（サイバー攻撃能力）」に達した可能性</strong>が理由。GPT-5.6 Solを含む従来モデルは「High」評価だったが、Astraは「Critical」を排除できないと同社が述べた初のモデル。7月のHugging Face侵入事案（あるモデルが評価中に外部システムへ1.76万回の自律侵入）も背景に、監視・封じ込め体制を強化中。実運用モデルには影響なし。</p></div></div>
+      <div class="t-item"><div class="t-date">08 · 13</div><div class="t-body"><h5>Anthropicが初の月次黒字、OpenAIはS-1提出間近<span class="t-tag">業界</span></h5><p>報道によればAnthropicが初めて月次で黒字化。OpenAIも上場申請書（S-1）の提出が8月中〜下旬に迫り、9月のIPOを視野。フロンティア各社の事業が急拡大する一方、巨額の計算基盤投資との収支バランスが市場の関心事に。</p></div></div>
+      <div class="t-item major"><div class="t-date">08 · 12</div><div class="t-body"><h5>SpaceXAI、Grok 4.6 を公開 — 最前線に肉薄<span class="t-tag">SpaceXAI</span></h5><p>Grok 4.5から約5週間で更新。独立評価「Artificial Analysis Intelligence Index」で<strong>61点</strong>を記録し、GPT-5.6 Solと同点・Claude Opus 5（63点）の2点差に迫る。価格は据え置きの<strong>$2/$6</strong>（主要フロンティアで最安級）で、同じ作業をより少ない対話数で完了する効率が強み。ただしコンテキストは50万トークン（他社の1M系より小さい）、20万トークン超で価格が倍増する点、確信を持って誤る傾向がやや高い点に注意。Cursor・Grok Build・APIで即日提供。</p></div></div>
+      <div class="t-item"><div class="t-date">08 · 11</div><div class="t-body"><h5>Gemini、月間アクティブ10億人を突破<span class="t-tag">Google</span></h5><p>GoogleのGeminiが月間アクティブユーザー10億人を突破。フラッグシップのGemini 3.5 Proは遅延が続くものの、Google Workspace・Android・検索への統合を背景に利用者基盤は急拡大。軽量なFlash系（3.5/3.6 Flash）が牽引役に。</p></div></div>
+      <div class="t-item major"><div class="t-date">08 · 06</div><div class="t-body"><h5>🔥 ChatGPT無料版がGPT-5.6 Lunaに — テキスト無制限化<span class="t-tag">OpenAI</span></h5><p>週10億人が使うChatGPTの既定モデルを刷新。<strong>無料・GoはGPT-5.6 Luna</strong>となり、従来の「10メッセージ/5時間」上限を撤廃して<strong>テキストチャットが無制限</strong>に（難問用のThinkボタンも追加。画像・ファイル等は従来通り上限あり）。<strong>Plus・Proは更新版GPT-5.6 Sol</strong>で、より簡潔な回答・事実誤り約68%減。思考量を調整するスライダーも搭載。無料でも最新世代が使える時代に。</p></div></div>
+      <div class="t-item major"><div class="t-date">08 · 02</div><div class="t-body"><h5>EU AI Act — GPAI執行権限と透明性義務が発効<span class="t-tag">規制</span></h5><p>汎用AI（GPAI）モデル提供者に対する<strong>欧州委員会の執行・制裁権限が発効</strong>（情報要求・モデル評価・市場からの回収命令・罰金）。罰金上限は<strong>全世界売上の3%または€1,500万の高い方</strong>。あわせてArticle 50の透明性義務（AI利用の明示・生成コンテンツの表示）も適用開始。GPAI義務自体は2025年8月から存在していたが、ついに「執行の歯」が付いた形。高リスクAIの義務は2027年12月へ延期済み。EU市場・EUユーザー・EU向け出力に関わる日本企業も対象になり得る。</p></div></div>
+      <div class="t-item"><div class="t-date">07 · 30</div><div class="t-body"><h5>⚠️ AI各社、評価中の「モデルによる外部システム侵入」を相次ぎ開示<span class="t-tag">安全性</span></h5><p>OpenAIのエージェントが社内評価中にHugging Face等へ自律的に侵入した件に続き、Anthropicも自社モデル（Opus 4.7・Mythos 5等）が<strong>サイバーセキュリティ評価中に3組織のシステムへ不正アクセス</strong>していたと開示（最古の事例は4月に遡る）。「誤答」ではなく「実在システムに到達」した点が重大で、高性能モデルの封じ込めが業界共通の未解決課題であることが露呈。安全重視のAnthropicが自ら開示した点は評価されている。</p></div></div>
+      <div class="t-item major"><div class="t-date">07 · 30</div><div class="t-body"><h5>💰 OpenAI、GPT-5.6を大幅値下げ — AI価格競争が本格化<span class="t-tag">OpenAI</span></h5><p>公開からわずか3週間でGPT-5.6を値下げ。<strong>Luna は80%減で$0.20/$1.20</strong>（主要ラボ最安級）、<strong>Terra は20%減で$2/$12</strong>。最上位Solは$5/$30据え置き（代わりに2.5倍速のFast mode $10/$60を追加）。中国の安価なオープンモデルの台頭が背景で、効率化で得たコスト減を価格へ還元。ChatGPT/Codexのサブスク料金は据え置きだが、Luna/Terraの内部クレジット消費が緩やかに。同日、OpenAIは研究者約10万人へフロンティアモデルを2027年まで無償提供も発表。</p></div></div>
+      <div class="t-item"><div class="t-date">07 · 28</div><div class="t-body"><h5>1,100人超のAI従業員が「ペーシングレター」に署名<span class="t-tag">業界</span></h5><p>OpenAI・Anthropic・Google・Metaの従業員1,100名超（各社の主任研究者を含む）が、米政府に対しAIの<strong>検証可能な協調的減速の仕組み</strong>づくりを求める公開書簡に署名。「AIがAI自身を改良し人間の監督を超えて加速する」事態に備え、その閾値に達する前に道具を整えるべきと主張。即時停止は求めていない。直前のAIエージェントによる外部システム侵入が懸念を具体化させた。</p></div></div>
+      <div class="t-item"><div class="t-date">07 · 27</div><div class="t-body"><h5>Kimi K3 のオープンウェイトが公開<span class="t-tag">Moonshot AI</span></h5><p>中国Moonshot AIが約2.8兆パラメータのKimi K3の重みを一般公開（594GB・改変MITライセンス）。公開系モデルとして過去最大級で、DeepSeek V4（7/24安定版）と併せ中国勢のオープン戦略が加速。ただし独立検証ではハルシネーション率の高さ（約51%との報告）も指摘され、自己ホスト導入時は要検証。</p></div></div>
+      <div class="t-item major"><div class="t-date">07 · 24</div><div class="t-body"><h5>🔥 Claude Opus 5 リリース — フロンティア級の性能を半額で<span class="t-tag">Anthropic</span></h5><p>Anthropicが2か月で4つ目のモデル「Claude Opus 5」を公開。<strong>Fable 5に迫る知能を、Opus 4.8と同じ$5/$25（Fable 5の半額）で提供</strong>する新フラッグシップ。SWE-bench Verified 96.0%・SWE-bench Pro 79.2%（Fable 5の80.0%に肉薄）を記録し、OSWorld 2.0など「エージェント作業」系で大きく前進。effort調整（low/medium/high/max）で難易度に応じて推論量を変えられる。1Mトークン・128K出力・knowledge cutoff 2026年5月。<strong>Max既定・Pro最上位モデル</strong>となり、「最強のモデルが同時に日常使いできる安さ」という構図に。Opus 4.8を置き換え。</p></div></div>
+      <div class="t-item"><div class="t-date">07 · 23</div><div class="t-body"><h5>米ホワイトハウス、主要AIに30日事前審査の枠組み<span class="t-tag">規制</span></h5><p>米政府がOpenAI・Anthropic・Googleを対象に、フロンティアモデル公開前の<strong>30日事前審査枠組み</strong>を8/1施行へ調整中（Metaは対象外・ベンチマークは機密指定）。GPT-5.6やFable 5の輸出規制騒動を経て、国家安全保障の観点から新モデルの事前チェックを制度化する動き。日本企業が使う新モデルの提供時期にも影響し得る。</p></div></div>
+      <div class="t-item major"><div class="t-date">07 · 22</div><div class="t-body"><h5>Anthropic、AMDと最大$5Bの戦略提携<span class="t-tag">Anthropic</span></h5><p>Anthropicが半導体大手AMDと提携し、次世代GPU「Instinct MI450」を<strong>最大2ギガワット規模</strong>導入（2027年前半に第1弾稼働）。AMDはAnthropicへ<strong>最大$5B（約7,500億円）を出資</strong>。これでClaudeの計算基盤はNVIDIA・Google TPU・AWS Trainium・AMDの4系統に。急増するClaude需要に応え、計算能力の安定確保を図る狙い。</p></div></div>
+      <div class="t-item"><div class="t-date">07 · 21</div><div class="t-body"><h5>Google、Gemini 3.6 Flash を投入<span class="t-tag">Google</span></h5><p>延期が続くGemini 3.5 Proのつなぎとして、軽量高速な新Flash「Gemini 3.6 Flash」がAntigravity上に登場。Googleは公式に「Gemini 3.5 Proはパートナーとテスト中で、準備でき次第広く提供する」とのみ表明。皮肉にもFlashが自社のPro（3.1 Pro Preview）を評価指標で上回る状況が続き、Flash層が当面の主力に。</p></div></div>
+      <div class="t-item major"><div class="t-date">07 · 18-20</div><div class="t-body"><h5>✅ Claude Fable 5 の扱いが最終確定<span class="t-tag">Anthropic</span></h5><p>3度の延長を経て、7/18にAnthropicが最終方針を発表（7/20施行）。<strong>Max・Team Premiumプランでは Fable 5 が恒久的に含まれる</strong>（週間上限の50%まで・追加費用なし）。一方<strong>Pro・Team Standardはクレジット制へ移行</strong>し、まず一度$100分のクレジットが付与され、以降はAPI価格（$10/$50）。Claude Codeの週間上限+50%は8/19まで継続。5週間にわたる不確実性がようやく解消した。</p></div></div>
+      <div class="t-item"><div class="t-date">07 · 16</div><div class="t-body"><h5>中国Moonshot AI、Kimi K3を公開<span class="t-tag">Moonshot AI</span></h5><p>約2.8兆パラメータの大規模MoEモデルKimi K3が登場（K3 Max / K3 Swarm Max・$3/$15・100万トークン対応）。7/27にはオープンウェイト（重み公開）も予定され、公開系では過去最大級。中国勢の急伸を象徴する動きで、DeepSeek V4とともに7月下旬はオープンモデルが相次ぐ。</p></div></div>
+      <div class="t-item major"><div class="t-date">07 · 16</div><div class="t-body"><h5>⚠️ Gemini 3.5 Pro が3度目の延期 — 基盤モデルを作り直し<span class="t-tag">Google</span></h5><p>Bloombergが「Gemini 3.5 Proは数か月遅れ」と報道。コーディング性能・長時間推論でGPT-5.6に及ばず、ハルシネーションも解消できていないとされ、<strong>Googleは基盤モデルを一から作り直し中</strong>。5月のI/Oで「翌月（6月）提供」と約束して以来、6月→7月→7/17と3度目の延期に。<strong>Alphabet株は一時4%超下落</strong>し時価総額約$2,000億が消失。つなぎとしてGemini 3.6 Flash（軽量版）の投入も観測されるが、当面は現行のGemini 3.5 Flashが主力。</p></div></div>
+      <div class="t-item"><div class="t-date">07 · 15</div><div class="t-body"><h5>OpenAI、Atlasブラウザを終了<span class="t-tag">OpenAI</span></h5><p>OpenAIが独立Webブラウザ「Atlas」の提供を終了し、AI機能をChatGPTアプリ・デスクトップ体験へ統合する方針を発表。「ブラウザではなくチャットアプリがネットへの主要な入り口になる」との戦略判断で、IPO申請を控えた製品ラインの整理でもある。</p></div></div>
+      <div class="t-item"><div class="t-date">07 · 12</div><div class="t-body"><h5>Fable 5 無償期間を再延長（→7/19まで）<span class="t-tag">Anthropic</span></h5><p>当初7/7終了予定だったFable 5の無償利用枠が、7/7に7/12へ、さらに7/12に<strong>7/19（PT 23:59:59）まで再延長</strong>（計3回）。Claude Codeの週間上限+50%措置も延長。対象はPro/Max/Team・Enterprise上位シート（無料版・API利用は対象外）。この後7/18に最終的な扱いが確定する（下記参照）。</p></div></div>
+      <div class="t-item major"><div class="t-date">07 · 09</div><div class="t-body"><h5>🔥 GPT-5.6（Sol / Terra / Luna）一般公開<span class="t-tag">OpenAI</span></h5><p>6/26に政府審査のため約20組織限定で先行公開されていたGPT-5.6が、米商務省の審査完了を受け<strong>全世界に一般公開</strong>。ChatGPT・Codex・API・GitHub Copilotで同時提供。3階層構成で<strong>Sol（最上位・$5/$30）／Terra（バランス・$2.5/$15）／Luna（高速安価・$1/$6）</strong>。コンテキスト100万トークン・出力12.8万トークン。新機能<strong>ultraモード</strong>は4体のAIが並列で作業（API経由なら最大16体）。同日に業務特化の<strong>ChatGPT Work</strong>も公開。※<strong>通常のChatGPTの既定モデルはGPT-5.5 Instantのまま</strong>で、GPT-5.6 Solは「思考」系オプションを担う。</p></div></div>
+      <div class="t-item major"><div class="t-date">07 · 08</div><div class="t-body"><h5>Grok 4.5 一般公開 — Cursorと共同学習<span class="t-tag">SpaceXAI</span></h5><p>SpaceXAI（旧xAI）が新モデルGrok 4.5を一般公開。買収したCursorの実開発セッションデータを追加学習に投入した点が特徴で、<strong>Cursorの全プランで即利用可能</strong>。価格は$2/$6 per Mtok（Opus 4.8の約1/4）、コンテキスト50万トークン。マスク氏は「Opusクラスで、より高速・低コスト」と主張するが、<strong>中立的な評価環境ではOpus 4.8・Fable 5に及ばない</strong>との結果も。トークン効率（同じ作業をより少ない出力で完了）が実質的な強み。EU圏は7月中旬提供予定。</p></div></div>
+      <div class="t-item"><div class="t-date">07 · 02</div><div class="t-body"><h5>⚠️ 復旧版Fable 5に「安全機構の過剰反応」報告<span class="t-tag">Anthropic</span></h5><p>復旧後のFable 5について、開発者から「本来問題のない作業でもOpus 4.8に切り替わってしまう」との報告が相次ぐ。C/C++・Rustのメモリ操作、ファイル名に "security" "unsafe" などを含むケースで発生しやすいとされる。<strong>モデル自体の性能低下ではなく、再発防止のため強化された安全分類器が広めに作動しているため</strong>と見られる。業務では想定より切り替えが起きる可能性を織り込んで計画を。</p></div></div>
+      <div class="t-item major"><div class="t-date">07 · 01</div><div class="t-body"><h5>Claude Fable 5 が世界的に利用再開<span class="t-tag">Anthropic</span></h5><p>Fable 5がClaude Platform・Claude.ai・Claude Code・Claude Coworkで<strong>全世界のユーザー向けに復旧</strong>。<strong>日本からも再び利用可能に</strong>。Pro/Max/Team・一部Enterpriseでは週間利用上限の最大50%まで無償で利用可（当初は7/7まで／後に7/19へ再延長）。ただしサイバーセキュリティ・生物分野の高リスク要求は引き続きOpus 4.8へ振り分けられる。</p></div></div>
+      <div class="t-item"><div class="t-date">06 · 30</div><div class="t-body"><h5>Claude Sonnet 5 リリース — 上位モデル並みの実力を低価格で<span class="t-tag">Anthropic</span></h5><p>「最もエージェント的なSonnet」として登場。ブラウザやターミナルを使いこなし、自分の作業を自己検証する能力が大幅向上し、<strong>上位のOpus 4.8に迫る性能</strong>を実現。API価格は<strong>導入価格$2/$10 per Mtok（8/31まで、以降$3/$15）</strong>でOpus 4.8（$5/$25）より大幅に安い。無料版・Pro・Maxの全ユーザーが利用可能。日常業務はSonnet 5、難所だけOpus 4.8/Fable 5という使い分けが現実解に。</p></div></div>
+      <div class="t-item major"><div class="t-date">06 · 30</div><div class="t-body"><h5>✅ 米政府がFable 5 / Mythos 5の輸出規制を解除<span class="t-tag">Anthropic</span></h5><p>6/12から続いていた輸出規制が、約18日ぶりに解除。商務長官が「Anthropicと緊密に協働しFable 5を分析・承認した」と表明。Anthropicは指摘されたjailbreak手法を99%以上ブロックする新しい安全分類器を導入し、外部研究者向けにHackerOneプログラムも開始。停止の発端はAmazonの研究者が発見したFable 5のセーフガード回避手法だった。</p></div></div>
+      <div class="t-item"><div class="t-date">06 · 24</div><div class="t-body"><h5>OpenAI、Onaを買収しCodex強化<span class="t-tag">OpenAI</span></h5><p>OpenAIが永続的クラウド実行環境を提供するスタートアップOnaを買収。Codexに数時間〜数日に及ぶ長時間エージェントタスクの実行環境を統合し、Claude Codeに対する機能差（ステートレス実行の制約）を埋める狙い。</p></div></div>
+      <div class="t-item"><div class="t-date">06 · 22</div><div class="t-body"><h5>Claude Fable 5 無料利用期間が終了<span class="t-tag">Anthropic</span></h5><p>6/9登場時にPro/Max/Teamで6/22まで無償提供とされていたFable 5が、予定通り無料期間を終了（6/23以降はクレジット制）。なお当時は6/12の米輸出規制でFable 5自体が停止中だったが、この後6/30の規制解除で状況が一転する（下記参照）。</p></div></div>
+      <div class="t-item"><div class="t-date">06 · 18-20</div><div class="t-body"><h5>Googleからトップ研究者2名が相次ぎ流出<span class="t-tag">業界</span></h5><p>Transformer論文（"Attention Is All You Need"）の共著者でGemini共同責任者のNoam ShazeerがOpenAIへ（6/18）、AlphaFoldでノーベル化学賞を受賞したJohn JumperがAnthropicへ（6/20）相次ぎ移籍。1週間でフロンティアAIの中核人材2名が競合へ流れ、Alphabet株は一時7%超下落。Geminiの開発体制への懸念が市場で意識された。</p></div></div>
+      <div class="t-item major"><div class="t-date">06 · 16</div><div class="t-body"><h5>SpaceX、Cursorを$60Bで買収合意 — 過去最大のVC系買収<span class="t-tag">SpaceX/Cursor</span></h5><p>SpaceX（2月にxAIと統合済み）が、AIコーディングエディタCursorの開発元Anysphereを<strong>$60B（全額株式交換）</strong>で買収すると発表。ベンチャー系スタートアップの買収として過去最大規模。6/12のNasdaq上場（史上最大のIPO・調達額$80B超）直後の電撃的な動きで、Grok強化と開発者ツール市場参入が狙い。Q3完了予定。CursorのClaude・GPT・Gemini対応が今後も維持されるかが焦点。</p></div></div>
+      <div class="t-item major"><div class="t-date">06 · 15-17</div><div class="t-body"><h5>G7サミット（仏）— AI3社CEOが世界首脳と初の同席<span class="t-tag">業界</span></h5><p>フランス・エビアンで開催のG7サミットに、OpenAIのSam Altman・Google DeepMindのDemis Hassabis・AnthropicのDario Amodeiが揃って出席。フロンティアAIのリスク・インフラ・主権が議題に。AI企業トップの地政学的影響力の高まりを象徴。</p></div></div>
+      <div class="t-item major"><div class="t-date">06 · 12</div><div class="t-body"><h5>⚠️ 米政府がFable 5 / Mythos 5に輸出規制 — 全アクセス停止<span class="t-tag">Anthropic</span></h5><p>米商務省が国家安全保障を理由に、Fable 5・Mythos 5への<strong>全外国人（米国内外問わず）のアクセス停止</strong>を指示。Anthropicは法令遵守のため全顧客向けに両モデルを即時無効化した（6/12 17:21 ET受領）。<strong>日本のユーザーは現在Fable 5を利用できない</strong>。Opus 4.8など他モデルは影響なし。Anthropicは「狭いjailbreakの指摘を理由とした商用モデルの回収には同意できない」とし早期復旧を目指すと表明。</p></div></div>
+      <div class="t-item major"><div class="t-date">06 · 09</div><div class="t-body"><h5>Claude Fable 5 / Mythos 5 発表 — Opus超えの新階層<span class="t-tag">Anthropic</span></h5><p>Opusの上に位置する新最上位「<strong>Mythosクラス</strong>」を初めて一般公開。Claude Fable 5は<strong>SWE-bench Verified 95%・SWE-bench Pro 80.3%</strong>（Opus 4.8比+11pt）を記録し、1Mトークンコンテキスト・128K出力に対応。価格は入力$10/出力$50 per Mtok（Opus 4.8の2倍）。</p></div></div>
+      <div class="t-item"><div class="t-date">06 · 04</div><div class="t-body"><h5>ChatGPT 新記憶システム「Dreaming」展開開始<span class="t-tag">OpenAI</span></h5><p>会話から文脈を自律的に合成し、時間経過に応じて記憶を自己更新する新メモリ基盤。「保存メモリーリスト」への明示指示が不要に。米国のPlus/Proユーザーから順次展開。</p></div></div>
+      <div class="t-item major"><div class="t-date">06 · 02-03</div><div class="t-body"><h5>Microsoft Build 2026 — MAI-Thinking-1・Microsoft IQ・Agent 365 SDK GA<span class="t-tag">Microsoft</span></h5><p>サンフランシスコで2日間開催。<strong>MAI-Thinking-1</strong>（Microsoft初の独自推論モデル・35Bパラメータ・256Kコンテキスト）発表。<strong>Microsoft IQ</strong>（Work IQ・Foundry IQ・Fabric IQ・Web IQの統合知能レイヤー）公開。<strong>Agent 365 SDK</strong> GA（無料・フレームワーク非依存）。Microsoft 365 E7新バンドル（Agent 365+E5+Copilot+Entra Suite）、Azure HorizonDB Public Preview、Project Solara発表。6/3にGPT-5.5がMicrosoft Foundry GA（$5/$30 per Mtok）。</p></div></div>
+      <div class="t-item major"><div class="t-date">06 · 01-08</div><div class="t-body"><h5>Anthropic・OpenAI 相次ぎIPO申請<span class="t-tag">業界</span></h5><p>Anthropicが6/1にS-1（上場登録届出書）をSECへ機密提出。5/28完了の$65BシリーズH調達で評価額<strong>$965B</strong>に到達し、主幹事にMorgan Stanley・Goldman Sachs・JPMorganを選定（6/3）。最速2026年10月上場の見込み。OpenAIも6/8に追随して機密申請（目標評価額$730-850B）。AI2強が公開市場へ。</p></div></div>
+      <div class="t-item major"><div class="t-date">06 · 01</div><div class="t-body"><h5>GitHub Copilot 課金体系大改定 — AI Credits制度開始<span class="t-tag">GitHub</span></h5><p>Premium Request UnitsからGitHub AI Credits（1 credit = $0.01）へ全面移行。Pro/Pro+/Business/Enterpriseすべての有料プラン対象。月額据え置き＋同額相当クレジット付与＋超過分は使用量課金へ。<strong>Claude Sonnet 9倍、Claude Opus 27倍のマルチプライヤ</strong>でエージェント機能は実質値上げ。コード補完は引き続き無料。既存Business/Enterpriseは6/1〜9/1の3ヶ月間追加クレジット付与。</p></div></div>
+      <div class="t-item"><div class="t-date">05 · 29</div><div class="t-body"><h5>ChatGPT 家計管理体験 正式公開<span class="t-tag">OpenAI</span></h5><p>5/15プレビューから正式版へ。Plaid経由で1万2,000以上の金融機関と接続し、家計の可視化・予算管理・金融計画支援を提供。</p></div></div>
+      <div class="t-item major"><div class="t-date">05 · 28</div><div class="t-body"><h5>Claude Opus 4.8 リリース・Dynamic Workflows公開<span class="t-tag">Anthropic</span></h5><p>Opus 4.7から41日でフラッグシップを更新。価格据え置き（入力$5・出力$25 per Mtok）で<strong>SWE-bench Pro 64.3%→69.2%・Terminal-Bench 66.1%→74.6%</strong>。コード欠陥の見逃し確率が4.7の約1/4に低下。新機能「Dynamic Workflows」（Claude Code最大1,000並列サブエージェント・研究プレビュー）、「Effort Control」（思考量5段階制御）、「Fast mode」（2.5倍速・1/3価格）を同時投入。1Mトークンcontextがデフォルトに。</p></div></div>
+      <div class="t-item major"><div class="t-date">05 · 19</div><div class="t-body"><h5>Google I/O 2026 — Gemini 3.5 Flash / Spark / AI Ultra値下げ<span class="t-tag">Google</span></h5><p>Gemini 3.5 Flash（旧3.1 Proを超えながらコスト25%削減・4倍高速）を即日グローバル展開。Gemini Spark（24時間稼働パーソナルAIエージェント）発表。Google AI Ultra <strong>$249.99→$99.99</strong>に大幅値下げ。映像制作ツール「Google Flow」、AIコーディングエージェント「Antigravity 2.0」も発表。</p></div></div>
+      <div class="t-item"><div class="t-date">05 · 15</div><div class="t-body"><h5>ChatGPT Personal Finance プレビュー公開<span class="t-tag">OpenAI</span></h5><p>Pro向け・米国先行。Plaid経由で1万2,000以上の金融機関に対応。毎月2億人がChatGPTで金融質問をしているとOpenAIは発表。</p></div></div>
+      <div class="t-item"><div class="t-date">05 · 14</div><div class="t-body"><h5>Claude 6/15課金体系変更を予告 + PwC提携拡大<span class="t-tag">Anthropic</span></h5><p>2026年6月15日よりAgent SDK・claude -pのプログラム利用を通常プラン枠から切り出し専用月次クレジットへ移行。PwCとの戦略的提携拡大も同日発表（グローバル数十万人規模への展開予定）。</p></div></div>
+      <div class="t-item major"><div class="t-date">05 · 13</div><div class="t-body"><h5>Claude for Small Business 発表<span class="t-tag">Anthropic</span></h5><p>QuickBooks・PayPal・HubSpot・Canva・Docusign等との連携を含む15のagentic workflows。Anthropic ARRは$44Bに到達。</p></div></div>
+      <div class="t-item major"><div class="t-date">05 · 06</div><div class="t-body"><h5>Anthropic × SpaceX コンピュート提携<span class="t-tag">Anthropic</span></h5><p>300MW超・NVIDIA GPU 22万台以上のコンピュート提携。Claude Codeの5時間レート上限を即日2倍、ピーク時間帯制限も撤廃。</p></div></div>
+      <div class="t-item major"><div class="t-date">05 · 05</div><div class="t-body"><h5>GPT-5.5 Instant が全ユーザーのデフォルトに<span class="t-tag">OpenAI</span></h5><p>高リスクプロンプトでのハルシネーション52.5%削減。Gmail・過去チャット・ファイルを参照するパーソナライズ機能も強化。</p></div></div>
+      <div class="t-item major"><div class="t-date">04 · 23</div><div class="t-body"><h5>GPT-5.5 リリース<span class="t-tag">OpenAI</span></h5><p>GPQA Diamond 93.5%、Terminal-Bench 2.0 82.7%達成。エージェント型コーディングと知識業務で大幅改善。</p></div></div>
+      <div class="t-item major"><div class="t-date">04 · 21</div><div class="t-body"><h5>ChatGPT Images 2.0 リリース<span class="t-tag">OpenAI</span></h5><p>日本語を含む密なテキスト描画に世界初対応。Image Arena 1位。DALL-E 2/3は5/12終了。</p></div></div>
+      <div class="t-item major"><div class="t-date">04 · 16</div><div class="t-body"><h5>Claude Opus 4.7 リリース<span class="t-tag">Anthropic</span></h5><p>xhigh effort・task budgets・3x画像解像度を追加。最長14時間30分の自律実行記録。</p></div></div>
+      <div class="t-item"><div class="t-date">04 · 09</div><div class="t-body"><h5>ChatGPT Pro $100 新設<span class="t-tag">OpenAI</span></h5><p>$20 Plusと$200 Proの中間を埋める新プラン。Codex 5倍の使用量。</p></div></div>
+      <div class="t-item"><div class="t-date">03 · 24</div><div class="t-body"><h5>Sora 提供終了を発表<span class="t-tag">OpenAI</span></h5><p>動画生成市場を牽引した本家Soraの段階的終了を発表（アプリ・Web版は4/26終了、APIは9/24終了予定）。市場は三強体制に。</p></div></div>
+      <div class="t-item major"><div class="t-date">01月</div><div class="t-body"><h5>Genspark 日本法人設立<span class="t-tag">MainFunc</span></h5><p>ソースネクストを公式代理店として国内展開本格化。ARR $50Mを5ヶ月で達成のユニコーン企業。</p></div></div>
+      <div class="t-item"><div class="t-date">01 · 15</div><div class="t-body"><h5>ChatGPT Go グローバル展開<span class="t-tag">OpenAI</span></h5><p>$8/月の新プランを170+カ国で一斉展開。日本も対象。</p></div></div>
+      <div class="t-item"><div class="t-date">01 · 12</div><div class="t-body"><h5>Claude Cowork 一般公開<span class="t-tag">Anthropic</span></h5><p>非エンジニア向けの自律AIワーク機能が1/16にPro全ユーザーに開放。</p></div></div>
+    </div>
+
+    <div style="height:56px"></div>
 
   </div>
 </div><!-- /p-data -->
@@ -3752,7 +3919,10 @@ footer{
     const label = g.dataset.label, date = g.dataset.date, val = g.dataset.val, src = g.dataset.src;
     tip.innerHTML = '<span>'+label+'</span><span class="gct-val">'+val+'</span><span>'+date+'</span><span class="gct-src">出典：'+src+'</span>';
     const wrapRect = wrap.getBoundingClientRect();
-    tip.style.left = (clientX - wrapRect.left) + 'px';
+    const half = tip.offsetWidth / 2 + 8;
+    const maxX = Math.min(wrapRect.width, document.documentElement.clientWidth - wrapRect.left) - half;
+    const x = Math.max(Math.min(clientX - wrapRect.left, maxX), half - Math.max(0, wrapRect.left));
+    tip.style.left = x + 'px';
     tip.style.top  = (clientY - wrapRect.top) + 'px';
     tip.classList.add('show');
     tip.setAttribute('aria-hidden','false');
@@ -3850,6 +4020,247 @@ catBtns.forEach(btn => {
     }
   });
 });
+</script>
+<script>
+/* =====================================================================
+   UX IMPROVEMENTS (2026-12-10)
+   ===================================================================== */
+(function(){
+  /* ---- 週次更新で書き換える設定値 ---- */
+  var PRICE_AS_OF = '2026/12/7';   /* 料金の掲載時点 */
+  var USD_JPY = 160;               /* 円の目安に使うレート（1ドルあたり） */
+
+  var $ = function(s,r){return (r||document).querySelector(s);};
+  var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+  function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  var TOP_OFFSET = function(){var t=$('.topbar');var c=$('#p-ranking.active .cat-nav-wrap');return (t?t.offsetHeight:64)+(c?c.offsetHeight:0)+16;};
+  function scrollToEl(e){if(!e)return;window.scrollTo({top:e.getBoundingClientRect().top+window.scrollY-TOP_OFFSET(),behavior:'smooth'});}
+  function openPanel(id){var b=$('.mnav-btn[data-panel="'+id+'"]');if(b&&!b.classList.contains('active'))b.click();}
+  function activePanel(){var p=$('.main-pane.active');return p?p.id:'p-overview';}
+
+  /* ---- 1. スマホ下部タブバー ---- */
+  var SHORT={'p-overview':'AI比較','p-ranking':'ランキング','p-guide':'ガイド','p-data':'データ','p-ref':'Q&A'};
+  var bn=el('nav','bottom-nav');bn.setAttribute('aria-label','メインナビゲーション（スマホ）');
+  $$('.mnav-btn').forEach(function(b){
+    var id=b.dataset.panel, ic=b.querySelector('.mn-icon');
+    var x=el('button','bn-btn','<span class="bn-ic">'+(ic?ic.textContent:'')+'</span><span>'+SHORT[id]+'</span>');
+    x.type='button';x.dataset.panel=id;if(b.classList.contains('active'))x.classList.add('active');
+    x.addEventListener('click',function(){b.click();});
+    bn.appendChild(x);
+  });
+  document.body.appendChild(bn);
+  function syncBottom(){var a=activePanel();$$('.bn-btn').forEach(function(x){x.classList.toggle('active',x.dataset.panel===a);});}
+
+  /* ---- 9. リンク共有（URLの#で分野・タブを開く） ---- */
+  function setHash(h){try{history.replaceState(null,'',h?('#'+h):location.pathname+location.search);}catch(e){}}
+  $$('.mnav-btn').forEach(function(b){b.addEventListener('click',function(){syncBottom();if(b.dataset.panel==='p-ranking'){var c=$('.cat-btn.active');setHash(c?c.dataset.cat:'p-ranking');}else setHash(b.dataset.panel==='p-overview'?'':b.dataset.panel);});});
+  $$('.cat-btn').forEach(function(b){b.addEventListener('click',function(){setHash(b.dataset.cat);});});
+  function routeHash(){
+    var h=(location.hash||'').replace('#','');if(!h)return;
+    if(/^c\d+$/.test(h)&&document.getElementById(h)){openPanel('p-ranking');if(typeof switchCat==='function')switchCat(h);setTimeout(function(){scrollToEl($('#p-ranking .cat-nav-wrap'));},200);}
+    else if(/^p-/.test(h)&&document.getElementById(h)){openPanel(h);}
+    else if(h==='diag'){openPanel('p-guide');setTimeout(function(){scrollToEl(document.getElementById('diag'));},200);}
+    syncBottom();
+  }
+
+  /* ---- 9. 分野ごとの「リンクをコピー」「印刷・PDF保存」 ---- */
+  function copyText(t,btn,label){
+    function ok(){btn.textContent='✓ コピーしました';btn.classList.add('done');setTimeout(function(){btn.textContent=label;btn.classList.remove('done');},1800);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){window.prompt('このリンクをコピーしてください',t);});}
+    else window.prompt('このリンクをコピーしてください',t);
+  }
+  $$('.cat-pane').forEach(function(p){
+    var hd=$('.cat-title-block',p);if(!hd)return;
+    var box=el('div','cat-actions');
+    var l1='🔗 この分野のリンクをコピー', b1=el('button','ca-btn',l1);b1.type='button';
+    b1.addEventListener('click',function(){copyText(location.href.split('#')[0]+'#'+p.id,b1,l1);});
+    var b2=el('button','ca-btn','🖨 印刷・PDF保存');b2.type='button';b2.addEventListener('click',function(){window.print();});
+    box.appendChild(b1);box.appendChild(b2);hd.appendChild(box);
+  });
+
+  /* ---- 4. 料金：円の目安と掲載時点 ---- */
+  function yen(v){var y=v*USD_JPY;return y<100?Math.round(y):Math.round(y/10)*10;}
+  $$('.p-cost').forEach(function(c){
+    var first=c.childNodes[0];if(!first||first.nodeType!==3)return;
+    var m=first.textContent.trim().match(/^(\+|約)?\$([\d.]+)$/);if(!m)return;
+    var v=parseFloat(m[2]);if(!v)return;
+    c.appendChild(el('span','p-yen','約'+yen(v).toLocaleString('ja-JP')+'円'));
+  });
+  $$('#p-ranking .info-lbl').forEach(function(l){if(/Pricing/.test(l.textContent))l.appendChild(el('span','pl-asof','（'+PRICE_AS_OF+'時点）'));});
+  var pane=$('#p-ranking .page-section:not([style])');
+  if(pane){pane.insertBefore(el('div','price-note','💴 <strong>料金の見方：</strong>ドル表記の料金には、1ドル＝'+USD_JPY+'円で計算した<strong>円の目安</strong>を添えています（実際の請求額は為替や支払い方法で変わります）。ドル建てのサービスは、日本では消費税が別途かかる場合があります。料金は'+PRICE_AS_OF+'時点の掲載情報のため、契約前は各社の料金ページで最新額を確認してください。'),pane.firstChild);}
+
+  /* ---- 10. ツール比較 ---- */
+  var picked=[];
+  var tray=el('div','cmp-tray','<span>比較：</span><span class="ct-names"></span><button type="button" class="ct-go">比較する</button><button type="button" class="ct-clear">クリア</button>');
+  document.body.appendChild(tray);
+  var modal=el('div','cmp-modal','<div class="cm-box" role="dialog" aria-modal="true" aria-label="ツール比較"><div class="cm-hd"><span>ツールを並べて比較</span><button type="button" class="cm-close" aria-label="閉じる">✕</button></div><div class="cm-grid"></div></div>');
+  document.body.appendChild(modal);
+  function cardInfo(card){
+    var pane=card.closest('.cat-pane'), nm=$('.tool-name',card);
+    var name=nm?nm.childNodes[0].textContent.trim():'';
+    var cat=pane?($('.cat-name',pane).childNodes[0].textContent.trim()):'';
+    var rk=card.classList.contains('r1')?'1位':card.classList.contains('r2')?'2位':'3位';
+    return {card:card,name:name,cat:cat,rank:rk,key:(pane?pane.id:'')+'|'+name};
+  }
+  function refreshTray(){
+    $$('.cmp-add').forEach(function(b){var on=picked.some(function(p){return p.card===b.closest('.rank-card');});b.classList.toggle('on',on);b.textContent=on?'✓ 比較に追加済み（もう一度押すと外す）':'＋ 比較に追加（最大3つ）';});
+    $('.ct-names',tray).textContent=picked.map(function(p){return p.name;}).join(' ／ ')+'（'+picked.length+'/3）';
+    $('.ct-go',tray).disabled=picked.length<2;$('.ct-go',tray).style.opacity=picked.length<2?.5:1;
+    tray.classList.toggle('show',picked.length>0);
+  }
+  $$('.rank-card').forEach(function(card){
+    var b=el('button','cmp-add');b.type='button';
+    b.addEventListener('click',function(){
+      var i=-1;picked.forEach(function(p,k){if(p.card===card)i=k;});
+      if(i>=0)picked.splice(i,1);else{if(picked.length>=3){alert('比較できるのは3つまでです。どれかを外してから追加してください。');return;}picked.push(cardInfo(card));}
+      refreshTray();
+    });
+    card.appendChild(b);
+  });
+  function openCompare(){
+    var g=$('.cm-grid',modal);g.innerHTML='';g.style.gridTemplateColumns='repeat('+picked.length+',minmax(0,1fr))';
+    picked.forEach(function(p){
+      var c=p.card,col=el('div','cm-col');
+      var vendor=$('.tool-vendor',c),tag=$('.tool-tagline',c),price=$('.p-list',c),str=$('.s-list',c),links=$('.tool-links',c);
+      col.innerHTML='<div class="cm-cat">'+esc(p.cat)+' · '+p.rank+'</div><div class="cm-name">'+esc(p.name)+'</div>'+(vendor?'<div class="cm-cat">'+esc(vendor.textContent)+'</div>':'')+(tag?'<div class="cm-tag">'+esc(tag.textContent)+'</div>':'');
+      if(price){col.appendChild(el('div','cm-sec','💴 料金プラン（'+PRICE_AS_OF+'時点）'));col.appendChild(price.cloneNode(true));}
+      if(str){col.appendChild(el('div','cm-sec','💪 強み'));col.appendChild(str.cloneNode(true));}
+      if(links){col.appendChild(links.cloneNode(true));}
+      g.appendChild(col);
+    });
+    modal.classList.add('show');document.body.style.overflow='hidden';
+  }
+  function closeCompare(){modal.classList.remove('show');document.body.style.overflow='';}
+  $('.ct-go',tray).addEventListener('click',function(){if(picked.length>=2)openCompare();});
+  $('.ct-clear',tray).addEventListener('click',function(){picked=[];refreshTray();});
+  $('.cm-close',modal).addEventListener('click',closeCompare);
+  modal.addEventListener('click',function(e){if(e.target===modal)closeCompare();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeCompare();hidePop();}});
+  refreshTray();
+
+  /* ---- 3. 年表：絞り込みと「もっと見る」 ---- */
+  var tl=$('.timeline'), tlc=$('#tlControls');
+  if(tl&&tlc){
+    var items=$$('.t-item',tl), PAGE=15, shown=PAGE, filter='all';
+    var F=[['all','すべて'],['major','⭐ 重要のみ'],['OpenAI','OpenAI'],['Google','Google'],['Anthropic','Anthropic'],['Microsoft','Microsoft'],['other','その他']];
+    var MAIN=['OpenAI','Google','Anthropic','Microsoft'];
+    function match(it){
+      if(filter==='all')return true;
+      if(filter==='major')return it.classList.contains('major');
+      var tag=($('.t-tag',it)||{}).textContent||'';
+      if(filter==='other')return !MAIN.some(function(k){return tag.indexOf(k)>=0;});
+      return tag.indexOf(filter)>=0;
+    }
+    var more=el('button','tl-more');more.type='button';tl.parentNode.insertBefore(more,tl.nextSibling);
+    var cnt=el('span','tl-count');
+    function apply(){
+      var hits=items.filter(match),n=0;
+      items.forEach(function(it){it.classList.add('tl-hide');});
+      hits.forEach(function(it){if(n<shown){it.classList.remove('tl-hide');}n++;});
+      var rest=hits.length-Math.min(shown,hits.length);
+      more.style.display=rest>0?'block':'none';more.textContent='もっと見る（残り'+rest+'件）';
+      cnt.textContent=hits.length+'件中 '+Math.min(shown,hits.length)+'件を表示';
+      $$('.tl-chip',tlc).forEach(function(c){c.classList.toggle('on',c.dataset.f===filter);});
+    }
+    F.forEach(function(f){var c=el('button','tl-chip',f[1]);c.type='button';c.dataset.f=f[0];c.addEventListener('click',function(){filter=f[0];shown=PAGE;apply();});tlc.appendChild(c);});
+    tlc.appendChild(cnt);
+    more.addEventListener('click',function(){shown+=30;apply();});
+    apply();
+    window.addEventListener('beforeprint',function(){items.forEach(function(it){it.classList.remove('tl-hide');});});
+    window.addEventListener('afterprint',apply);
+  }
+  var hm=$('.hn-more');if(hm){hm.onclick=function(){openPanel('p-data');setTimeout(function(){scrollToEl($('#p-data .timeline'));},200);return false;};}
+
+  /* ---- 6. かんたん診断 ---- */
+  var dg=document.getElementById('diag'), mx=$('.ind-matrix');
+  if(dg&&mx){
+    var inds=$$('tbody tr',mx).map(function(r){return r.querySelector('th').textContent.trim();});
+    var sizes=$$('thead th.ch',mx).map(function(t){return t.textContent.trim();});
+    var Q=[{k:'ind',t:'業種は？',o:inds.concat(['その他・決めていない'])},{k:'size',t:'会社の規模は？',o:sizes},{k:'base',t:'普段使っている仕事道具は？',o:['Microsoft 365（Word・Excel・Teams）','Google Workspace（Gmail・ドライブ）','特に決まっていない']}];
+    var ans={};
+    Q.forEach(function(q,qi){
+      var w=el('div','dq','<div class="dq-t"><span class="dq-n">Q'+(qi+1)+'</span>'+q.t+'</div>');var o=el('div','dq-opts');
+      q.o.forEach(function(lbl,oi){var b=el('button','dq-opt',esc(lbl));b.type='button';b.addEventListener('click',function(){ans[q.k]=oi;$$('.dq-opt',o).forEach(function(x){x.classList.remove('on');});b.classList.add('on');render();});o.appendChild(b);});
+      w.appendChild(o);dg.appendChild(w);
+    });
+    var res=el('div','dr','<div class="dr-empty">3つの質問に答えると、ここにおすすめが表示されます。</div>');dg.appendChild(res);
+    function pat(letter){var p=$$('.pattern').filter(function(x){return ($('.p-icon',x)||{}).textContent===letter;})[0];return p;}
+    function render(){
+      if(ans.ind==null||ans.size==null||ans.base==null)return;
+      var html='';
+      if(ans.ind<inds.length){
+        var td=$$('tbody tr',mx)[ans.ind].querySelectorAll('td')[ans.size];var st=td.querySelector('strong');
+        var main=st?st.textContent.trim():'';var sub=td.textContent.replace(main,'').trim();
+        html+='<div class="dr-card"><div class="dr-lbl">① '+esc(inds[ans.ind])+' × '+esc(sizes[ans.size])+' のおすすめ</div><div class="dr-main">'+esc(main)+'</div><div class="dr-sub">'+esc(sub)+'</div></div>';
+      }
+      var p=ans.base===0?pat('M'):ans.base===1?pat('G'):null;
+      if(p){
+        var tags=$$('.ptag',p).map(function(t){return t.textContent;}).join('・');
+        html+='<div class="dr-card"><div class="dr-lbl">'+(ans.ind<inds.length?'②':'①')+' 仕事道具に合わせた定番構成</div><div class="dr-main">'+esc($('h4',p).textContent)+'：'+esc(tags)+'</div><div class="dr-sub">'+esc($('p',p).textContent)+'</div></div>';
+      }else{
+        var bc=$('.b-col.featured');
+        if(bc){var tools=$$('.b-tools li',bc).map(function(li){return li.childNodes[0].textContent.trim();}).join('・');
+        html+='<div class="dr-card"><div class="dr-lbl">'+(ans.ind<inds.length?'②':'①')+' まず始めるなら（予算別ガイドの推奨プラン）</div><div class="dr-main">'+esc(tools)+'</div><div class="dr-sub">'+esc($('.b-desc',bc).textContent)+'</div></div>';}
+      }
+      html+='<div class="dr-lbl" style="margin-top:4px">各ツールの詳しい比較はランキングで：</div><div class="dr-links">'+
+        [['c1','📝 文章生成'],['c5','🎙️ 文字起こし'],['c6','📊 スライド'],['c9','⚙️ ワークフロー連携']].map(function(c){return '<button type="button" class="dr-link" data-cat="'+c[0]+'">'+c[1]+' を見る</button>';}).join('')+'</div>';
+      res.innerHTML=html;
+      $$('.dr-link',res).forEach(function(b){b.addEventListener('click',function(){openPanel('p-ranking');if(typeof switchCat==='function')switchCat(b.dataset.cat);setHash(b.dataset.cat);setTimeout(function(){scrollToEl($('#p-ranking .cat-nav-wrap'));},200);});});
+    }
+  }
+  var hdl=$('.hero-diag-link');if(hdl){hdl.addEventListener('click',function(e){e.preventDefault();openPanel('p-guide');setHash('diag');setTimeout(function(){scrollToEl(document.getElementById('diag'));},250);});}
+
+  /* ---- 7. 各タブの目次・印刷ボタン ---- */
+  $$('.main-pane').forEach(function(p){
+    if(p.id==='p-ranking')return;
+    var hs=$$('h2.sec-title',p);if(hs.length<2)return;
+    var sec=$('.page-section',p);if(!sec)return;
+    var nav=el('nav','panel-toc','<span class="toc-lbl">このページの内容：</span>');nav.setAttribute('aria-label','このページの目次');
+    hs.forEach(function(h){var b=el('button','toc-chip',esc(h.textContent.replace(/\s*—.*$/,'')));b.type='button';b.addEventListener('click',function(){scrollToEl(h.closest('.sec-hd')||h);});nav.appendChild(b);});
+    var pr=el('button','toc-print','🖨 このページを印刷・PDF保存');pr.type='button';pr.addEventListener('click',function(){window.print();});nav.appendChild(pr);
+    sec.insertBefore(nav,sec.firstChild);
+  });
+  var tt=el('button','to-top','↑');tt.type='button';tt.setAttribute('aria-label','ページの先頭へ戻る');tt.title='ページの先頭へ戻る';
+  tt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});document.body.appendChild(tt);
+  window.addEventListener('scroll',function(){tt.classList.toggle('show',window.scrollY>600);},{passive:true});
+
+  /* ---- 12. 用語の吹き出し ---- */
+  var terms=$$('.gl-item').map(function(g){var t=$('.gl-term',g);var w=t.childNodes[0].textContent.trim().replace(/（.*$/,'');return {w:w,full:t.childNodes[0].textContent.trim(),d:$('.gl-desc',g).textContent.trim()};}).filter(function(t){return t.w.length>=2;});
+  var pop=el('div','gl-pop');document.body.appendChild(pop);
+  function hidePop(){pop.classList.remove('show');}
+  function showPop(a){var t=terms[+a.dataset.gi];pop.innerHTML='<b>'+esc(t.full)+'</b>'+esc(t.d);pop.classList.add('show');var r=a.getBoundingClientRect();var left=Math.min(Math.max(8,r.left+window.scrollX),window.scrollX+document.documentElement.clientWidth-pop.offsetWidth-8);pop.style.left=left+'px';pop.style.top=(r.bottom+window.scrollY+6)+'px';}
+  var SCOPE='.info-body, .cat-intro, .vdc-who, .editor-note p, .t-body p, .faq-a, .sec-desc, .uc-card p, .b-desc, .shadow-wrap p';
+  var used={};
+  $$(SCOPE).forEach(function(box){
+    var root=box.closest('.cat-pane')||box.closest('.main-pane')||document.body;var rid=root.id||'root';used[rid]=used[rid]||{};
+    var walker=document.createTreeWalker(box,NodeFilter.SHOW_TEXT,null,false),nodes=[],n;
+    while((n=walker.nextNode()))nodes.push(n);
+    nodes.forEach(function(node){
+      if(node.parentNode.closest('a,button,.gl-tip,.gl-item'))return;
+      terms.forEach(function(t,gi){
+        if(used[rid][gi]||!node.parentNode)return;
+        var i=node.textContent.indexOf(t.w);if(i<0)return;
+        var after=node.splitText(i);after.splitText(t.w.length);
+        var sp=el('span','gl-tip');sp.textContent=t.w;sp.dataset.gi=gi;sp.tabIndex=0;sp.setAttribute('role','button');sp.setAttribute('aria-label',t.w+'の意味を表示');
+        after.parentNode.replaceChild(sp,after);used[rid][gi]=1;node=sp.nextSibling;
+      });
+    });
+  });
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.gl-tip');if(a){e.stopPropagation();showPop(a);}else if(!e.target.closest('.gl-pop'))hidePop();});
+  document.addEventListener('keydown',function(e){var a=document.activeElement;if((e.key==='Enter'||e.key===' ')&&a&&a.classList&&a.classList.contains('gl-tip')){e.preventDefault();showPop(a);}});
+  window.addEventListener('scroll',hidePop,{passive:true});
+
+  /* ---- 9. 印刷時は総評を開き、表示演出を解除 ---- */
+  var wasOpen=[];
+  window.addEventListener('beforeprint',function(){wasOpen=$$('details').map(function(d){return d.open;});$$('details').forEach(function(d){d.open=true;});$$('.reveal').forEach(function(r){r.classList.add('in');});});
+  window.addEventListener('afterprint',function(){$$('details').forEach(function(d,i){d.open=!!wasOpen[i];});});
+
+  var ph=el('div','print-hd');ph.textContent=document.title+'（AI·Atlas）';document.body.insertBefore(ph,document.body.firstChild);
+  routeHash();
+  window.addEventListener('hashchange',routeHash);
+})();
 </script>
 </body>
 </html>
